@@ -1,6 +1,7 @@
 import type { Event, UserState, ReviewLogEntry } from '../types/index';
 
 const EVENTS_KEY = 'raunaq:events';
+const PRIVATE_KEY = 'raunaq:private';
 const USER_KEY = 'raunaq:user';
 
 export type ReviewerName = string;
@@ -23,12 +24,14 @@ export type StoreAction =
   | { type: 'CLEAR_REMINDERS_FOR_EVENT'; payload: string }
   | { type: 'SET_USER_FIELD'; payload: Partial<UserState> }
   | { type: 'ADD_REVIEW_LOG'; payload: ReviewLogEntry }
+  | { type: 'SET_PRIVATE_CONTACT'; payload: { eventId: string; contact: string } }
   | { type: 'RESET_DATA' };
 
 export interface Store {
   state: StoreState;
   dispatch: (action: StoreAction) => void;
   subscribe: (listener: () => void) => () => void;
+  getPrivateContact: (eventId: string) => string | undefined;
 }
 
 const defaultUser: UserState = {
@@ -39,6 +42,25 @@ const defaultUser: UserState = {
   reviewerMode: false,
   reviewerName: '',
 };
+
+let privateContacts: Record<string, string> = {};
+
+function loadPrivateContacts() {
+  try {
+    const raw = localStorage.getItem(PRIVATE_KEY);
+    if (raw) privateContacts = JSON.parse(raw);
+  } catch {
+    privateContacts = {};
+  }
+}
+
+function savePrivateContacts() {
+  try {
+    localStorage.setItem(PRIVATE_KEY, JSON.stringify(privateContacts));
+  } catch {
+    // ignore
+  }
+}
 
 function loadFromStorage(): {
   events: Event[];
@@ -74,11 +96,13 @@ function saveToStorage(state: StoreState) {
   } catch {
     // ignore
   }
+  savePrivateContacts();
 }
 
 export function createStore(seedEvents: Event[]): Store {
   let listeners = new Set<() => void>();
 
+  loadPrivateContacts();
   const stored = loadFromStorage();
   const events: Event[] = stored.events.length > 0 ? stored.events : seedEvents;
 
@@ -185,6 +209,11 @@ export function createStore(seedEvents: Event[]): Store {
         saveToStorage(state);
         break;
       }
+      case 'SET_PRIVATE_CONTACT': {
+        privateContacts[action.payload.eventId] = action.payload.contact;
+        savePrivateContacts();
+        break;
+      }
       case 'ADD_REVIEW_LOG': {
         // Review log is kept in memory only for this prototype; persisted separately if needed
         break;
@@ -194,8 +223,10 @@ export function createStore(seedEvents: Event[]): Store {
           events: seedEvents,
           user: { ...defaultUser },
         };
+        privateContacts = {};
         try {
           localStorage.removeItem(EVENTS_KEY);
+          localStorage.removeItem(PRIVATE_KEY);
           localStorage.removeItem(USER_KEY);
         } catch {
           // ignore
@@ -211,11 +242,16 @@ export function createStore(seedEvents: Event[]): Store {
     return () => listeners.delete(listener);
   }
 
+  function getPrivateContact(eventId: string) {
+    return privateContacts[eventId];
+  }
+
   return {
     get state() {
       return state;
     },
     dispatch,
     subscribe,
+    getPrivateContact,
   };
 }

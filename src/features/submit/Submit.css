@@ -1,0 +1,82 @@
+.submit {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.submit__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.submit__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.submit__row {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.submit__row .submit__field {
+  flex: 1;
+}
+
+.submit__field label {
+  font-size: var(--type-scale-0);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.submit__field .required {
+  color: var(--color-danger);
+}
+
+.submit__input--error {
+  border-color: var(--color-danger);
+}
+
+.submit__input--error:focus {
+  border-color: var(--color-danger);
+  outline-color: var(--color-danger);
+}
+
+.submit__error {
+  font-size: var(--type-scale-0);
+  color: var(--color-danger);
+  margin-top: var(--space-1);
+}
+
+.submit__hint {
+  font-size: var(--type-scale-0);
+  color: var(--color-text-muted);
+}
+
+.submit__field--checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.submit__field--checkbox label {
+  margin: 0;
+  font-weight: 600;
+}
+
+.submit__checkbox-label .required {
+  color: var(--color-danger);
+}
+
+.submit__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.submit__private {
+  font-size: var(--type-scale-0);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+}
