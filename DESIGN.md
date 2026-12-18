@@ -18,17 +18,17 @@ Avoid: soft pastels as the main mood, thin type, drop shadows everywhere, and ge
 
 ### Core palette
 
-| Role | Name | Approx. hex | Use |
-|---|---|---|---|
-| Primary surface | Electric violet | `#8B5CF6` | Main screen background on the first screen |
-| Secondary surface | Lilac haze | `#C9B8FF` | Gradient backdrop and background texture |
-| Alert surface | Signal orange | `#FF4B2B` | Second screen background, primary stat panels |
-| Accent highlight | Lemon yellow | `#FFE94D` | Percentage bars, key callouts |
-| Stat mint | Mint wash | `#C8F5D8` | Chart blocks and stat fills |
-| Stat peach | Peach cream | `#FFE3C2` | Secondary stat tiles |
-| Stat blush | Soft blush | `#FFD6E0` | Optional third tile tint |
-| Ink | Near black | `#0E0E10` | Display text on light surfaces, background letterforms |
-| Paper | White | `#FFFFFF` | Display numbers on color, card surfaces |
+| Role              | Name            | Approx. hex | Use                                                    |
+| ----------------- | --------------- | ----------- | ------------------------------------------------------ |
+| Primary surface   | Electric violet | `#8B5CF6`   | Main screen background on the first screen             |
+| Secondary surface | Lilac haze      | `#C9B8FF`   | Gradient backdrop and background texture               |
+| Alert surface     | Signal orange   | `#FF4B2B`   | Second screen background, primary stat panels          |
+| Accent highlight  | Lemon yellow    | `#FFE94D`   | Percentage bars, key callouts                          |
+| Stat mint         | Mint wash       | `#C8F5D8`   | Chart blocks and stat fills                            |
+| Stat peach        | Peach cream     | `#FFE3C2`   | Secondary stat tiles                                   |
+| Stat blush        | Soft blush      | `#FFD6E0`   | Optional third tile tint                               |
+| Ink               | Near black      | `#0E0E10`   | Display text on light surfaces, background letterforms |
+| Paper             | White           | `#FFFFFF`   | Display numbers on color, card surfaces                |
 
 ### Rules
 
@@ -54,14 +54,14 @@ Keep the same hues but darken the surfaces: a deep violet base with the orange k
 
 ### Scale (mobile, 390px width)
 
-| Token | Size | Weight | Use |
-|---|---|---|---|
-| `display-xl` | 96–120px | Heavy | Hero numbers (e.g. `28`, `120`) |
-| `display-lg` | 56–72px | Heavy | Player names, big time readout (`19:30`) |
-| `title` | 28–32px | Bold | Screen titles, team names |
-| `label` | 14–16px | Semibold, uppercase | Stat labels (`WIN`, `DRAW`, `LOST`) |
-| `body` | 15–17px | Regular | Descriptions and secondary info |
-| `caption` | 11–12px | Medium, uppercase, tracked | Dates, small metadata (`08 SEP`) |
+| Token        | Size     | Weight                     | Use                                      |
+| ------------ | -------- | -------------------------- | ---------------------------------------- |
+| `display-xl` | 96–120px | Heavy                      | Hero numbers (e.g. `28`, `120`)          |
+| `display-lg` | 56–72px  | Heavy                      | Player names, big time readout (`19:30`) |
+| `title`      | 28–32px  | Bold                       | Screen titles, team names                |
+| `label`      | 14–16px  | Semibold, uppercase        | Stat labels (`WIN`, `DRAW`, `LOST`)      |
+| `body`       | 15–17px  | Regular                    | Descriptions and secondary info          |
+| `caption`    | 11–12px  | Medium, uppercase, tracked | Dates, small metadata (`08 SEP`)         |
 
 ### Rules
 
@@ -167,6 +167,7 @@ Keep the same hues but darken the surfaces: a deep violet base with the orange k
 ## 9. Do and don't
 
 **Do**
+
 - Make the number the loudest element on the screen.
 - Use one dominant background color per screen.
 - Let stat tiles and pills carry color, and keep text dark on light tints.
@@ -174,6 +175,7 @@ Keep the same hues but darken the surfaces: a deep violet base with the orange k
 - Use texture sparingly, at low contrast.
 
 **Don't**
+
 - Don't use more than two saturated colors on one screen.
 - Don't use thin body text for stats or numbers.
 - Don't put drop shadows on every card.

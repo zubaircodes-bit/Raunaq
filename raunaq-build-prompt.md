@@ -13,6 +13,7 @@ You are building a complete prototype of **Raunaq**, a mobile-first web app for 
 **Solution:** One mobile-first web app that lists upcoming events across Pakistan in one place. Events come from user and organizer submissions, which are reviewed before they go live. Users can browse, filter, save, and set reminders.
 
 **Primary users:**
+
 - Students in universities and colleges across Pakistan.
 - Junior developers and early-career designers.
 - Organizers of GDG chapters, hackathons, meetups, and communities.
@@ -20,6 +21,7 @@ You are building a complete prototype of **Raunaq**, a mobile-first web app for 
 **Focus:** Tech and design events for now. Build the category system so other categories can be added later without a rewrite.
 
 **Out of scope for this version:**
+
 - Payments of any kind, including paid featured spots. Include a `featured` flag in the data model, but no paid placement UI.
 - Automated scraping of third-party platforms. Events enter through submissions only.
 - A real production backend, real authentication, and real push notifications. Use a mock or local backend and in-app or browser notifications.
@@ -66,16 +68,16 @@ Make the app installable as a PWA with a manifest and a basic service worker for
 
 Routes:
 
-| Route | Screen | Purpose |
-|---|---|---|
-| `/` | Browse | Upcoming events list with search and filters |
-| `/events/:id` | Event detail | Full information for one event |
-| `/saved` | Saved events | The user's saved list |
-| `/submit` | Submit an event | Form for new events |
-| `/organizers/:id` | Organizer profile | An organizer's upcoming events |
-| `/admin` | Review queue | Approve, edit, or reject submissions |
-| `/settings` | Settings | Theme choice, notification preferences, and data reset |
-| `*` | Not found | Friendly page with a link back to Browse |
+| Route             | Screen            | Purpose                                                |
+| ----------------- | ----------------- | ------------------------------------------------------ |
+| `/`               | Browse            | Upcoming events list with search and filters           |
+| `/events/:id`     | Event detail      | Full information for one event                         |
+| `/saved`          | Saved events      | The user's saved list                                  |
+| `/submit`         | Submit an event   | Form for new events                                    |
+| `/organizers/:id` | Organizer profile | An organizer's upcoming events                         |
+| `/admin`          | Review queue      | Approve, edit, or reject submissions                   |
+| `/settings`       | Settings          | Theme choice, notification preferences, and data reset |
+| `*`               | Not found         | Friendly page with a link back to Browse               |
 
 The bottom navigation on mobile shows: Browse, Saved, Submit, Settings. The Admin route is reachable from Settings behind a simple local "reviewer mode" toggle. This is not real security; say so in the README.
 
@@ -179,28 +181,28 @@ The bottom navigation on mobile shows: Browse, Saved, Submit, Settings. The Admi
 Define these TypeScript types in a single `types` module.
 
 ```ts
-type EventFormat = "online" | "in_person" | "hybrid";
-type EventCategory = "hackathon" | "competition" | "meetup" | "design" | "tech_talk" | "workshop";
-type EventStatus = "pending" | "approved" | "rejected";
-type EventSource = "submission" | "seed";
+type EventFormat = 'online' | 'in_person' | 'hybrid';
+type EventCategory = 'hackathon' | 'competition' | 'meetup' | 'design' | 'tech_talk' | 'workshop';
+type EventStatus = 'pending' | 'approved' | 'rejected';
+type EventSource = 'submission' | 'seed';
 
 interface Event {
   id: string;
   title: string;
   category: EventCategory;
   format: EventFormat;
-  city: string | null;          // required for in_person and hybrid
+  city: string | null; // required for in_person and hybrid
   venueOrUrl: string;
-  startsAt: string;             // ISO 8601 with offset
+  startsAt: string; // ISO 8601 with offset
   endsAt: string | null;
-  timeZone: string;             // IANA name, e.g. "Asia/Karachi"
+  timeZone: string; // IANA name, e.g. "Asia/Karachi"
   description: string;
   registrationUrl: string | null;
   isPaid: boolean;
   organizerId: string;
   status: EventStatus;
   source: EventSource;
-  featured: boolean;            // stored for later; no paid UI in this version
+  featured: boolean; // stored for later; no paid UI in this version
   rejectionReason: string | null;
   createdAt: string;
   updatedAt: string;
@@ -210,20 +212,20 @@ interface Organizer {
   id: string;
   name: string;
   bio: string;
-  contactEmail: string;         // private; never rendered publicly
+  contactEmail: string; // private; never rendered publicly
 }
 
 interface Submission {
-  eventId: string;              // a submission is an Event with status pending
-  submitterContact: string;     // private
+  eventId: string; // a submission is an Event with status pending
+  submitterContact: string; // private
   consentGiven: boolean;
 }
 
 interface UserState {
   savedEventIds: string[];
-  reminders: { eventId: string; offsets: ("1d" | "1h")[] }[];
-  theme: "light" | "dark" | "system";
-  notifications: "in_app" | "in_app_and_browser";
+  reminders: { eventId: string; offsets: ('1d' | '1h')[] }[];
+  theme: 'light' | 'dark' | 'system';
+  notifications: 'in_app' | 'in_app_and_browser';
   reviewerMode: boolean;
   reviewerName: string;
 }
@@ -231,7 +233,7 @@ interface UserState {
 interface ReviewLogEntry {
   id: string;
   eventId: string;
-  action: "approved" | "edited" | "rejected" | "restored";
+  action: 'approved' | 'edited' | 'rejected' | 'restored';
   reviewer: string;
   at: string;
   note: string | null;
@@ -247,6 +249,7 @@ Store the private fields (`contactEmail`, `submitterContact`) in a separate stor
 Create at least 20 realistic sample events. Use fictional organizers and venues. Do not copy real event titles, real organizer names, or real URLs. Use `example.com` for all URLs.
 
 Spread them across:
+
 - Lahore, Karachi, Islamabad, and online.
 - All six categories.
 - Free and paid.
@@ -318,6 +321,7 @@ Keep pure logic (filtering, sorting, validation, date formatting, ics generation
 Set up the repository at the start and commit as you go. This is a hard requirement for the competition.
 
 **Setup**
+
 1. Run `git init` in the project folder if no repository exists.
 2. Create a `.gitignore` that excludes `node_modules`, `dist`, `.env` files, and editor folders.
 3. Make the first commit with the scaffolding only: `chore: initial project scaffold`.
@@ -325,6 +329,7 @@ Set up the repository at the start and commit as you go. This is a hard requirem
 
 **When to commit**
 Commit after each of these milestones, at minimum:
+
 1. Project scaffold, tooling, and tokens.
 2. Types and seed data.
 3. Data store and selectors, with tests.
@@ -341,6 +346,7 @@ Commit after each of these milestones, at minimum:
 Also commit whenever a meaningful change is complete and the tests pass. Do not wait until the end of the project to commit.
 
 **Commit rules**
+
 - Each commit must leave the app in a working state: it builds and the tests pass.
 - Use Conventional Commits: `feat:`, `fix:`, `test:`, `chore:`, `docs:`, `refactor:`, `style:`.
 - Keep the subject line under 72 characters, in the imperative mood. Example: `feat: add search with debounced input`.
@@ -350,6 +356,7 @@ Also commit whenever a meaningful change is complete and the tests pass. Do not 
 - Before each commit, run the linter, the formatter, and the test suite.
 
 **Merging**
+
 - Merge feature branches into `main` only when the tests pass and the feature works in the browser.
 - Use `git merge --no-ff` so the feature history stays visible.
 - Tag the final state as `v0.1.0-banao-express`.
@@ -362,6 +369,7 @@ After each commit, print the commit hash and subject so progress can be tracked.
 ## 11. Documentation
 
 Write a `README.md` with:
+
 - What Raunaq is, in two sentences.
 - How to install, run, test, and build.
 - Required Node version.
@@ -392,6 +400,7 @@ Also write a `CHANGELOG.md` with one entry per milestone.
 ## 13. Deliverable checklist
 
 Before you finish, confirm:
+
 - [ ] The app builds with a single command and runs locally.
 - [ ] All screens in section 4 exist and work on a 360px-wide viewport and on desktop.
 - [ ] Light and dark themes both meet contrast requirements.
