@@ -2,6 +2,7 @@ import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import { BrowseScreen } from './pages/BrowseScreen';
 import { SavedPage } from './pages/SavedPage';
 import { EventDetailPage } from './pages/EventDetailPage';
+import { SubmitPage } from './pages/SubmitPage';
 import './App.css';
 
 function Header() {
@@ -10,6 +11,8 @@ function Header() {
 
   const isHome = location.pathname === '/';
   const isSaved = location.pathname === '/saved';
+  const isSubmit = location.pathname === '/submit';
+  const isReview = location.pathname === '/review';
 
   return (
     <header className="app-header">
@@ -42,7 +45,11 @@ function Header() {
           </Link>
         </nav>
 
-        {!isHome && !isSaved && (
+        <a href="/submit" className="app-header__submit">
+          Submit event
+        </a>
+
+        {!isHome && !isSaved && !isSubmit && !isReview && (
           <button
             type="button"
             className="app-header__back"
@@ -76,15 +83,6 @@ function HomePage() {
       <main className="page__main">
         <BrowseScreen />
       </main>
-    </div>
-  );
-}
-
-function SubmitPage() {
-  return (
-    <div className="page">
-      <Header />
-      <div className="placeholder">Submit form placeholder</div>
     </div>
   );
 }

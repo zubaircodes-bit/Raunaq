@@ -51,6 +51,27 @@
   outline-offset: 2px;
 }
 
+.app-header__submit {
+  min-height: 38px;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--paper);
+  background: var(--lemon);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 16px;
+}
+
+.app-header__submit:hover {
+  background: var(--paper);
+}
+
 .app-header__brand {
   display: flex;
   align-items: center;
