@@ -1,5 +1,6 @@
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrowseScreen } from './pages/BrowseScreen';
+import { SavedPage } from './pages/SavedPage';
 import './App.css';
 
 function Header() {
@@ -7,6 +8,7 @@ function Header() {
   const navigate = useNavigate();
 
   const isHome = location.pathname === '/';
+  const isSaved = location.pathname === '/saved';
 
   return (
     <header className="app-header">
@@ -24,7 +26,22 @@ function Header() {
           <span className="app-header__brand-sub">Pakistan</span>
         </Link>
 
-        {!isHome && (
+        <nav className="app-header__nav">
+          <Link
+            to="/"
+            className={`app-header__nav-link${isHome ? ' app-header__nav-link--active' : ''}`}
+          >
+            Browse
+          </Link>
+          <Link
+            to="/saved"
+            className={`app-header__nav-link${isSaved ? ' app-header__nav-link--active' : ''}`}
+          >
+            Saved
+          </Link>
+        </nav>
+
+        {!isHome && !isSaved && (
           <button
             type="button"
             className="app-header__back"
@@ -67,15 +84,6 @@ function EventDetailPage() {
     <div className="page">
       <Header />
       <div className="placeholder">Event detail placeholder</div>
-    </div>
-  );
-}
-
-function SavedPage() {
-  return (
-    <div className="page">
-      <Header />
-      <div className="placeholder">Saved view placeholder</div>
     </div>
   );
 }

@@ -16,6 +16,41 @@
   gap: 16px;
 }
 
+.app-header__nav {
+  display: flex;
+  gap: 16px;
+  margin-left: 24px;
+}
+
+.app-header__nav-link {
+  min-height: 38px;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.app-header__nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.app-header__nav-link--active {
+  background: var(--lemon);
+  color: var(--ink);
+}
+
+.app-header__nav-link:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
 .app-header__brand {
   display: flex;
   align-items: center;
