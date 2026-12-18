@@ -35,6 +35,7 @@ export function BrowseScreen() {
   price: 'free' | 'paid' | 'any';
   showEnded: boolean;
 }>(DEFAULT_FILTERS);
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [showEnded, setShowEnded] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -50,6 +51,14 @@ export function BrowseScreen() {
     }, 300);
     return () => clearTimeout(timer);
   }, []);
+
+  // Debounce search input by 250ms
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(filters.search);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [filters.search]);
 
   const setSearch = useCallback((value: string) => {
     setFilters((prev) => ({ ...prev, search: value }));
@@ -115,13 +124,16 @@ export function BrowseScreen() {
   const includePast = filters.showEnded || showEnded;
   const filtered = filterEvents(allEvents, {
     ...filters,
+    search: debouncedSearch,
     showEnded: includePast,
     status: 'approved',
   });
   const sorted = sortEventsByStartDate(filtered);
   const resultsCount = sorted.length;
 
+  const searchChip = debouncedSearch.length > 0 ? 1 : 0;
   const activeFilterCount =
+    searchChip +
     filters.cities.length +
     filters.categories.length +
     filters.formats.length +
@@ -204,13 +216,13 @@ export function BrowseScreen() {
       {!isLoading && !error && resultsCount === 0 && (
         <div className="browse-empty">
           <EmptyState
-            title={filters.search || activeFilterCount > 0 ? 'No events match your search' : 'No upcoming events'}
+            title={debouncedSearch || activeFilterCount > 0 ? 'No events match your search' : 'No upcoming events'}
             description={
-              filters.search || activeFilterCount > 0
+              debouncedSearch || activeFilterCount > 0
                 ? 'Try adjusting your search or filters.'
                 : 'Check back soon for new events.'
             }
-            actionLabel={filters.search || activeFilterCount > 0 ? 'Clear all' : undefined}
+            actionLabel={debouncedSearch || activeFilterCount > 0 ? 'Clear all' : undefined}
             onAction={clearAllFilters}
           />
         </div>
