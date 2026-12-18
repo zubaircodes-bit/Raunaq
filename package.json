@@ -1,35 +1,43 @@
 {
   "name": "raunaq",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "api": "node backend/server.mjs",
+    "seed": "node backend/seed.mjs",
+    "start": "node backend/server.mjs",
     "build": "tsc -b && vite build",
+    "preview": "vite preview",
     "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "test": "vitest run",
     "format": "prettier --write .",
-    "preview": "vite preview"
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/jest-native": "^5.4.3",
     "@testing-library/react": "^16.3.3",
+    "@types/expo": "^32.0.13",
+    "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@types/react-router-dom": "^5.3.3",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.1",
+    "@types/react-native": "^0.72.8",
+    "@types/react-router": "^5.1.20",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.3.0",
     "oxlint": "^1.97.0",
     "prettier": "^3.10.3",
-    "typescript": "~7.0.2",
+    "typescript": "^5.7.0",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
   }

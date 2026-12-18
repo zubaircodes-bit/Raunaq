@@ -2,6 +2,17 @@ import type { Event } from '../types/index';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
+export const PAKISTAN_TIME_ZONE = 'Asia/Karachi';
+
+export const TIME_ZONES = [
+  'Asia/Karachi',
+  'Asia/Dubai',
+  'Asia/Kolkata',
+  'UTC',
+  'Europe/London',
+  'America/New_York',
+];
+
 export function formatZoned(iso: string, timeZone: string): string {
   return new Date(iso).toLocaleString(undefined, {
     timeZone,
@@ -41,7 +52,7 @@ export function generateIcs(event: Event, baseUrl = window.location.origin): str
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
     `UID:${event.id}@raunaq.example.com`,
-    `DTSTAMP:${now}Z`,
+    `DTSTAMP:${now}`,
     `DTSTART:${start}`,
     `DTEND:${end}`,
     `SUMMARY:${event.title}`,
@@ -53,18 +64,6 @@ export function generateIcs(event: Event, baseUrl = window.location.origin): str
   ].join('\r\n');
 }
 
-export function isEventPast(event: Event): boolean {
-  return new Date(event.startsAt) < new Date();
-}
-
-export function startsToday(event: Event): boolean {
-  const d = new Date(event.startsAt);
-  const today = new Date();
-  return d.toDateString() === today.toDateString();
-}
-
-export function startsWithin(event: Event, minutes: number): boolean {
-  const start = new Date(event.startsAt).getTime();
-  const now = Date.now();
-  return start >= now && start - now <= minutes * 60 * 1000;
+export function isEventPast(event: Pick<Event, 'startsAt'>): boolean {
+  return new Date(event.startsAt).getTime() < Date.now();
 }

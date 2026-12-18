@@ -1,0 +1,98 @@
+.skeleton-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.skeleton-card__top {
+  display: flex;
+  gap: 8px;
+}
+
+.skeleton-card__main {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.skeleton-card__lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton {
+  display: block;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    90deg,
+    var(--color-border) 0%,
+    var(--color-surface) 50%,
+    var(--color-border) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton--pill {
+  width: 84px;
+  height: 24px;
+}
+
+.skeleton--pill.skeleton--short {
+  width: 60px;
+}
+
+.skeleton--date {
+  width: 78px;
+  height: 74px;
+  border-radius: var(--radius-md);
+}
+
+.skeleton--title {
+  width: 80%;
+  height: 22px;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton--line {
+  width: 90%;
+  height: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton--line.skeleton--short {
+  width: 55%;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (min-width: 720px) {
+  .skeleton-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

@@ -1,64 +1,50 @@
 import { describe, it, expect } from 'vitest';
-import { formatIcs, generateIcs, formatZoned, isEventPast } from '../../src/lib/dates';
+import { formatZoned, generateIcs, isEventPast } from '../../src/lib/dates';
 import type { Event } from '../../src/types/index';
 
-const base = '2026-12-20T09:00:00+05:00';
-
-function makeEvent(overrides: Partial<Event> = {}): Event {
-  return {
-    id: 'evt-1',
-    title: 'Test Event',
-    category: 'tech_talk',
-    format: 'online',
-    city: null,
-    venueOrUrl: 'https://example.com',
-    startsAt: base,
-    endsAt: null,
-    timeZone: 'Asia/Karachi',
-    description: 'A test event',
-    registrationUrl: null,
-    isPaid: false,
-    organizerId: 'org-1',
-    status: 'approved',
-    source: 'seed',
-    featured: false,
-    rejectionReason: null,
-    createdAt: base,
-    updatedAt: base,
-    ...overrides,
-  };
-}
+const event: Event = {
+  id: 'evt-test',
+  title: 'Test Meetup',
+  category: 'meetup',
+  format: 'in_person',
+  city: 'Lahore',
+  venueOrUrl: 'Tech Hub',
+  startsAt: '2026-12-20T10:00:00+05:00',
+  endsAt: '2026-12-20T12:00:00+05:00',
+  timeZone: 'Asia/Karachi',
+  description: 'Line one\nLine two',
+  registrationUrl: null,
+  isPaid: false,
+  organizerId: 'org-1',
+  status: 'approved',
+  source: 'seed',
+  featured: false,
+  rejectionReason: null,
+  createdAt: '2026-12-01T00:00:00Z',
+  updatedAt: '2026-12-01T00:00:00Z',
+};
 
 describe('dates', () => {
-  it('formatIcs produces a compact UTC timestamp', () => {
-    expect(formatIcs('2026-12-20T09:00:00+05:00')).toBe('20261220T040000Z');
+  it('formats a date in an explicit time zone', () => {
+    const text = formatZoned(event.startsAt, 'Asia/Karachi');
+    expect(text).toContain('Dec 20, 2026');
+    expect(text).toContain('GMT+5');
   });
 
-  it('generateIcs is a valid iCalendar', () => {
-    const ics = generateIcs(makeEvent());
+  it('generates valid ICS output', () => {
+    const ics = generateIcs(event, 'https://raunaq.example.com');
     expect(ics).toContain('BEGIN:VCALENDAR');
     expect(ics).toContain('END:VCALENDAR');
-    expect(ics).toContain('BEGIN:VEVENT');
-    expect(ics).toContain('END:VEVENT');
-    expect(ics).toContain(`DTSTART:${formatIcs(base)}`);
-    expect(ics).toContain(`SUMMARY:${makeEvent().title}`);
-    expect(ics).toContain('DESCRIPTION:');
-    expect(ics).toContain(`URL:${window.location.origin}/events/evt-1`);
+    expect(ics).toContain('DTSTART:20261220T050000Z');
+    expect(ics).toContain('DTEND:20261220T070000Z');
+    expect(ics).toContain('SUMMARY:Test Meetup');
+    expect(ics).toContain('LOCATION:Lahore');
+    expect(ics).toContain('DESCRIPTION:Line one\\nLine two');
+    expect(ics).toContain('URL:https://raunaq.example.com/events/evt-test');
   });
 
-  it('generateIcs includes the end date when provided', () => {
-    const ics = generateIcs(makeEvent({ endsAt: '2026-12-20T11:00:00+05:00' }));
-    expect(ics).toContain(`DTEND:${formatIcs('2026-12-20T11:00:00+05:00')}`);
-  });
-
-  it('formatZoned renders in the event time zone', () => {
-    const out = formatZoned(base, 'Asia/Karachi');
-    expect(out).toContain('2026');
-    expect(out).toContain('Dec');
-  });
-
-  it('isEventPast detects past events', () => {
-    expect(isEventPast(makeEvent({ startsAt: '2026-01-01T00:00:00+05:00' }))).toBe(true);
-    expect(isEventPast(makeEvent({ startsAt: '2099-01-01T00:00:00+05:00' }))).toBe(false);
+  it('detects past and future events', () => {
+    expect(isEventPast({ startsAt: '2020-01-01T00:00:00Z' })).toBe(true);
+    expect(isEventPast({ startsAt: '2099-01-01T00:00:00Z' })).toBe(false);
   });
 });

@@ -1,32 +1,25 @@
 import './Chip.css';
 
+export type ChipTone = 'plain' | 'ink' | 'mint' | 'peach' | 'blush' | 'lemon';
+
 export interface ChipProps {
   label: string;
+  tone?: ChipTone;
   onRemove?: () => void;
   removable?: boolean;
   className?: string;
 }
 
-export function Chip({ label, onRemove, removable, className }: ChipProps) {
+export function Chip({ label, tone = 'plain', onRemove, removable, className }: ChipProps) {
   return (
-    <span
-      className={['chip', className].filter(Boolean).join(' ')}
-      style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-    >
+    <span className={['chip', `chip--${tone}`, className].filter(Boolean).join(' ')}>
       {label}
       {removable && onRemove ? (
         <button
           type="button"
           aria-label={`Remove ${label} filter`}
           onClick={onRemove}
-          style={{
-            background: 'none',
-            border: 'none',
-            padding: 2,
-            cursor: 'pointer',
-            color: 'var(--color-text-muted)',
-            lineHeight: 1,
-          }}
+          className="chip__remove"
         >
           &times;
         </button>

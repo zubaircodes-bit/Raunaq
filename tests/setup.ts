@@ -1,1 +1,2 @@
-// Vitest setup file (intentionally empty; no global matchers needed)
+// Test setup for Vitest. DOM cleanup is handled per test file.
+export {};
