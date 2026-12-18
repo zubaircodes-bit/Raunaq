@@ -60,8 +60,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       }
     } catch (err) {
-      if (err instanceof ApiError && err.message.includes('Invalid code')) {
-        throw new Error('Invalid code');
+      if (err instanceof ApiError) {
+        if (err.message.includes('blocked')) {
+          throw new Error('Account blocked');
+        }
+        if (err.message.includes('Invalid code')) {
+          throw new Error('Invalid code');
+        }
       }
       throw err;
     }

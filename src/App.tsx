@@ -4,6 +4,7 @@ import { SavedPage } from './pages/SavedPage';
 import { EventDetailPage } from './pages/EventDetailPage';
 import { SubmitPage } from './pages/SubmitPage';
 import { SignInPage } from './pages/SignInPage';
+import { AdminPage } from './pages/AdminPage';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import './App.css';
 
@@ -104,15 +105,6 @@ function HomePage() {
       <main className="page__main">
         <BrowseScreen />
       </main>
-    </div>
-  );
-}
-
-function AdminPage() {
-  return (
-    <div className="page">
-      <Header />
-      <div className="placeholder">Admin page</div>
     </div>
   );
 }

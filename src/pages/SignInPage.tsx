@@ -24,8 +24,13 @@ export function SignInPage() {
     try {
       const result = await sendSignInCode(email);
       setMessage({ type: 'success', text: result.message || 'Code sent' });
-    } catch {
-      setMessage({ type: 'error', text: 'Failed to send code' });
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to send code';
+      if (errorMessage.includes('blocked')) {
+        setMessage({ type: 'error', text: 'Account is blocked' });
+      } else {
+        setMessage({ type: 'error', text: 'Failed to send code' });
+      }
     } finally {
       setIsSendingCode(false);
     }
@@ -43,8 +48,9 @@ export function SignInPage() {
       await signIn(email, code);
       setMessage({ type: 'success', text: 'Signed in successfully' });
       navigate('/');
-    } catch {
-      setMessage({ type: 'error', text: 'Invalid code or expired' });
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Invalid code or expired';
+      setMessage({ type: 'error', text: errorMessage });
     } finally {
       setIsVerifying(false);
     }
