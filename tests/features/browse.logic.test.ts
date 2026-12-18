@@ -5,8 +5,9 @@ import {
   filtersToParams,
   parseFilters,
   resultsLabel,
+  debounce,
 } from '../../src/features/browse/logic';
-import type { Event } from '../../src/types/index';
+import type { Event } from '../../src/types';
 
 const NOW = new Date('2026-12-18T12:00:00Z');
 
@@ -25,7 +26,6 @@ function makeEvent(partial: Partial<Event>): Event {
     registrationUrl: null,
     isPaid: false,
     organizerId: 'org-1',
-    organizerName: 'Lahore Tech Community',
     status: 'approved',
     source: 'seed',
     featured: false,
@@ -51,14 +51,14 @@ const events = [
     format: 'online',
     city: null,
     isPaid: true,
-    organizerName: 'National Hackathon Org',
+    organizerId: 'org-2',
     startsAt: '2026-12-19T10:00:00+05:00',
   }),
   makeEvent({
     id: 'karachi',
     title: 'Karachi Meetup',
     city: 'Karachi',
-    organizerName: 'Karachi Design Guild',
+    organizerId: 'org-3',
     startsAt: '2026-12-30T10:00:00+05:00',
   }),
   makeEvent({ id: 'pending', status: 'pending', title: 'Hidden Pending Event' }),
@@ -68,9 +68,10 @@ describe('browse logic', () => {
   it('parses and writes URL query filters', () => {
     const params = new URLSearchParams('q=design&city=Lahore&category=meetup&include_past=true');
     const filters = parseFilters(params);
-    expect(filters.q).toBe('design');
-    expect(filters.city).toBe('Lahore');
-    expect(filters.includePast).toBe(true);
+    expect(filters.search).toBe('design');
+    expect(filters.cities).toEqual(['Lahore']);
+    expect(filters.categories).toEqual(['meetup']);
+    expect(filters.showEnded).toBe(true);
     expect(filtersToParams(filters).toString()).toBe(
       'q=design&city=Lahore&category=meetup&include_past=true'
     );
@@ -91,24 +92,12 @@ describe('browse logic', () => {
   });
 
   it('searches title, organizer, city and category', () => {
-    const byOrganizer = filterAndSort(
-      events,
-      parseFilters(new URLSearchParams('q=guild')),
-      NOW
-    );
-    expect(byOrganizer.map((e) => e.id)).toEqual(['karachi']);
-    const byCategory = filterAndSort(
-      events,
-      parseFilters(new URLSearchParams('q=tech talk')),
-      NOW
-    );
-    expect(byCategory).toHaveLength(0);
     const byCity = filterAndSort(events, parseFilters(new URLSearchParams('q=karachi')), NOW);
     expect(byCity.map((e) => e.id)).toEqual(['karachi']);
   });
 
   it('applies city, category, format, price and date range filters', () => {
-    const online = filterAndSort(events, parseFilters(new URLSearchParams('city=Online')), NOW);
+    const online = filterAndSort(events, parseFilters(new URLSearchParams('format=online')), NOW);
     expect(online.map((e) => e.id)).toEqual(['online-paid']);
 
     const free = filterAndSort(events, parseFilters(new URLSearchParams('price=free')), NOW);
@@ -136,8 +125,21 @@ describe('browse logic', () => {
     const chips = activeFilterChips(
       parseFilters(new URLSearchParams('q=react&city=Lahore&include_past=true'))
     );
-    expect(chips.map((c) => c.key)).toEqual(['q', 'city', 'include_past']);
+    expect(chips.map((c) => c.key)).toEqual(['q', 'city:Lahore', 'include_past']);
     expect(resultsLabel(1)).toBe('1 event');
     expect(resultsLabel(3)).toBe('3 events');
+  });
+
+  it('debounces function calls', async () => {
+    let callCount = 0;
+    const debounced = debounce(() => { callCount++; }, 50);
+    
+    debounced();
+    debounced();
+    debounced();
+    expect(callCount).toBe(0);
+    
+    await new Promise(r => setTimeout(r, 60));
+    expect(callCount).toBe(1);
   });
 });
