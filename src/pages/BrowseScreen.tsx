@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { EventCard } from '../components/EventCard';
 import { EmptyState } from '../components/EmptyState';
 import { CardSkeletonList } from '../components/Skeleton';
+import { FilterPanel } from '../components/FilterPanel';
 import { createStore } from '../data/store';
 import { getApprovedEvents } from '../data/seed';
 import { filterEvents, sortEventsByStartDate, isEventEnded } from '../lib/dates';
@@ -23,8 +24,19 @@ const DEFAULT_FILTERS = {
 };
 
 export function BrowseScreen() {
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<{
+  search: string;
+  cities: string[];
+  categories: EventCategory[];
+  formats: EventFormat[];
+  dateRange: 'all' | 'this_week' | 'this_month' | 'custom';
+  customStartDate: string | null;
+  customEndDate: string | null;
+  price: 'free' | 'paid' | 'any';
+  showEnded: boolean;
+}>(DEFAULT_FILTERS);
   const [showEnded, setShowEnded] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -43,9 +55,51 @@ export function BrowseScreen() {
     setFilters((prev) => ({ ...prev, search: value }));
   }, []);
 
+  const toggleFilter = useCallback((key: string, value: string | boolean) => {
+    setFilters((prev) => {
+      const next = { ...prev };
+      switch (key) {
+        case 'city': {
+          const cities = prev.cities.includes(value as string)
+            ? prev.cities.filter((c) => c !== value)
+            : [...prev.cities, value as string];
+          return { ...next, cities };
+        }
+        case 'category': {
+          const cats = prev.categories.includes(value as EventCategory)
+            ? prev.categories.filter((c) => c !== value)
+            : [...prev.categories, value as EventCategory];
+          return { ...next, categories: cats };
+        }
+        case 'format': {
+          const fmts = prev.formats.includes(value as EventFormat)
+            ? prev.formats.filter((f) => f !== value)
+            : [...prev.formats, value as EventFormat];
+          return { ...next, formats: fmts };
+        }
+        case 'price': {
+          return { ...next, price: value as typeof DEFAULT_FILTERS.price };
+        }
+        case 'showEnded': {
+          return { ...next, showEnded: value as boolean };
+        }
+        default:
+          return prev;
+      }
+    });
+  }, []);
+
+  const setDateRange = useCallback(
+    (range: 'all' | 'this_week' | 'this_month' | 'custom', start?: string | null, end?: string | null) => {
+      setFilters((prev) => ({ ...prev, dateRange: range, customStartDate: start ?? null, customEndDate: end ?? null }));
+    },
+    []
+  );
+
   const clearAllFilters = useCallback(() => {
     setFilters(DEFAULT_FILTERS);
     setShowEnded(false);
+    setIsFilterOpen(false);
   }, []);
 
   const isSaved = (eventId: string) => savedIds.includes(eventId);
@@ -95,14 +149,25 @@ export function BrowseScreen() {
         <div className="browse-toolbar__controls">
           <button
             type="button"
-            className="browse-toolbar__filter-btn"
-            onClick={() => {}}
+            className={`browse-toolbar__filter-btn${isFilterOpen ? ' browse-toolbar__filter-btn--active' : ''}`}
+            onClick={() => setIsFilterOpen(!isFilterOpen)}
             aria-label="Open filters"
+            aria-expanded={isFilterOpen}
           >
             Filters
           </button>
         </div>
       </div>
+
+      {isFilterOpen && (
+        <FilterPanel
+          filters={filters}
+          onChange={toggleFilter}
+          onSetDateRange={setDateRange}
+          onClearAll={clearAllFilters}
+          onClose={() => setIsFilterOpen(false)}
+        />
+      )}
 
       <div className="browse-search">
         <input

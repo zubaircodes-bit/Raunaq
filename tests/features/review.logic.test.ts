@@ -42,7 +42,7 @@ const makeReviewLog = (partial: Partial<ReviewLog>): ReviewLog => ({
   id: 'log-1',
   eventId: 'evt-1',
   reviewerId: 'reviewer-1',
-  action: 'approved',
+  action: 'approve',
   note: 'Approved',
   createdAt: '2026-12-01T00:00:00Z',
   ...partial,
@@ -57,10 +57,10 @@ describe('review logic', () => {
   ];
 
   const reviewLogs: ReviewLog[] = [
-    makeReviewLog({ id: 'log-1', eventId: 'evt-1', action: 'approved', createdAt: '2026-12-01T00:00:00Z' }),
-    makeReviewLog({ id: 'log-2', eventId: 'evt-2', action: 'rejected', createdAt: '2026-12-02T00:00:00Z' }),
-    makeReviewLog({ id: 'log-3', eventId: 'evt-3', action: 'edited', createdAt: '2026-12-03T00:00:00Z' }),
-    makeReviewLog({ id: 'log-4', eventId: 'evt-1', action: 'approved', createdAt: '2026-12-04T00:00:00Z' }),
+    makeReviewLog({ id: 'log-1', eventId: 'evt-1', action: 'approve', createdAt: '2026-12-01T00:00:00Z' }),
+    makeReviewLog({ id: 'log-2', eventId: 'evt-2', action: 'reject', createdAt: '2026-12-02T00:00:00Z' }),
+    makeReviewLog({ id: 'log-3', eventId: 'evt-3', action: 'edit', createdAt: '2026-12-03T00:00:00Z' }),
+    makeReviewLog({ id: 'log-4', eventId: 'evt-1', action: 'approve', createdAt: '2026-12-04T00:00:00Z' }),
   ];
 
   describe('getReviewQueueItems', () => {
@@ -206,9 +206,9 @@ describe('review logic', () => {
     });
 
     it('filters by action', () => {
-      const filtered = filterReviewLog(reviewLogs, { action: 'rejected' });
+      const filtered = filterReviewLog(reviewLogs, { action: 'reject' });
       expect(filtered).toHaveLength(1);
-      expect(filtered[0].action).toBe('rejected');
+      expect(filtered[0].action).toBe('reject');
     });
 
     it('filters by date range', () => {
