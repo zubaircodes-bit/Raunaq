@@ -176,7 +176,7 @@ export function validateForm(values: EventFormValues): ValidationErrors {
   const descErr = validateDescription(values.description);
   if (descErr) errors.description = descErr;
 
-  const regErr = validateRegistrationUrl(values.registrationUrl);
+  const regErr = validateRegistrationUrl(values.registrationUrl ?? '');
   if (regErr) errors.registrationUrl = regErr;
 
   const orgErr = validateOrganizerName(values.organizerName);
@@ -195,16 +195,16 @@ export function validateStep1(values: Pick<EventFormValues, 'title' | 'category'
   const errors: ValidationErrors = {};
   const titleErr = validateTitle(values.title);
   if (titleErr) errors.title = titleErr;
-  const categoryErr = validateCategory(values.category || undefined);
+  const categoryErr = validateCategory(values.category as EventCategory | undefined);
   if (categoryErr) errors.category = categoryErr;
-  const formatErr = validateFormat(values.format || undefined);
+  const formatErr = validateFormat(values.format as EventFormat | undefined);
   if (formatErr) errors.format = formatErr;
   return errors;
 }
 
 export function validateStep2(values: Pick<EventFormValues, 'city' | 'venueOrUrl' | 'startsAt' | 'endsAt' | 'timeZone' | 'format'>): ValidationErrors {
   const errors: ValidationErrors = {};
-  const cityErr = validateCity(values.city, values.format);
+  const cityErr = validateCity(values.city, values.format as EventFormat | undefined);
   if (cityErr) errors.city = cityErr;
   const venueErr = validateVenueOrUrl(values.venueOrUrl);
   if (venueErr) errors.venueOrUrl = venueErr;
@@ -221,7 +221,7 @@ export function validateStep3(values: Pick<EventFormValues, 'description' | 'reg
   const errors: ValidationErrors = {};
   const descErr = validateDescription(values.description);
   if (descErr) errors.description = descErr;
-  const regErr = validateRegistrationUrl(values.registrationUrl);
+  const regErr = validateRegistrationUrl(values.registrationUrl ?? '');
   if (regErr) errors.registrationUrl = regErr;
   const orgErr = validateOrganizerName(values.organizerName);
   if (orgErr) errors.organizerName = orgErr;

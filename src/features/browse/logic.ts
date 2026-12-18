@@ -33,8 +33,8 @@ export function filtersToParams(filters: BrowseFilters): URLSearchParams {
   return params;
 }
 
-export function filterAndSort(events: Event[], filters: BrowseFilters): Event[] {
-  let filtered = filterEvents(events, { ...filters, search: filters.search });
+export function filterAndSort(events: Event[], filters: BrowseFilters, now: Date = new Date()): Event[] {
+  let filtered = filterEvents(events, { ...filters, search: filters.search }, now);
   filtered = sortEventsByStartDate(filtered);
   return filtered;
 }

@@ -79,6 +79,10 @@ export function isEventUpcoming(event: Event): boolean {
   return new Date(event.startsAt).getTime() > Date.now();
 }
 
+export function isEventPast(event: Event): boolean {
+  return new Date(event.startsAt).getTime() < Date.now();
+}
+
 export function sortEventsByStartDate(events: Event[]): Event[] {
   return [...events].sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime());
 }
@@ -96,7 +100,8 @@ export function filterEvents(
     showEnded?: boolean;
     search?: string;
     status?: 'approved' | 'pending' | 'rejected' | 'all';
-  }
+  },
+  now: Date = new Date()
 ): Event[] {
   let filtered = [...events];
 
@@ -125,7 +130,7 @@ export function filterEvents(
   }
 
   if (!filters.showEnded) {
-    filtered = filtered.filter(e => !isEventEnded(e));
+    filtered = filtered.filter(e => !isEventEnded(e, now));
   }
 
   if (filters.dateRange && filters.dateRange !== 'all') {

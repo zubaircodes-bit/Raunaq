@@ -10,6 +10,46 @@ export type EventStatus = 'pending' | 'approved' | 'rejected';
 export type EventSource = 'submission' | 'seed';
 export type TextDir = 'auto' | 'ltr' | 'rtl';
 export type ReminderOffset = '1d' | '1h';
+export type UserRole = 'user' | 'reviewer' | 'admin';
+export type ThemeMode = 'light' | 'dark' | 'system';
+export type ReviewAction = 'approve' | 'reject' | 'edit' | 'restore';
+
+export interface FilterState {
+  cities: string[];
+  categories: EventCategory[];
+  formats: EventFormat[];
+  dateRange: 'all' | 'this_week' | 'this_month' | 'custom';
+  customStartDate: string | null;
+  customEndDate: string | null;
+  price: 'free' | 'paid' | 'any';
+  showEnded: boolean;
+}
+
+export interface EventFormValues {
+  title: string;
+  category: EventCategory | '';
+  format: EventFormat | '';
+  city: string | null;
+  venueOrUrl: string;
+  startsAt: string;
+  endsAt: string | null;
+  timeZone: string;
+  description: string;
+  registrationUrl: string | null;
+  organizerName: string;
+  contact: string;
+  consent: boolean;
+}
+
+export interface ValidationErrors {
+  [key: string]: string;
+}
+
+export interface SavedEvent {
+  userId: string;
+  eventId: string;
+  createdAt: string;
+}
 
 export interface Event {
   id: string;
@@ -35,13 +75,15 @@ export interface Event {
   rejectionReason: string | null;
   createdAt: string;
   updatedAt: string;
+  createdBy?: string | null;
 }
 
 export interface Organizer {
   id: string;
   name: string;
   bio: string;
-  contactEmail: string;
+  contactEmail?: string;
+  createdAt: string;
 }
 
 export interface Submission {
@@ -72,20 +114,22 @@ export interface ReviewLogEntry {
 
 export type ProfileRole = 'user' | 'reviewer' | 'admin';
 export type ThemePref = 'light' | 'dark' | 'system';
-export type NotificationMode = 'in_app' | 'in_app_and_browser';
+export type NotificationMode = 'in_app' | 'in_app_and_browser' | 'off' | 'push';
 
 export interface Profile {
   id: string;
   maskedEmail: string;
-  displayName: string;
+  displayName: string | null;
   role: ProfileRole;
   defaultCity: string | null;
   theme: ThemePref;
   notificationMode: NotificationMode;
+  createdAt?: string;
 }
 
 export interface Reminder {
   id: string;
+  userId: string;
   eventId: string;
   offset: ReminderOffset;
   createdAt: string;
@@ -102,7 +146,7 @@ export interface ReviewLog {
   eventId?: string;
   eventTitle?: string | null;
   action: string;
-  reviewer: string;
+  reviewerId: string;
   note: string | null;
   createdAt: string;
 }

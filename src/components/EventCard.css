@@ -92,6 +92,12 @@
   color: var(--color-text-secondary);
 }
 
+.event-card__meta-tz {
+  font-size: var(--type-scale-0);
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
 .separator,
 .save-button {
   display: inline-flex;
@@ -141,6 +147,14 @@
 .save-button:focus-visible {
   outline: 3px solid var(--color-border-focus);
   outline-offset: 2px;
+}
+
+.event-card--saved .event-card__top {
+  position: relative;
+}
+
+.event-card--saved {
+  border-color: var(--ink);
 }
 
 @media (min-width: 720px) {

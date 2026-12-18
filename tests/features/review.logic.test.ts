@@ -135,17 +135,17 @@ describe('review logic', () => {
 
   describe('createReviewLogEntry', () => {
     it('creates log entry with all fields', () => {
-      const entry = createReviewLogEntry('evt-1', 'reviewer-1', 'approved', 'Looks good');
+      const entry = createReviewLogEntry('evt-1', 'reviewer-1', 'approve', 'Looks good');
       expect(entry).toEqual({
         eventId: 'evt-1',
         reviewerId: 'reviewer-1',
-        action: 'approved',
+        action: 'approve',
         note: 'Looks good',
       });
     });
 
     it('handles null note', () => {
-      const entry = createReviewLogEntry('evt-1', 'reviewer-1', 'rejected', null);
+      const entry = createReviewLogEntry('evt-1', 'reviewer-1', 'reject', null);
       expect(entry.note).toBeNull();
     });
   });

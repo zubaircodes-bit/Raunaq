@@ -16,7 +16,7 @@ import {
   saveDraftSubmission,
   clearDraftSubmission,
 } from '../../src/features/submit/logic';
-import type { EventFormValues } from '../../src/types';
+import type { EventFormValues, EventCategory } from '../../src/types';
 
 describe('submit logic', () => {
   const validStep1Values: EventFormValues = {
@@ -196,7 +196,7 @@ describe('submit logic', () => {
     });
 
     it('merges draft with empty values', () => {
-      const draft = { title: 'Draft Title', category: 'hackathon' };
+      const draft: Partial<EventFormValues> = { title: 'Draft Title', category: 'hackathon' as EventCategory };
       saveDraftSubmission(draft);
       const values = getInitialFormValues();
       expect(values.title).toBe('Draft Title');
@@ -228,7 +228,7 @@ describe('submit logic', () => {
 
   describe('draft management', () => {
     it('saves and retrieves draft', () => {
-      const draft = { title: 'Draft Title', category: 'meetup' };
+      const draft: Partial<EventFormValues> = { title: 'Draft Title', category: 'meetup' as EventCategory };
       saveDraftSubmission(draft);
       const retrieved = getDraftSubmission();
       expect(retrieved?.title).toBe('Draft Title');

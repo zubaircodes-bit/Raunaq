@@ -15,6 +15,7 @@ import type { Profile, ThemeMode, NotificationMode } from '../../src/types';
 describe('profile logic', () => {
   const mockProfile: Profile = {
     id: 'user-1',
+    maskedEmail: 'j***@example.com',
     displayName: 'John Doe',
     role: 'user',
     defaultCity: 'Lahore',

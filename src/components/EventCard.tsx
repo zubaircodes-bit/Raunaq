@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Event } from '../types/index';
-import { isEventPast } from '../lib/dates';
+import { isEventPast, formatTimeZoneAbbreviation } from '../lib/dates';
 import { Chip } from './Chip';
 import { DateBlock } from './DateBlock';
 import './EventCard.css';
@@ -20,19 +20,31 @@ export interface EventCardProps {
   event: Event;
   saved: boolean;
   onToggleSave: () => void;
+  ended?: boolean;
+  tzDiffers?: boolean;
+  userTimeZone?: string;
 }
 
-export function EventCard({ event, saved, onToggleSave }: EventCardProps) {
-  const ended = isEventPast(event);
+export function EventCard({
+  event,
+  saved,
+  onToggleSave,
+  ended: passedEnded,
+  tzDiffers = false,
+  userTimeZone,
+}: EventCardProps) {
+  const ended = passedEnded ?? isEventPast(event);
+  const userTz = userTimeZone || Intl.DateTimeFormat().resolvedOptions().timeZone;
   const timeStr = new Date(event.startsAt).toLocaleTimeString(undefined, {
     hour: '2-digit',
     minute: '2-digit',
+    timeZone: userTz,
   });
   const tone: Tint = ended ? 'blush' : (CATEGORY_TONE[event.category] ?? 'mint');
 
   return (
     <article
-      className={`event-card${ended ? ' event-card--ended' : ''}`}
+      className={`event-card${ended ? ' event-card--ended' : ''}${saved ? ' event-card--saved' : ''}`}
       data-testid="event-card"
       data-status={event.status}
     >
@@ -56,7 +68,7 @@ export function EventCard({ event, saved, onToggleSave }: EventCardProps) {
           <span className="save-button__icon" aria-hidden="true">
             {saved ? '★' : '☆'}
           </span>
-          <span>{saved ? 'Saved' : 'Save'}</span>
+          <span>{saved ? 'SAVED' : 'Save'}</span>
         </button>
       </div>
 
@@ -70,6 +82,11 @@ export function EventCard({ event, saved, onToggleSave }: EventCardProps) {
           </h3>
           <p className="event-card__meta">
             <span>{timeStr}</span>
+            {tzDiffers && (
+              <span className="event-card__meta-tz">
+                &middot; {formatTimeZoneAbbreviation(event.timeZone)}
+              </span>
+            )}
             <span aria-hidden="true">&middot;</span>
             <span>{event.organizerName ?? 'Organizer'}</span>
           </p>
