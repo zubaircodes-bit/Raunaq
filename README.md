@@ -106,14 +106,39 @@ The app follows the bold, graphic style defined in [DESIGN.md](./DESIGN.md):
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start Expo dev server |
+| `npm run dev` | Start Expo dev server (mobile) / Vite dev server (web) |
 | `npm run build` | Export for web |
 | `npm run lint` | Run oxlint |
-| `npm run test` | Run Jest tests |
+| `npm run test` | Run vitest tests |
 | `npm run check` | Lint + typecheck + test |
-| `npm run android` | Run on Android emulator |
-| `npm run ios` | Run on iOS simulator |
-| `npm run web` | Run in browser |
+
+### Web Version (Vite + React Router)
+
+The web version runs on Vite with react-router-dom at `localhost:5173`.
+
+| Route | Description |
+|-------|-------------|
+| `/` | Browse events with search, filters, and saved state |
+| `/events/:id` | Event detail view |
+| `/saved` | Saved events |
+| `/submit` | Submit a new event (pending review) |
+| `/review` | Review queue (passcode required: `raunaq2026`) |
+
+**Reviewer access**: Navigate to `/review`, enter passcode `raunaq2026` and your name to access the moderation queue. Approve, reject, or restore pending submissions. Approved events appear on the browse page.
+
+```bash
+# Start web dev server
+npm run dev
+
+# Run tests
+npm test
+
+# Typecheck
+npx tsc --noEmit
+
+# Lint
+npm run lint
+```
 
 ## Environment Variables
 
