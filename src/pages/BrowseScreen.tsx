@@ -40,9 +40,16 @@ export function BrowseScreen() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [savedIds, setSavedIds] = useState<string[]>(store.state.user.savedEventIds);
 
   const allEvents = getApprovedEvents();
-  const savedIds = store.state.user.savedEventIds;
+
+  useEffect(() => {
+    const unsubscribe = store.subscribe(() => {
+      setSavedIds(store.state.user.savedEventIds);
+    });
+    return unsubscribe;
+  }, [store]);
 
   useEffect(() => {
     setIsLoading(true);
@@ -112,7 +119,6 @@ export function BrowseScreen() {
   }, []);
 
   const isSaved = (eventId: string) => savedIds.includes(eventId);
-
   const toggleSave = (eventId: string) => {
     if (isSaved(eventId)) {
       store.dispatch({ type: 'UNSAVE_EVENT', payload: eventId });
