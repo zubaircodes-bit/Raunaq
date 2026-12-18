@@ -51,7 +51,7 @@ Make the app installable as a PWA with a manifest and a basic service worker for
 - **Typography:** One clear sans-serif family for body and headings. Use a system font stack as the fallback. Sizes should scale with the viewport.
 - **Corners and spacing:** Rounded corners on cards and buttons. Use a consistent spacing scale, such as 4, 8, 12, 16, 24, and 32 pixels.
 - **Icons:** Use a single icon set consistently. Do not mix icon styles.
-- **Language:** The interface is in English. Event titles can be in English or Urdu. Support right-to-left text inside event descriptions when the text is in Urdu, using the `dir` attribute on the element that holds the text.
+- **Language:** The interface is in English. Event titles are in English. Support right-to-left text inside event descriptions when needed, using the `dir` attribute on the element that holds the text.
 - **Accessibility:**
   - Color contrast must meet WCAG AA for text and interactive elements in both themes.
   - Every form field has a visible label, not only a placeholder.
@@ -254,7 +254,7 @@ Spread them across:
 - All six categories.
 - Free and paid.
 - Past, upcoming this week, and upcoming later in the month.
-- At least three in Urdu-language titles or descriptions, with the correct `dir` attribute.
+- At least three with descriptions in a right-to-left language, with the correct `dir` attribute.
 - At least two with the status `pending`, so the review queue has content.
 
 Seed data lives in one file, clearly labelled as placeholder data for the prototype.
