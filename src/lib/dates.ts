@@ -70,9 +70,9 @@ export function getRelativeTime(date: Date | string): string {
   return 'Now';
 }
 
-export function isEventEnded(event: Event): boolean {
+export function isEventEnded(event: Event, now: Date = new Date()): boolean {
   const endTime = event.endsAt ? new Date(event.endsAt).getTime() : new Date(event.startsAt).getTime() + 3 * 60 * 60 * 1000;
-  return Date.now() > endTime;
+  return now.getTime() > endTime;
 }
 
 export function isEventUpcoming(event: Event): boolean {
