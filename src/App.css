@@ -72,6 +72,64 @@
   background: var(--paper);
 }
 
+.app-header__signin {
+  min-height: 38px;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-left: 16px;
+}
+
+.app-header__signin:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.app-header__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 16px;
+}
+
+.app-header__user-name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lemon);
+}
+
+.app-header__signout {
+  min-height: 38px;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.app-header__signout:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.app-header__signin:focus-visible,
+.app-header__signout:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
 .app-header__brand {
   display: flex;
   align-items: center;

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { Chip } from '../components/Chip';
 import { DateBlock } from '../components/DateBlock';
@@ -7,13 +7,16 @@ import { EmptyState } from '../components/EmptyState';
 import { getApprovedEvents, getEventById } from '../data/seed';
 import { createStore } from '../data/store';
 import { isEventEnded, formatTimeZoneAbbreviation } from '../lib/dates';
+import { useAuth } from '../contexts/AuthContext';
 import type { Event } from '../types';
 import './EventDetail.css';
 
 const store = createStore(getApprovedEvents());
 
 export function EventDetailPage() {
+  const { isAuthenticated } = useAuth();
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [event, setEvent] = useState<Event | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -131,6 +134,10 @@ export function EventDetailPage() {
                   type="button"
                   className={`save-button${saved ? ' is-saved' : ''}`}
                   onClick={() => {
+                    if (!isAuthenticated) {
+                      navigate('/signin');
+                      return;
+                    }
                     if (saved) {
                       store.dispatch({ type: 'UNSAVE_EVENT', payload: event.id });
                     } else {

@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { createStore } from '../data/store';
 import { getApprovedEvents } from '../data/seed';
+import { useAuth } from '../contexts/AuthContext';
 import type { Event, EventFormValues } from '../types';
 import {
   validateStep1,
@@ -30,12 +31,39 @@ const FORMATS: Array<{ value: string; label: string }> = [
 ];
 
 export function SubmitPage() {
+  const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [values, setValues] = useState<EventFormValues>(emptyFormValues);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  if (!isAuthenticated) {
+    return (
+      <div className="submit-page">
+        <header className="submit-header">
+          <div className="submit-header__brand">
+            <span className="submit-header__brand-text">Raunaq</span>
+            <span className="submit-header__brand-dot">·</span>
+            <span className="submit-header__brand-sub">Pakistan</span>
+          </div>
+          <Link to="/" className="submit-header__back">
+            ← Back to events
+          </Link>
+        </header>
+        <main className="submit-main">
+          <div className="submit-auth-prompt">
+            <h1>Sign in to submit events</h1>
+            <p>You need an account to submit events. Please sign in to continue.</p>
+            <Button variant="primary" onClick={() => navigate('/signin')}>
+              Sign in
+            </Button>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   const setField = useCallback((name: string, value: string) => {
     setValues((prev: EventFormValues) => ({ ...prev, [name]: value }));

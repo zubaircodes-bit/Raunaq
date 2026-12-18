@@ -1,0 +1,103 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
+import { sendSignInCode } from '../lib/api';
+import './SignIn.css';
+
+export function SignInPage() {
+  const { signIn } = useAuth();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
+  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [isSendingCode, setIsSendingCode] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
+
+  const handleSendCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setMessage(null);
+    if (!email || !email.includes('@')) {
+      setMessage({ type: 'error', text: 'Please enter a valid email' });
+      return;
+    }
+    setIsSendingCode(true);
+    try {
+      const result = await sendSignInCode(email);
+      setMessage({ type: 'success', text: result.message || 'Code sent' });
+    } catch {
+      setMessage({ type: 'error', text: 'Failed to send code' });
+    } finally {
+      setIsSendingCode(false);
+    }
+  };
+
+  const handleVerify = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setMessage(null);
+    if (!email || !code) {
+      setMessage({ type: 'error', text: 'Email and code required' });
+      return;
+    }
+    setIsVerifying(true);
+    try {
+      await signIn(email, code);
+      setMessage({ type: 'success', text: 'Signed in successfully' });
+      navigate('/');
+    } catch {
+      setMessage({ type: 'error', text: 'Invalid code or expired' });
+    } finally {
+      setIsVerifying(false);
+    }
+  };
+
+  return (
+    <div className="signin-page">
+      <div className="signin-card">
+        <h1 className="signin-title">Sign in to Raunaq</h1>
+        <p className="signin-subtitle">Enter your email, we'll send you a 6-digit code.</p>
+        {message && (
+          <div className={`signin-message signin-message--${message.type}`}>{message.text}</div>
+        )}
+        <form onSubmit={handleSendCode} className="signin-form">
+          <div className="signin-field">
+            <label className="signin-label">Email</label>
+            <input
+              type="email"
+              className="signin-input"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+            />
+          </div>
+          <button type="submit" className="signin-button" disabled={isSendingCode}>
+            {isSendingCode ? 'Sending...' : 'Send Code'}
+          </button>
+        </form>
+        {email && (
+          <form onSubmit={handleVerify} className="signin-form">
+            <div className="signin-field">
+              <label className="signin-label">6-digit code</label>
+              <input
+                type="text"
+                inputMode="numeric"
+                maxLength={6}
+                className="signin-input"
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+                placeholder="123456"
+              />
+            </div>
+            <button type="submit" className="signin-button" disabled={isVerifying}>
+              {isVerifying ? 'Verifying...' : 'Verify'}
+            </button>
+          </form>
+        )}
+        <Link to="/" className="signin-back">
+          ← Back to events
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export default SignInPage;

@@ -1,18 +1,48 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { EventCard } from '../components/EventCard';
 import { EmptyState } from '../components/EmptyState';
 import { CardSkeletonList } from '../components/Skeleton';
 import { createStore } from '../data/store';
 import { getApprovedEvents } from '../data/seed';
+import { useAuth } from '../contexts/AuthContext';
 import { sortEventsByStartDate, isEventEnded } from '../lib/dates';
+import { Button } from '../components/Button';
 import './Saved.css';
 
 const store = createStore(getApprovedEvents());
 
 export function SavedPage() {
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  if (!isAuthenticated) {
+    return (
+      <div className="saved-page">
+        <header className="saved-header">
+          <div className="saved-header__brand">
+            <span className="saved-header__brand-text">Raunaq</span>
+            <span className="saved-header__brand-dot">·</span>
+            <span className="saved-header__brand-sub">Pakistan</span>
+          </div>
+          <Link to="/" className="saved-header__back">
+            ← Back to events
+          </Link>
+        </header>
+        <main className="saved-main">
+          <div className="submit-auth-prompt">
+            <h1>Sign in to see your saved events</h1>
+            <p>Events you save are tied to your account. Please sign in to continue.</p>
+            <Button variant="primary" onClick={() => navigate('/signin')}>
+              Sign in
+            </Button>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   useEffect(() => {
     setIsLoading(true);

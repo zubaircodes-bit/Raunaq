@@ -3,16 +3,20 @@ import { BrowseScreen } from './pages/BrowseScreen';
 import { SavedPage } from './pages/SavedPage';
 import { EventDetailPage } from './pages/EventDetailPage';
 import { SubmitPage } from './pages/SubmitPage';
+import { SignInPage } from './pages/SignInPage';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
 import './App.css';
 
 function Header() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { user, signOut, isAuthenticated } = useAuth();
 
   const isHome = location.pathname === '/';
   const isSaved = location.pathname === '/saved';
   const isSubmit = location.pathname === '/submit';
   const isReview = location.pathname === '/review';
+  const isSignIn = location.pathname === '/signin';
 
   return (
     <header className="app-header">
@@ -49,7 +53,20 @@ function Header() {
           Submit event
         </a>
 
-        {!isHome && !isSaved && !isSubmit && !isReview && (
+        {isAuthenticated ? (
+          <div className="app-header__user">
+            <span className="app-header__user-name">{user?.displayName}</span>
+            <button type="button" className="app-header__signout" onClick={() => signOut()}>
+              Sign out
+            </button>
+          </div>
+        ) : (
+          <button type="button" className="app-header__signin" onClick={() => navigate('/signin')}>
+            Sign in
+          </button>
+        )}
+
+        {!isHome && !isSaved && !isSubmit && !isReview && !isSignIn && (
           <button
             type="button"
             className="app-header__back"
@@ -66,13 +83,17 @@ function Header() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/events/:id" element={<EventDetailPage />} />
-      <Route path="/saved" element={<SavedPage />} />
-      <Route path="/submit" element={<SubmitPage />} />
-      <Route path="/review" element={<ReviewPage />} />
-    </Routes>
+    <AuthProvider>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/events/:id" element={<EventDetailPage />} />
+        <Route path="/saved" element={<SavedPage />} />
+        <Route path="/submit" element={<SubmitPage />} />
+        <Route path="/review" element={<ReviewPage />} />
+        <Route path="/signin" element={<SignInPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+      </Routes>
+    </AuthProvider>
   );
 }
 
@@ -83,6 +104,15 @@ function HomePage() {
       <main className="page__main">
         <BrowseScreen />
       </main>
+    </div>
+  );
+}
+
+function AdminPage() {
+  return (
+    <div className="page">
+      <Header />
+      <div className="placeholder">Admin page</div>
     </div>
   );
 }

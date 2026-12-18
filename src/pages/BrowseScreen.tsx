@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { EventCard } from '../components/EventCard';
 import { EmptyState } from '../components/EmptyState';
 import { CardSkeletonList } from '../components/Skeleton';
@@ -6,6 +7,7 @@ import { FilterPanel } from '../components/FilterPanel';
 import { createStore } from '../data/store';
 import { getApprovedEvents } from '../data/seed';
 import { filterEvents, sortEventsByStartDate, isEventEnded } from '../lib/dates';
+import { useAuth } from '../contexts/AuthContext';
 import type { EventCategory, EventFormat } from '../types';
 import './Browse.css';
 
@@ -24,6 +26,8 @@ const DEFAULT_FILTERS = {
 };
 
 export function BrowseScreen() {
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   const [filters, setFilters] = useState<{
   search: string;
   cities: string[];
@@ -120,6 +124,10 @@ export function BrowseScreen() {
 
   const isSaved = (eventId: string) => savedIds.includes(eventId);
   const toggleSave = (eventId: string) => {
+    if (!isAuthenticated) {
+      navigate('/signin');
+      return;
+    }
     if (isSaved(eventId)) {
       store.dispatch({ type: 'UNSAVE_EVENT', payload: eventId });
     } else {
