@@ -1,0 +1,231 @@
+.event-detail-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-detail-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.event-detail-skeleton {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.event-detail-error {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.event-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  flex: 1;
+}
+
+.event-detail-header {
+  margin-bottom: 20px;
+}
+
+.event-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-border);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.event-detail-back:hover {
+  background: var(--lemon);
+}
+
+.event-detail-back:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.event-detail-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  background: var(--paper);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+}
+
+.event-detail__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.event-detail__content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.event-detail__title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+}
+
+.event-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  font-size: var(--type-scale-0);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.event-detail__meta-tz {
+  font-size: var(--type-scale-0);
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.event-detail__description {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-detail__section-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.event-detail__description-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.event-detail__section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.event-detail__section-text {
+  font-size: 15px;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.event-detail__registration-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.event-detail__registration-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.event-detail__registration-link:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.event-detail__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.save-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  background: var(--color-background);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.save-button:hover:not(:disabled) {
+  background: var(--lemon);
+}
+
+.save-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.save-button:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.save-button__icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.save-button.is-saved {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.save-button.is-saved:hover {
+  background: var(--ink);
+}
+
+@media (min-width: 720px) {
+  .event-detail-card {
+    grid-template-columns: 260px 1fr;
+  }
+}

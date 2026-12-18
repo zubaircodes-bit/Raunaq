@@ -1,0 +1,160 @@
+import { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { Button } from '../components/Button';
+import { Chip } from '../components/Chip';
+import { DateBlock } from '../components/DateBlock';
+import { EmptyState } from '../components/EmptyState';
+import { getApprovedEvents, getEventById } from '../data/seed';
+import { createStore } from '../data/store';
+import { isEventEnded, formatTimeZoneAbbreviation } from '../lib/dates';
+import type { Event } from '../types';
+import './EventDetail.css';
+
+const store = createStore(getApprovedEvents());
+
+export function EventDetailPage() {
+  const { id } = useParams<{ id: string }>();
+  const [event, setEvent] = useState<Event | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setIsLoading(true);
+    if (!id) {
+      setError('Event not found');
+      setIsLoading(false);
+      return;
+    }
+    const ev = getEventById(id);
+    if (!ev) {
+      setError('Event not found');
+    } else {
+      setEvent(ev);
+    }
+    setIsLoading(false);
+  }, [id]);
+
+  const saved = event ? store.state.user.savedEventIds.includes(event.id) : false;
+  const ended = event ? isEventEnded(event) : false;
+  const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const tzDiffers = event ? event.timeZone !== userTz : false;
+
+  const timeStr = event
+    ? new Date(event.startsAt).toLocaleTimeString(undefined, {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: userTz,
+      })
+    : '';
+
+  return (
+    <div className="event-detail-page">
+      {isLoading && (
+        <div className="event-detail-loading">
+          <div className="event-detail-skeleton" />
+        </div>
+      )}
+
+      {!isLoading && error && (
+        <div className="event-detail-error">
+          <EmptyState
+            title="Event not found"
+            description={error ?? ''}
+            actionLabel="Back to events"
+            onAction={() => {}}
+          />
+        </div>
+      )}
+
+      {!isLoading && !error && event && (
+        <div className="event-detail">
+          <header className="event-detail-header">
+            <Link to="/" className="event-detail-back">
+              ← Back to events
+            </Link>
+          </header>
+
+          <article className="event-detail-card">
+            <div className="event-detail__badges">
+              <Chip label={event.category.replace(/_/g, ' ')} tone="ink" />
+              <Chip label={event.format.replace(/_/g, ' ')} />
+              <Chip label={event.city ?? 'Online'} tone="lemon" />
+              {ended ? <Chip label="Ended" tone="blush" /> : null}
+            </div>
+
+            <DateBlock startsAt={event.startsAt} tone={ended ? 'blush' : 'mint'} />
+
+            <div className="event-detail__content">
+              <h1 className="event-detail__title">{event.title}</h1>
+
+              <div className="event-detail__meta">
+                <span>{timeStr}</span>
+                {tzDiffers && (
+                  <span className="event-detail__meta-tz">
+                    &middot; {formatTimeZoneAbbreviation(event.timeZone)}
+                  </span>
+                )}
+                <span aria-hidden="true">&middot;</span>
+                <span>{event.organizerName ?? 'Organizer'}</span>
+              </div>
+
+              <div className="event-detail__description">
+                <h2 className="event-detail__section-title">Description</h2>
+                <p className="event-detail__description-text" dir={event.descriptionDir === 'rtl' ? 'rtl' : undefined}>
+                  {event.description}
+                </p>
+              </div>
+
+              <div className="event-detail__section">
+                <h2 className="event-detail__section-title">Venue</h2>
+                <p className="event-detail__section-text">
+                  {event.format === 'online' ? 'Online event' : event.venueOrUrl}
+                </p>
+              </div>
+
+              {event.registrationUrl && (
+                <div className="event-detail__section">
+                  <h2 className="event-detail__section-title">Registration</h2>
+                  <a
+                    href={event.registrationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="event-detail__registration-link"
+                  >
+                    Register →
+                  </a>
+                </div>
+              )}
+
+              <div className="event-detail__actions">
+                <button
+                  type="button"
+                  className={`save-button${saved ? ' is-saved' : ''}`}
+                  onClick={() => {
+                    if (saved) {
+                      store.dispatch({ type: 'UNSAVE_EVENT', payload: event.id });
+                    } else {
+                      store.dispatch({ type: 'SAVE_EVENT', payload: event.id });
+                    }
+                  }}
+                  disabled={ended}
+                  aria-pressed={saved}
+                >
+                  <span className="save-button__icon" aria-hidden="true">
+                    {saved ? '★' : '☆'}
+                  </span>
+                  <span>{saved ? 'SAVED' : 'Save'}</span>
+                </button>
+                <Button variant="outline" size="sm">
+                  <Link to="/">Back to events</Link>
+                </Button>
+              </div>
+            </div>
+          </article>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default EventDetailPage;

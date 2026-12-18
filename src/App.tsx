@@ -1,6 +1,7 @@
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { BrowseScreen } from './pages/BrowseScreen';
 import { SavedPage } from './pages/SavedPage';
+import { EventDetailPage } from './pages/EventDetailPage';
 import './App.css';
 
 function Header() {
@@ -75,15 +76,6 @@ function HomePage() {
       <main className="page__main">
         <BrowseScreen />
       </main>
-    </div>
-  );
-}
-
-function EventDetailPage() {
-  return (
-    <div className="page">
-      <Header />
-      <div className="placeholder">Event detail placeholder</div>
     </div>
   );
 }
