@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { fetchProfiles, updateProfileRole, blockProfile, unblockProfile, getSessionId } from '../lib/api';
+import { ArrowLeftIcon } from '../components/Icons';
 import './Admin.css';
 
 const ROLES = ['user', 'reviewer', 'admin'] as const;
@@ -103,7 +104,10 @@ export function AdminPage() {
   return (
     <div className="admin-page">
       <header className="admin-header">
-        <Link to="/" className="admin-back">← Back to events</Link>
+        <Link to="/" className="admin-back">
+          <ArrowLeftIcon size={14} fill="currentColor" />
+          <span className="tracking-wide">Back to events</span>
+        </Link>
         <h1>Admin: Accounts</h1>
       </header>
 

@@ -9,6 +9,7 @@ import {
 } from '../features/review/logic';
 import { useAuth } from '../contexts/AuthContext';
 import type { Event, ReviewAction, ReviewLogEntry } from '../types';
+import { ArrowLeftIcon } from '../components/Icons';
 import './Review.css';
 
 const store = createStore(getApprovedEvents());
@@ -43,7 +44,8 @@ export function ReviewPage() {
             </p>
             <div className="review-passcode__actions">
               <Link to="/" className="review-passcode__back">
-                ← Back to events
+                <ArrowLeftIcon size={14} fill="currentColor" />
+                <span className="tracking-wide">Back to events</span>
               </Link>
               <Link to="/signin" className="review-passcode__submit">
                 Sign in
@@ -116,7 +118,8 @@ export function ReviewPage() {
       <header className="review-header">
         <div className="review-header__inner">
           <Link to="/" className="review-header__back">
-            ← Back to events
+            <ArrowLeftIcon size={14} fill="currentColor" />
+            <span className="tracking-wide">Back to events</span>
           </Link>
           <h1 className="review-header__title">Review Queue</h1>
           <span className="review-header__reviewer">

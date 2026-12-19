@@ -96,3 +96,11 @@ ol {
   clip: rect(0, 0, 0, 0);
   border: 0;
 }
+
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+
+.tracking-wide {
+  letter-spacing: 0.05em;
+}

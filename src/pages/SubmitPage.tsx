@@ -11,6 +11,7 @@ import {
   validateStep3,
   emptyFormValues,
 } from '../lib/validation';
+import { ArrowLeftIcon } from '../components/Icons';
 import './Submit.css';
 
 const store = createStore(getApprovedEvents());
@@ -50,7 +51,8 @@ export function SubmitPage() {
             <span className="submit-header__brand-sub">Pakistan</span>
           </div>
           <Link to="/" className="submit-header__back">
-            ← Back to events
+            <ArrowLeftIcon size={14} fill="currentColor" />
+            <span className="tracking-wide">Back to events</span>
           </Link>
         </header>
         <main className="submit-main">
@@ -172,7 +174,8 @@ export function SubmitPage() {
             <span className="submit-header__brand-sub">Pakistan</span>
           </div>
           <Link to="/" className="submit-header__back">
-            ← Back to events
+            <ArrowLeftIcon size={14} fill="currentColor" />
+            <span className="tracking-wide">Back to events</span>
           </Link>
         </header>
 
@@ -206,7 +209,8 @@ export function SubmitPage() {
           <span className="submit-header__brand-sub">Pakistan</span>
         </div>
         <Link to="/" className="submit-header__back">
-          ← Back to events
+          <ArrowLeftIcon size={14} fill="currentColor" />
+          <span className="tracking-wide">Back to events</span>
         </Link>
       </header>
 

@@ -8,6 +8,7 @@ import { getApprovedEvents } from '../data/seed';
 import { useAuth } from '../contexts/AuthContext';
 import { sortEventsByStartDate, isEventEnded } from '../lib/dates';
 import { Button } from '../components/Button';
+import { ArrowLeftIcon } from '../components/Icons';
 import './Saved.css';
 
 const store = createStore(getApprovedEvents());
@@ -28,7 +29,8 @@ export function SavedPage() {
             <span className="saved-header__brand-sub">Pakistan</span>
           </div>
           <Link to="/" className="saved-header__back">
-            ← Back to events
+            <ArrowLeftIcon size={14} fill="currentColor" />
+            <span className="tracking-wide">Back to events</span>
           </Link>
         </header>
         <main className="saved-main">
@@ -66,7 +68,8 @@ export function SavedPage() {
           <span className="saved-header__brand-sub">Pakistan</span>
         </div>
         <Link to="/" className="saved-header__back">
-          ← Back to events
+          <ArrowLeftIcon size={14} fill="currentColor" />
+          <span className="tracking-wide">Back to events</span>
         </Link>
       </header>
 

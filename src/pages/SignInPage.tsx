@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { sendSignInCode } from '../lib/api';
+import { ArrowLeftIcon } from '../components/Icons';
 import './SignIn.css';
 
 export function SignInPage() {
@@ -99,7 +100,8 @@ export function SignInPage() {
           </form>
         )}
         <Link to="/" className="signin-back">
-          ← Back to events
+          <ArrowLeftIcon size={14} fill="currentColor" />
+          <span className="tracking-wide">Back to events</span>
         </Link>
       </div>
     </div>

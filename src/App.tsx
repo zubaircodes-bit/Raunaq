@@ -6,6 +6,7 @@ import { SubmitPage } from './pages/SubmitPage';
 import { SignInPage } from './pages/SignInPage';
 import { AdminPage } from './pages/AdminPage';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { ArrowLeftIcon } from './components/Icons';
 import './App.css';
 
 function Header() {
@@ -74,7 +75,8 @@ function Header() {
             onClick={() => navigate(-1)}
             aria-label="Go back"
           >
-            ← Back
+            <ArrowLeftIcon size={14} fill="currentColor" />
+            <span className="tracking-wide">Back</span>
           </button>
         )}
       </div>

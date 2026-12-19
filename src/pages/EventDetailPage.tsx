@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { Chip } from '../components/Chip';
 import { DateBlock } from '../components/DateBlock';
+import { BookmarkIcon, ArrowLeftIcon, ArrowRightIcon } from '../components/Icons';
 import { EmptyState } from '../components/EmptyState';
 import { getApprovedEvents, getEventById } from '../data/seed';
 import { createStore } from '../data/store';
@@ -73,7 +74,8 @@ export function EventDetailPage() {
         <div className="event-detail">
           <header className="event-detail-header">
             <Link to="/" className="event-detail-back">
-              ← Back to events
+              <ArrowLeftIcon size={14} fill="currentColor" />
+              <span className="tracking-wide">Back to events</span>
             </Link>
           </header>
 
@@ -124,7 +126,8 @@ export function EventDetailPage() {
                     rel="noopener noreferrer"
                     className="event-detail__registration-link"
                   >
-                    Register →
+                    Register
+                    <ArrowRightIcon size={14} fill="currentColor" />
                   </a>
                 </div>
               )}
@@ -148,9 +151,9 @@ export function EventDetailPage() {
                   aria-pressed={saved}
                 >
                   <span className="save-button__icon" aria-hidden="true">
-                    {saved ? '★' : '☆'}
+                    <BookmarkIcon size={14} fill="currentColor" />
                   </span>
-                  <span>{saved ? 'SAVED' : 'Save'}</span>
+                  <span className="tracking-wide">{saved ? 'SAVED' : 'Save'}</span>
                 </button>
                 <Button variant="outline" size="sm">
                   <Link to="/">Back to events</Link>

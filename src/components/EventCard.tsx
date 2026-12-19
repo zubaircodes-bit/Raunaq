@@ -3,6 +3,7 @@ import type { Event } from '../types/index';
 import { isEventPast, formatTimeZoneAbbreviation } from '../lib/dates';
 import { Chip } from './Chip';
 import { DateBlock } from './DateBlock';
+import { BookmarkIcon } from './Icons';
 import './EventCard.css';
 
 type Tint = 'mint' | 'peach' | 'blush' | 'lemon';
@@ -66,9 +67,9 @@ export function EventCard({
           aria-label={saved ? `Remove ${event.title} from saved` : `Save ${event.title}`}
         >
           <span className="save-button__icon" aria-hidden="true">
-            {saved ? '★' : '☆'}
+            <BookmarkIcon size={14} fill="currentColor" />
           </span>
-          <span>{saved ? 'SAVED' : 'Save'}</span>
+          <span className="tracking-wide">{saved ? 'SAVED' : 'Save'}</span>
         </button>
       </div>
 
