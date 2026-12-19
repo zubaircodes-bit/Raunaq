@@ -4,7 +4,6 @@ import { EventCard } from '../components/EventCard';
 import { EmptyState } from '../components/EmptyState';
 import { CardSkeletonList } from '../components/Skeleton';
 import { FilterPanel } from '../components/FilterPanel';
-import { Logo } from '../components/Logo';
 import { createStore } from '../data/store';
 import { getApprovedEvents } from '../data/seed';
 import { filterEvents, sortEventsByStartDate, isEventEnded } from '../lib/dates';
@@ -160,9 +159,6 @@ export function BrowseScreen() {
   return (
     <div className="browse-screen">
       <header className="browse-header">
-        <div className="browse-header__brand">
-          <Logo width={140} height={105} />
-        </div>
         <div className="browse-header__title">Upcoming Events</div>
       </header>
 

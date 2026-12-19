@@ -11,45 +11,6 @@
   margin-bottom: 0;
 }
 
-.browse-header__brand {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 6px;
-  flex-shrink: 0;
-  max-width: 100%;
-}
-
-.browse-header__brand img,
-.browse-header__brand svg {
-  max-width: 100%;
-  height: auto;
-}
-
-.browse-header__brand-text {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 400;
-  letter-spacing: -1px;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.browse-header__brand-dot {
-  color: var(--ink);
-  font-size: 30px;
-  line-height: 1;
-}
-
-.browse-header__brand-sub {
-  font-family: var(--font-family);
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: -0.25px;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
 .browse-header__title {
   font-family: var(--font-family);
   font-size: 20px;
