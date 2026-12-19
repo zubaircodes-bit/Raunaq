@@ -16,6 +16,13 @@
   gap: 6px;
   margin-bottom: 6px;
   flex-shrink: 0;
+  max-width: 100%;
+}
+
+.saved-header__brand img,
+.saved-header__brand svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .saved-header__brand-text {

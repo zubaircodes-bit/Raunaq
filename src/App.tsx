@@ -33,7 +33,7 @@ function Header() {
             else navigate('/');
           }}
         >
-          <Logo width={400} height={300} />
+          <Logo width={140} height={105} />
         </Link>
 
         <a href="/submit" className="app-header__submit">

@@ -17,6 +17,13 @@
   gap: 6px;
   margin-bottom: 6px;
   flex-shrink: 0;
+  max-width: 100%;
+}
+
+.browse-header__brand img,
+.browse-header__brand svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .browse-header__brand-text {
