@@ -18,6 +18,27 @@ CREATE POLICY "Users can read own submissions" ON events
     FOR SELECT USING (
         auth.uid() = created_by
         AND status IN ('pending', 'rejected')
+        AND (
+            NOT EXISTS (
+                SELECT 1 FROM profiles
+                WHERE id = auth.uid()
+                AND blocked = TRUE
+            )
+        )
+    );
+
+-- Ensure blocked users cannot insert submissions
+DROP POLICY IF EXISTS "Users can insert submissions" ON events;
+CREATE POLICY "Users can insert submissions" ON events
+    FOR INSERT WITH CHECK (
+        auth.uid() = created_by
+        AND status = 'pending'
+        AND source = 'submission'
+        AND NOT EXISTS (
+            SELECT 1 FROM profiles
+            WHERE id = auth.uid()
+            AND blocked = TRUE
+        )
     );
 
 -- Ensure private contact details are only visible to submitter and admins
@@ -56,17 +77,57 @@ CREATE POLICY "Only admins can update roles" ON profiles
         )
     );
 
--- Ensure users can only manage their own saved events
+-- Ensure blocked users cannot manage their own saved events
 DROP POLICY IF EXISTS "Users can manage own saved events" ON saved_events;
 CREATE POLICY "Users can manage own saved events" ON saved_events
-    FOR ALL USING (auth.uid() = user_id)
-    WITH CHECK (auth.uid() = user_id);
+    FOR ALL USING (
+        auth.uid() = user_id
+        AND NOT EXISTS (
+            SELECT 1 FROM profiles
+            WHERE id = auth.uid()
+            AND blocked = TRUE
+        )
+    )
+    WITH CHECK (
+        auth.uid() = user_id
+        AND NOT EXISTS (
+            SELECT 1 FROM profiles
+            WHERE id = auth.uid()
+            AND blocked = TRUE
+        )
+    );
 
--- Ensure users can only manage their own reminders
+-- Ensure blocked users cannot manage their own reminders
 DROP POLICY IF EXISTS "Users can manage own reminders" ON reminders;
 CREATE POLICY "Users can manage own reminders" ON reminders
-    FOR ALL USING (auth.uid() = user_id)
-    WITH CHECK (auth.uid() = user_id);
+    FOR ALL USING (
+        auth.uid() = user_id
+        AND NOT EXISTS (
+            SELECT 1 FROM profiles
+            WHERE id = auth.uid()
+            AND blocked = TRUE
+        )
+    )
+    WITH CHECK (
+        auth.uid() = user_id
+        AND NOT EXISTS (
+            SELECT 1 FROM profiles
+            WHERE id = auth.uid()
+            AND blocked = TRUE
+        )
+    );
+
+-- Blocked profiles remain readable by owners and admins but not writable
+DROP POLICY IF EXISTS "Users can update own profile" ON profiles;
+CREATE POLICY "Users can update own profile" ON profiles
+    FOR UPDATE USING (
+        auth.uid() = id
+        AND NOT blocked
+    )
+    WITH CHECK (
+        auth.uid() = id
+        AND NOT blocked
+    );
 
 -- Ensure reviewers and admins can read all reports
 DROP POLICY IF EXISTS "Reviewers can read all reports" ON reports;

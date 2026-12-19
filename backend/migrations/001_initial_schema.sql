@@ -65,6 +65,8 @@ CREATE TABLE profiles (
     id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
     display_name TEXT,
     role user_role NOT NULL DEFAULT 'user',
+    blocked BOOLEAN NOT NULL DEFAULT FALSE,
+    block_reason TEXT,
     default_city TEXT,
     theme TEXT NOT NULL DEFAULT 'system',
     notification_mode notification_mode NOT NULL DEFAULT 'in_app',
