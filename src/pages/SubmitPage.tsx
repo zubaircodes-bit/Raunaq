@@ -31,13 +31,14 @@ const FORMATS: Array<{ value: string; label: string }> = [
 ];
 
 export function SubmitPage() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   const [values, setValues] = useState<EventFormValues>(emptyFormValues);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const accountId = user?.id || 'user-1';
 
   if (!isAuthenticated) {
     return (
@@ -127,15 +128,15 @@ export function SubmitPage() {
           description: values.description,
           registrationUrl: values.registrationUrl || null,
           isPaid: false,
-          organizerId: 'user-1',
-          organizerName: values.organizerName,
+          organizerId: accountId,
+          organizerName: values.organizerName || user?.displayName || 'Anonymous',
           status: 'pending',
           source: 'submission',
           featured: false,
           rejectionReason: null,
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
-          createdBy: 'user-1',
+          createdBy: accountId,
         };
 
         store.dispatch({ type: 'ADD_EVENT', payload: newEvent });
