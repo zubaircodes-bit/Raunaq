@@ -6,7 +6,7 @@
 
 .saved-header {
   background: var(--button-primary-bg);
-  color: var(--paper);
+  color: var(--ink);
   padding: 24px 20px;
 }
 
@@ -23,11 +23,11 @@
   font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .saved-header__brand-dot {
-  color: var(--lemon);
+  color: var(--ink);
   font-size: 30px;
   line-height: 1;
 }
@@ -38,7 +38,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--lemon);
+  color: var(--ink);
 }
 
 .saved-header__back {
@@ -48,9 +48,9 @@
   min-height: 38px;
   padding: 6px 14px;
   border-radius: var(--radius-full);
-  border: 2px solid var(--paper);
+  border: 2px solid var(--ink);
   background: transparent;
-  color: var(--paper);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
