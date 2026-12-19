@@ -6,7 +6,7 @@ type LogoProps = {
   className?: string;
 };
 
-export function Logo({ width = 40, height = 30, className }: LogoProps) {
+export function Logo({ width = 64, height = 48, className }: LogoProps) {
   return (
     <img
       src={logoSvg}
