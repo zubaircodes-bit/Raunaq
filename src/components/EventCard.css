@@ -71,7 +71,7 @@
 }
 
 .event-card__link:hover {
-  color: var(--color-primary);
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -95,7 +95,7 @@
 .event-card__meta-tz {
   font-size: var(--type-scale-0);
   font-weight: 500;
-  color: var(--color-primary);
+  color: var(--ink);
 }
 
 .separator,

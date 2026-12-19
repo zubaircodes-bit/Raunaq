@@ -107,7 +107,7 @@
 .event-detail__meta-tz {
   font-size: var(--type-scale-0);
   font-weight: 500;
-  color: var(--color-primary);
+  color: var(--ink);
 }
 
 .event-detail__description {

@@ -164,7 +164,7 @@
 }
 
 .review-header__back:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .review-header__title {
@@ -202,15 +202,15 @@
 }
 
 .review-message--success {
-  background: var(--mint-bg);
-  color: var(--mint);
-  border: 2px solid var(--mint);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
 }
 
 .review-message--error {
-  background: var(--blush);
-  color: var(--orange);
-  border: 2px solid var(--orange);
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
 }
 
 .review-section {
@@ -281,8 +281,8 @@
 }
 
 .review-card__status--rejected {
-  color: var(--orange-dark, var(--orange));
-  border-color: var(--orange-dark, var(--orange));
+  color: var(--orange);
+  border-color: var(--orange);
 }
 
 .review-card__meta {
@@ -322,25 +322,25 @@
 }
 
 .review-card__btn--approve {
-  background: var(--mint-bg);
-  color: var(--mint);
-  border-color: var(--mint);
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 .review-card__btn--approve:hover {
-  background: var(--mint);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .review-card__btn--reject {
-  background: var(--blush);
-  color: var(--orange);
-  border-color: var(--orange);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
 }
 
 .review-card__btn--reject:hover {
-  background: var(--orange);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .review-card__btn--edit {

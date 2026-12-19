@@ -40,15 +40,15 @@
 }
 
 .signin-message--success {
-  background: var(--mint-bg);
-  color: var(--mint);
-  border: 2px solid var(--mint);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
 }
 
 .signin-message--error {
-  background: var(--blush);
-  color: var(--orange);
-  border: 2px solid var(--orange);
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
 }
 
 .signin-form {

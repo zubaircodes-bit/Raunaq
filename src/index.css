@@ -1,27 +1,27 @@
 :root {
-  --ink: #0e0e10;
+  --ink: #000000;
   --paper: #ffffff;
-  --lemon: #ffe94d;
-  --mint: #c8f5d8;
-  --peach: #ffe3c2;
-  --blush: #ffd6e0;
-  --orange: #ff4b2b;
+  --lemon: #ffffff;
+  --mint: #ffffff;
+  --peach: #ffffff;
+  --blush: #ffffff;
+  --orange: #000000;
 
-  --color-background: #f3f4f6;
+  --color-background: #ffffff;
   --color-surface: #ffffff;
-  --color-border: #e5e7eb;
-  --color-border-strong: #d1d5db;
-  --color-text: #0e0e10;
-  --color-text-secondary: #6b7280;
-  --color-border-focus: #8b5cf6;
+  --color-border: #000000;
+  --color-border-strong: #000000;
+  --color-text: #000000;
+  --color-text-secondary: #000000;
+  --color-border-focus: #000000;
 
-  --button-primary-bg: #8b5cf6;
+  --button-primary-bg: #000000;
   --button-primary-text: #ffffff;
-  --button-primary-hover: #7c3aed;
+  --button-primary-hover: #ffffff;
 
   --button-outline-bg: transparent;
-  --button-outline-text: #0e0e10;
-  --button-outline-hover-bg: #f3f4f6;
+  --button-outline-text: #000000;
+  --button-outline-hover-bg: #ffffff;
 
   --radius-sm: 8px;
   --radius-md: 12px;

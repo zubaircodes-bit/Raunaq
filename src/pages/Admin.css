@@ -86,15 +86,15 @@
 }
 
 .admin-message--success {
-  background: var(--mint-bg);
-  color: var(--mint);
-  border: 2px solid var(--mint);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
 }
 
 .admin-message--error {
-  background: var(--blush);
-  color: var(--orange);
-  border: 2px solid var(--orange);
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
 }
 
 .admin-loading,
@@ -183,15 +183,15 @@
 }
 
 .admin-status--active {
-  background: var(--mint-bg);
-  color: var(--mint);
-  border: 1px solid var(--mint);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
 }
 
 .admin-status--blocked {
-  background: var(--blush);
-  color: var(--orange);
-  border: 1px solid var(--orange);
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
 }
 
 .admin-btn {
@@ -229,13 +229,13 @@
 }
 
 .admin-btn--unblock {
-  border-color: var(--mint);
-  color: var(--mint);
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .admin-btn--unblock:hover:not(:disabled) {
-  background: var(--mint);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .admin-modal-overlay {

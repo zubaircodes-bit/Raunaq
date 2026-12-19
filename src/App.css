@@ -38,7 +38,7 @@
 }
 
 .app-header__nav-link:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .app-header__nav-link--active {
@@ -88,7 +88,7 @@
 }
 
 .app-header__signin:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .app-header__user {
@@ -121,7 +121,7 @@
 }
 
 .app-header__signout:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .app-header__signin:focus-visible,
@@ -179,7 +179,7 @@
 }
 
 .app-header__back:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .app-header__back:focus-visible {
