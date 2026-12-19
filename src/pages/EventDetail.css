@@ -173,6 +173,33 @@
   outline-offset: 2px;
 }
 
+.event-detail__website-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--ink);
+  background: var(--lemon);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.25px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.event-detail__website-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.event-detail__website-link:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
 .event-detail__actions {
   display: flex;
   gap: 12px;

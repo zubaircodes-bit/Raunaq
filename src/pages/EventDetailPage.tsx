@@ -132,6 +132,21 @@ export function EventDetailPage() {
                 </div>
               )}
 
+              {event.websiteUrl || event.registrationUrl && (
+                <div className="event-detail__section">
+                  <h2 className="event-detail__section-title">Event Website</h2>
+                  <a
+                    href={event.websiteUrl ?? event.registrationUrl ?? ''}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="event-detail__website-link"
+                  >
+                    Visit website
+                    <ArrowRightIcon size={14} fill="currentColor" />
+                  </a>
+                </div>
+              )}
+
               <div className="event-detail__actions">
                 <button
                   type="button"

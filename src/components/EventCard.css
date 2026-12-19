@@ -146,6 +146,38 @@
   outline-offset: 2px;
 }
 
+.view-details-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.25px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-base) var(--motion-easing),
+    color var(--motion-base) var(--motion-easing);
+}
+
+.view-details-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.view-details-button:focus-visible {
+  outline: 3px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
 .event-card--saved .event-card__top {
   position: relative;
 }

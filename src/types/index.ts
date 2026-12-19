@@ -65,6 +65,7 @@ export interface Event {
   description: string;
   descriptionDir?: TextDir;
   registrationUrl: string | null;
+  websiteUrl?: string | null;
   isPaid: boolean;
   organizerId: string;
   organizerName?: string;

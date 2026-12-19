@@ -1,9 +1,9 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { Event } from '../types/index';
 import { isEventPast, formatTimeZoneAbbreviation } from '../lib/dates';
 import { Chip } from './Chip';
 import { DateBlock } from './DateBlock';
-import { BookmarkIcon } from './Icons';
+import { BookmarkIcon, ArrowRightIcon } from './Icons';
 import './EventCard.css';
 
 type Tint = 'mint' | 'peach' | 'blush' | 'lemon';
@@ -34,6 +34,7 @@ export function EventCard({
   tzDiffers = false,
   userTimeZone,
 }: EventCardProps) {
+  const navigate = useNavigate();
   const ended = passedEnded ?? isEventPast(event);
   const userTz = userTimeZone || Intl.DateTimeFormat().resolvedOptions().timeZone;
   const timeStr = new Date(event.startsAt).toLocaleTimeString(undefined, {
@@ -90,6 +91,14 @@ export function EventCard({
             <span aria-hidden="true">&middot;</span>
             <span>{event.organizerName ?? 'Organizer'}</span>
           </p>
+          <button
+            type="button"
+            className="view-details-button"
+            onClick={() => navigate(`/events/${event.id}`)}
+          >
+            View details
+            <ArrowRightIcon size={14} fill="currentColor" />
+          </button>
         </div>
       </div>
     </article>
