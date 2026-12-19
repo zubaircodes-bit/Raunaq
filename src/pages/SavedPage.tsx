@@ -9,6 +9,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { sortEventsByStartDate, isEventEnded } from '../lib/dates';
 import { Button } from '../components/Button';
 import { ArrowLeftIcon } from '../components/Icons';
+import { Logo } from '../components/Logo';
 import './Saved.css';
 
 const store = createStore(getApprovedEvents());
@@ -24,9 +25,7 @@ export function SavedPage() {
       <div className="saved-page">
         <header className="saved-header">
           <div className="saved-header__brand">
-            <span className="saved-header__brand-text">Raunaq</span>
-            <span className="saved-header__brand-dot">·</span>
-            <span className="saved-header__brand-sub">Pakistan</span>
+          <Logo width={40} height={30} />
           </div>
           <Link to="/" className="saved-header__back">
             <ArrowLeftIcon size={14} fill="currentColor" />

@@ -4,6 +4,7 @@ import { EventCard } from '../components/EventCard';
 import { EmptyState } from '../components/EmptyState';
 import { CardSkeletonList } from '../components/Skeleton';
 import { FilterPanel } from '../components/FilterPanel';
+import { Logo } from '../components/Logo';
 import { createStore } from '../data/store';
 import { getApprovedEvents } from '../data/seed';
 import { filterEvents, sortEventsByStartDate, isEventEnded } from '../lib/dates';
@@ -160,9 +161,7 @@ export function BrowseScreen() {
     <div className="browse-screen">
       <header className="browse-header">
         <div className="browse-header__brand">
-          <span className="browse-header__brand-text">Raunaq</span>
-          <span className="browse-header__brand-dot">·</span>
-          <span className="browse-header__brand-sub">Pakistan</span>
+          <Logo width={40} height={30} />
         </div>
         <div className="browse-header__title">Upcoming Events</div>
       </header>

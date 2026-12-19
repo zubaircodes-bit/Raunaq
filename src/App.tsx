@@ -7,6 +7,7 @@ import { SignInPage } from './pages/SignInPage';
 import { AdminPage } from './pages/AdminPage';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ArrowLeftIcon } from './components/Icons';
+import { Logo } from './components/Logo';
 import './App.css';
 
 function Header() {
@@ -31,9 +32,7 @@ function Header() {
             else navigate('/');
           }}
         >
-          <span className="app-header__brand-text">Raunaq</span>
-          <span className="app-header__brand-dot">·</span>
-          <span className="app-header__brand-sub">Pakistan</span>
+          <Logo width={40} height={30} />
         </Link>
 
         <nav className="app-header__nav">

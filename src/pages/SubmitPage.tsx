@@ -12,6 +12,7 @@ import {
   emptyFormValues,
 } from '../lib/validation';
 import { ArrowLeftIcon } from '../components/Icons';
+import { Logo } from '../components/Logo';
 import './Submit.css';
 
 const store = createStore(getApprovedEvents());
@@ -46,9 +47,7 @@ export function SubmitPage() {
       <div className="submit-page">
         <header className="submit-header">
           <div className="submit-header__brand">
-            <span className="submit-header__brand-text">Raunaq</span>
-            <span className="submit-header__brand-dot">·</span>
-            <span className="submit-header__brand-sub">Pakistan</span>
+          <Logo width={40} height={30} />
           </div>
           <Link to="/" className="submit-header__back">
             <ArrowLeftIcon size={14} fill="currentColor" />
@@ -169,9 +168,7 @@ export function SubmitPage() {
       <div className="submit-page">
         <header className="submit-header">
           <div className="submit-header__brand">
-            <span className="submit-header__brand-text">Raunaq</span>
-            <span className="submit-header__brand-dot">·</span>
-            <span className="submit-header__brand-sub">Pakistan</span>
+          <Logo width={40} height={30} />
           </div>
           <Link to="/" className="submit-header__back">
             <ArrowLeftIcon size={14} fill="currentColor" />
