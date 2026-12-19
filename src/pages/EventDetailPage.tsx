@@ -153,7 +153,6 @@ export function EventDetailPage() {
                   <span className="save-button__icon" aria-hidden="true">
                     <BookmarkIcon size={14} fill="currentColor" />
                   </span>
-                  <span className="tracking-wide">{saved ? 'SAVED' : 'Save'}</span>
                 </button>
                 <Button variant="outline" size="sm">
                   <Link to="/">Back to events</Link>

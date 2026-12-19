@@ -69,7 +69,6 @@ export function EventCard({
           <span className="save-button__icon" aria-hidden="true">
             <BookmarkIcon size={14} fill="currentColor" />
           </span>
-          <span className="tracking-wide">{saved ? 'SAVED' : 'Save'}</span>
         </button>
       </div>
 
