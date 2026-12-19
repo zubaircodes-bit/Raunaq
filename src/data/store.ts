@@ -9,6 +9,7 @@ export type ReviewerName = string;
 export interface StoreState {
   events: Event[];
   user: UserState;
+  reviewLog: ReviewLogEntry[];
 }
 
 export type StoreAction =
@@ -43,6 +44,8 @@ const defaultUser: UserState = {
   reviewerName: '',
 };
 
+const defaultReviewLog: ReviewLogEntry[] = [];
+
 let privateContacts: Record<string, string> = {};
 
 function loadPrivateContacts() {
@@ -65,9 +68,11 @@ function savePrivateContacts() {
 function loadFromStorage(): {
   events: Event[];
   user: UserState;
+  reviewLog: ReviewLogEntry[];
 } {
   let events: Event[] = [];
   let user: UserState = { ...defaultUser };
+  let reviewLog: ReviewLogEntry[] = [];
 
   try {
     const raw = localStorage.getItem(EVENTS_KEY);
@@ -81,8 +86,14 @@ function loadFromStorage(): {
   } catch {
     user = { ...defaultUser };
   }
+  try {
+    const raw = localStorage.getItem('raunaq:reviewLog');
+    if (raw) reviewLog = JSON.parse(raw);
+  } catch {
+    reviewLog = [];
+  }
 
-  return { events, user };
+  return { events, user, reviewLog };
 }
 
 function saveToStorage(state: StoreState) {
@@ -93,6 +104,11 @@ function saveToStorage(state: StoreState) {
   }
   try {
     localStorage.setItem(USER_KEY, JSON.stringify(state.user));
+  } catch {
+    // ignore
+  }
+  try {
+    localStorage.setItem('raunaq:reviewLog', JSON.stringify(state.reviewLog));
   } catch {
     // ignore
   }
@@ -109,6 +125,7 @@ export function createStore(seedEvents: Event[]): Store {
   let state: StoreState = {
     events,
     user: stored.user,
+    reviewLog: stored.reviewLog,
   };
 
   function dispatch(action: StoreAction) {
@@ -117,6 +134,7 @@ export function createStore(seedEvents: Event[]): Store {
         state = {
           events: action.payload.events,
           user: action.payload.user,
+          reviewLog: state.reviewLog,
         };
         saveToStorage(state);
         break;
@@ -215,13 +233,19 @@ export function createStore(seedEvents: Event[]): Store {
         break;
       }
       case 'ADD_REVIEW_LOG': {
-        // Review log is kept in memory only for this prototype; persisted separately if needed
+        const logEntry: ReviewLogEntry = action.payload;
+        state = {
+          ...state,
+          reviewLog: [...state.reviewLog, logEntry],
+        };
+        saveToStorage(state);
         break;
       }
       case 'RESET_DATA': {
         state = {
           events: seedEvents,
           user: { ...defaultUser },
+          reviewLog: [...defaultReviewLog],
         };
         privateContacts = {};
         try {

@@ -8,7 +8,7 @@ import {
   validateReviewAction,
 } from '../features/review/logic';
 import { useAuth } from '../contexts/AuthContext';
-import type { Event, ReviewAction } from '../types';
+import type { Event, ReviewAction, ReviewLogEntry } from '../types';
 import './Review.css';
 
 const store = createStore(getApprovedEvents());
@@ -26,9 +26,11 @@ export function ReviewPage() {
   const [rejectionReason, setRejectionReason] = useState('');
   const [editNote, setEditNote] = useState('');
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [contactVisible, setContactVisible] = useState<Record<string, boolean>>({});
 
   const isReviewer = isAuthenticated && (user?.role === 'reviewer' || user?.role === 'admin');
   const reviewerDisplayName = user?.displayName || 'Reviewer';
+  const reviewerId = user?.id || '';
 
   if (!isReviewer) {
     return (
@@ -80,6 +82,16 @@ export function ReviewPage() {
 
       store.dispatch({ type: 'UPDATE_EVENT', payload: updatedEvent });
 
+      const logEntry: ReviewLogEntry = {
+        id: `log-${Date.now()}`,
+        eventId,
+        action: action === 'approve' ? 'approved' : action === 'reject' ? 'rejected' : 'edited',
+        reviewer: reviewerId,
+        at: new Date().toISOString(),
+        note: action === 'reject' ? rejectionReason : action === 'edit' ? editNote : null,
+      };
+      store.dispatch({ type: 'ADD_REVIEW_LOG', payload: logEntry });
+
       setMessage({
         type: 'success',
         text: `Event "${event.title}" ${action === 'approve' ? 'approved' : action === 'reject' ? 'rejected' : 'restored'}`,
@@ -90,10 +102,14 @@ export function ReviewPage() {
       setRejectionReason('');
       setEditNote('');
     },
-    [rejectionReason, editNote]
-  );
+    [rejectionReason, editNote, reviewerId]  );
 
   const queueItems = getReviewQueueItems(store.state.events, true);
+  const reviewLog = store.state.reviewLog ?? [];
+
+  const toggleContactVisibility = (eventId: string) => {
+    setContactVisible((prev) => ({ ...prev, [eventId]: !prev[eventId] }));
+  };
 
   return (
     <div className="review-page">
@@ -127,6 +143,8 @@ export function ReviewPage() {
                 const actions = event
                   ? getReviewerActions(event, 'reviewer' as const)
                   : [];
+                const privateContact = store.getPrivateContact(item.id);
+                const contactShown = contactVisible[item.id];
                 return (
                   <article key={item.id} className="review-card">
                     <div className="review-card__header">
@@ -144,9 +162,26 @@ export function ReviewPage() {
                       {item.city && (
                         <span className="review-card__meta-item">{item.city}</span>
                       )}
-                      <span className="review-card__meta-item">{item.organizerId}</span>
+                      <span className="review-card__meta-item">
+                        {event?.organizerName || item.organizerId || 'Anonymous'}
+                      </span>
                       <span className="review-card__meta-item">
                         {new Date(item.submittedAt).toLocaleDateString()}
+                      </span>
+                      <span className="review-card__meta-item">
+                        {privateContact && contactShown ? (
+                          <span className="review-card__contact">
+                            {privateContact}
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            className="review-card__contact-btn"
+                            onClick={() => toggleContactVisibility(item.id)}
+                          >
+                            {contactShown ? 'Hide contact' : 'Private contact'}
+                          </button>
+                        )}
                       </span>
                     </div>
                     <div className="review-card__actions">
@@ -177,7 +212,23 @@ export function ReviewPage() {
         <section className="review-section">
           <h2 className="review-section__title">Review Log</h2>
           <div className="review-log">
-            <div className="review-log__empty">No review actions yet.</div>
+            {reviewLog.length === 0 ? (
+              <div className="review-log__empty">No review actions yet.</div>
+            ) : (
+              reviewLog.map((entry: ReviewLogEntry) => (
+                <div key={entry.id} className="review-log-entry">
+                  <span className="review-log-entry__at">{new Date(entry.at).toLocaleString()}</span>
+                  <span className="review-log-entry__reviewer">{entry.reviewer}</span>
+                  <span className={`review-log-entry__action review-log-entry__action--${entry.action}`}>
+                    {entry.action}
+                  </span>
+                  <span className="review-log-entry__event">#{entry.eventId}</span>
+                  {entry.note && (
+                    <span className="review-log-entry__note">{entry.note}</span>
+                  )}
+                </div>
+              ))
+            )}
           </div>
         </section>
       </main>
