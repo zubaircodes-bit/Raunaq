@@ -8,6 +8,7 @@ import { AdminPage } from './pages/AdminPage';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ArrowLeftIcon } from './components/Icons';
 import { Logo } from './components/Logo';
+import { BottomNav } from './components/BottomNav';
 import './App.css';
 
 function Header() {
@@ -34,21 +35,6 @@ function Header() {
         >
           <Logo width={40} height={30} />
         </Link>
-
-        <nav className="app-header__nav">
-          <Link
-            to="/"
-            className={`app-header__nav-link${isHome ? ' app-header__nav-link--active' : ''}`}
-          >
-            Browse
-          </Link>
-          <Link
-            to="/saved"
-            className={`app-header__nav-link${isSaved ? ' app-header__nav-link--active' : ''}`}
-          >
-            Saved
-          </Link>
-        </nav>
 
         <a href="/submit" className="app-header__submit">
           Submit event
@@ -86,15 +72,18 @@ function Header() {
 export default function App() {
   return (
     <AuthProvider>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/events/:id" element={<EventDetailPage />} />
-        <Route path="/saved" element={<SavedPage />} />
-        <Route path="/submit" element={<SubmitPage />} />
-        <Route path="/review" element={<ReviewPage />} />
-        <Route path="/signin" element={<SignInPage />} />
-        <Route path="/admin" element={<AdminPage />} />
-      </Routes>
+      <div className="app-layout">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/events/:id" element={<EventDetailPage />} />
+          <Route path="/saved" element={<SavedPage />} />
+          <Route path="/submit" element={<SubmitPage />} />
+          <Route path="/review" element={<ReviewPage />} />
+          <Route path="/signin" element={<SignInPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+        </Routes>
+        <BottomNav />
+      </div>
     </AuthProvider>
   );
 }

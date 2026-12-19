@@ -193,6 +193,11 @@
   outline-offset: 2px;
 }
 
+.app-layout {
+  min-height: 100vh;
+  position: relative;
+}
+
 .page {
   min-height: 100vh;
   background: var(--color-background);
