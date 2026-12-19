@@ -11,25 +11,29 @@
   max-width: 420px;
   width: 100%;
   padding: 32px 24px;
-  background: var(--paper);
+  background: var(--color-surface);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-xl);
 }
 
 .signin-title {
   font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-size: 72px;
+  font-weight: 400;
+  letter-spacing: -1px;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--paper);
   margin: 0 0 12px;
+  line-height: 1.08;
 }
 
 .signin-subtitle {
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   color: var(--color-text-secondary);
   margin: 0 0 24px;
+  line-height: 1.5;
 }
 
 .signin-message {
@@ -59,10 +63,10 @@
 
 .signin-label {
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
-  color: var(--color-text);
+  color: var(--paper);
   margin-bottom: 6px;
 }
 
@@ -71,8 +75,8 @@
   padding: 12px 18px;
   border-radius: var(--radius-lg);
   border: 2px solid var(--color-border);
-  background: var(--paper);
-  color: var(--color-text);
+  background: var(--color-surface);
+  color: var(--paper);
   font-family: var(--font-family);
   font-size: 15px;
 }
@@ -84,7 +88,7 @@
 }
 
 .signin-input--error {
-  border-color: var(--orange);
+  border-color: var(--ink);
 }
 
 .signin-button {
@@ -95,14 +99,15 @@
   background: var(--ink);
   color: var(--paper);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .signin-button:hover:not(:disabled):not(.disabled) {
-  background: var(--color-text);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .signin-button:disabled {
@@ -115,9 +120,11 @@
   margin-top: 24px;
   color: var(--color-text-secondary);
   font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-decoration: none;
 }
 
 .signin-back:hover {
-  color: var(--color-text);
+  color: var(--paper);
 }

@@ -1,43 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 
 :root {
-  --ink: #000000;
+  --ink: #110e08;
   --paper: #ffffff;
-  --lemon: #ffe94d;
-  --mint: #ffffff;
-  --peach: #ffffff;
-  --blush: #ffffff;
-  --orange: #000000;
+  --lemon: #ccff00;
 
-  --color-background: #ffffff;
-  --color-surface: #ffffff;
-  --color-border: #000000;
-  --color-border-strong: #000000;
-  --color-text: #000000;
-  --color-text-secondary: #000000;
-  --color-border-focus: #000000;
+  --color-background: #ccff00;
+  --color-surface: #000000;
+  --color-border: #ccff00;
+  --color-border-strong: #ccff00;
+  --color-text: #110e08;
+  --color-text-secondary: #ffffff;
+  --color-border-focus: #ccff00;
 
-  --button-primary-bg: #ffe94d;
-  --button-primary-text: #000000;
-  --button-primary-hover: #ffd92d;
+  --button-primary-bg: #ccff00;
+  --button-primary-text: #110e08;
+  --button-primary-hover: #b3e000;
 
   --button-outline-bg: transparent;
-  --button-outline-text: #000000;
-  --button-outline-hover-bg: #ffe94d;
+  --button-outline-text: #110e08;
+  --button-outline-hover-bg: #ccff00;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-full: 9999px;
+  --radius-sm: 36px;
+  --radius-md: 36px;
+  --radius-lg: 36px;
+  --radius-xl: 36px;
+  --radius-full: 36px;
 
   --type-scale-0: 12px;
   --type-scale-1: 14px;
   --type-scale-2: 16px;
 
-  --font-family: 'Manrope', sans-serif;
-  --font-display: 'Anton', sans-serif;
+  --font-family: 'Phonic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Martina Plantijn', Georgia, serif;
+
+  --motion-base: 300ms;
+  --motion-easing: ease;
 }
 
 *,
@@ -75,7 +73,7 @@ h4,
 h5,
 h6 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-family);
 }
 
 p {

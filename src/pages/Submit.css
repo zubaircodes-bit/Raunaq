@@ -20,8 +20,8 @@
 .submit-header__brand-text {
   font-family: var(--font-display);
   font-size: 30px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  letter-spacing: -1px;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -35,8 +35,8 @@
 .submit-header__brand-sub {
   font-family: var(--font-family);
   font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -52,14 +52,14 @@
   background: transparent;
   color: var(--ink);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   text-decoration: none;
 }
 
 .submit-header__back:hover {
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--lemon);
 }
 
 .submit-main {
@@ -71,18 +71,22 @@
 
 .submit-title {
   font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-size: 72px;
+  font-weight: 400;
+  letter-spacing: -1px;
   text-transform: uppercase;
   color: var(--ink);
   margin: 0 0 8px;
+  line-height: 1.08;
 }
 
 .submit-subtitle {
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   color: var(--color-text-secondary);
   margin: 0 0 24px;
+  line-height: 1.5;
 }
 
 .submit-form {
@@ -96,15 +100,15 @@
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  background: var(--paper);
+  background: var(--color-surface);
   border: 2px solid var(--color-border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
 }
 
 .submit-form__section-title {
   font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   color: var(--color-text-secondary);
   margin: 0;
@@ -118,15 +122,15 @@
 
 .submit-form__label {
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   color: var(--color-text);
   margin: 0;
 }
 
 .submit-form__required {
-  color: var(--orange);
+  color: var(--ink);
 }
 
 .submit-form__input {
@@ -134,8 +138,8 @@
   padding: 12px 18px;
   border-radius: var(--radius-lg);
   border: 2px solid var(--color-border);
-  background: var(--paper);
-  color: var(--color-text);
+  background: var(--color-surface);
+  color: var(--paper);
   font-family: var(--font-family);
   font-size: 15px;
 }
@@ -147,7 +151,7 @@
 }
 
 .submit-form__input--error {
-  border-color: var(--orange);
+  border-color: var(--ink);
 }
 
 .submit-form__textarea {
@@ -155,8 +159,8 @@
   padding: 12px 18px;
   border-radius: var(--radius-lg);
   border: 2px solid var(--color-border);
-  background: var(--paper);
-  color: var(--color-text);
+  background: var(--color-surface);
+  color: var(--paper);
   font-family: var(--font-family);
   font-size: 15px;
   resize: vertical;
@@ -169,7 +173,7 @@
 }
 
 .submit-form__textarea--error {
-  border-color: var(--orange);
+  border-color: var(--ink);
 }
 
 .submit-form__chips {
@@ -185,12 +189,12 @@
   min-height: 36px;
   padding: 4px 14px;
   border-radius: var(--radius-full);
-  border: 2px solid transparent;
+  border: 2px solid var(--color-border);
   background: var(--color-background);
   color: var(--color-text);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
@@ -213,13 +217,17 @@
 
 .submit-form__hint {
   font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   color: var(--color-text-secondary);
   margin: 0;
 }
 
 .submit-form__error {
   font-size: 12px;
-  color: var(--orange);
+  font-weight: 400;
+  letter-spacing: -0.25px;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -234,6 +242,8 @@
   align-items: flex-start;
   gap: 10px;
   font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   color: var(--color-text);
   cursor: pointer;
   margin: 0;
@@ -245,16 +255,16 @@
 }
 
 .submit-form__checkbox-text {
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.5;
 }
 
 .submit-form__error-banner {
   padding: 12px 16px;
-  background: var(--blush);
-  border: 2px solid var(--orange);
+  background: var(--ink);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-lg);
-  color: var(--ink);
+  color: var(--paper);
   font-size: 14px;
   margin-bottom: 16px;
 }
@@ -276,19 +286,22 @@
 
 .submit-success__title {
   font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-size: 72px;
+  font-weight: 400;
+  letter-spacing: -1px;
   text-transform: uppercase;
   color: var(--ink);
   margin: 0 0 16px;
+  line-height: 1.08;
 }
 
 .submit-success__description {
   font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   color: var(--color-text);
   margin: 0 0 24px;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .submit-success__actions {

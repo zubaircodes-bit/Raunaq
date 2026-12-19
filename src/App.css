@@ -30,7 +30,7 @@
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   text-decoration: none;
   display: inline-flex;
@@ -38,12 +38,13 @@
 }
 
 .app-header__nav-link:hover {
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .app-header__nav-link--active {
   background: var(--ink);
-  color: var(--ink);
+  color: var(--paper);
 }
 
 .app-header__nav-link:focus-visible {
@@ -57,10 +58,10 @@
   border-radius: var(--radius-full);
   border: 2px solid var(--ink);
   background: var(--ink);
-  color: var(--ink);
+  color: var(--paper);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   text-decoration: none;
   display: inline-flex;
@@ -69,8 +70,8 @@
 }
 
 .app-header__submit:hover {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .app-header__signin {
@@ -82,14 +83,15 @@
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
   margin-left: 16px;
 }
 
 .app-header__signin:hover {
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--lemon);
 }
 
 .app-header__user {
@@ -102,7 +104,7 @@
 .app-header__user-name {
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -116,13 +118,14 @@
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
 }
 
 .app-header__signout:hover {
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--lemon);
 }
 
 .app-header__signin:focus-visible,
@@ -141,8 +144,8 @@
 .app-header__brand-text {
   font-family: var(--font-display);
   font-size: 30px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  letter-spacing: -1px;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -156,8 +159,8 @@
 .app-header__brand-sub {
   font-family: var(--font-family);
   font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -174,13 +177,14 @@
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
 }
 
 .app-header__back:hover {
-  background: rgba(0, 0, 0, 0.1);
+  background: var(--lemon);
 }
 
 .app-header__back:focus-visible {

@@ -6,8 +6,8 @@
   grid-column: 1 / -1;
   padding: 44px 24px;
   text-align: center;
-  background: var(--color-background);
-  border: 2px dashed var(--color-border-strong);
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border);
   border-radius: var(--radius-xl);
   color: var(--color-text-secondary);
 }
@@ -16,13 +16,19 @@
   margin: 0 0 8px;
   font-family: var(--font-display);
   font-size: var(--type-scale-2);
-  color: var(--color-text);
+  font-weight: 400;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: var(--paper);
 }
 
 .empty-state p {
   margin: 0 0 22px;
   max-width: 340px;
-  font-size: var(--type-scale-1);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.25px;
+  line-height: 1.5;
 }
 
 .empty-state__action {
@@ -35,17 +41,17 @@
   border: 2px solid var(--ink);
   background: var(--ink);
   color: var(--paper);
-  font-weight: 700;
   font-size: var(--type-scale-1);
-  letter-spacing: 0.06em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   cursor: pointer;
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+    background-color var(--motion-base) var(--motion-easing),
+    color var(--motion-base) var(--motion-easing);
 }
 
 .empty-state__action:hover {
-  background: var(--lemon);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }

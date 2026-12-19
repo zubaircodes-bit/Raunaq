@@ -1,199 +1,177 @@
-# DESIGN.md: Bold Sports Stats
+---
+version: alpha
+name: Robinhood
+description: "Trade stocks on Robinhood with commission-free investing & advanced trading tools. Access fractional shares, real-time market data, and more. Terms and fees may apply."
+sourceUrl: "https://www.robinhood.com"
 
-A design reference for a mobile sports-stats app with loud color blocks, oversized condensed numbers, halftone texture, and pill-shaped cards. Values below are estimated from the reference image, so treat hex codes as starting points and adjust by eye.
+colors:
+  primary: "#110e08"
+  on-primary: "#ffffff"
+  background: "#ccff00"
+  surface: "#000000"
+  border: "#ccff00"
+  text: "#110e08"
+  text-muted: "#ffffff"
+  accent: "#ccff00"
 
+typography:
+  display:
+    fontFamily: "Martina Plantijn, serif"
+    fontSize: 72px
+    fontWeight: 400
+    lineHeight: 1.08
+    letterSpacing: -1px
+  heading:
+    fontFamily: "Phonic, Helvetica, system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif"
+    fontSize: 40px
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: -1px
+  body:
+    fontFamily: "Phonic, Helvetica, system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: -0.25px
+
+spacing:
+  base: 4px
+  scale: [8, 12, 16, 24, 32, 36, 48, 52, 60, 128]
+
+radius:
+  sm: 36px
+
+motion:
+  duration-fast: 300ms
+  duration-base: 300ms
+  duration-slow: 300ms
+  easing: "ease"
+
+breakpoints: [426px, 485px, 768px, 1024px, 1049px, 1280px, 1441px]
 ---
 
-## 1. Personality
+## Rationale
 
-- **Loud and confident.** Big numbers and bold color blocks do most of the work.
-- **Energetic but clear.** Motion and texture add energy, but every stat stays readable at a glance.
-- **Sporty and graphic.** Feels like a matchday poster translated into an app, not a corporate dashboard.
+Robinhood's design system reflects a fintech platform built for confident, modern investors who value clarity and speed. The measured tokens reveal a striking high-contrast aesthetic: a near-black primary (`#110e08`) anchored against a luminous lime-green accent (`#ccff00`) that dominates as both background and border color. This aggressive contrast is intentional—it communicates energy, trustworthiness, and accessibility in equal measure. The palette skips pastels and soft neutrals entirely, instead embracing a bold two-tone language that makes financial data (charts, watchlists, market signals) visually pop and feel urgent without being chaotic.
 
-Avoid: soft pastels as the main mood, thin type, drop shadows everywhere, and generic card grids with lots of whitespace.
+Typography reinforces this duality: serif display text (Martina Plantijn) provides editorial authority and heritage, while a modern sans-serif stack (Phonic) handles all body and heading content for legibility at every scale. At 72px, the display type is commanding and confident; at 16px, body text remains precise and scannable. The consistent negative letter spacing (−1px to −0.25px) tightens the visual rhythm, creating density and sophistication rather than openness.
 
----
+Spacing is deliberately restrained. A base unit of 4px enables micro-refinement, but the scale jumps quickly to 128px, suggesting layouts that cluster related elements tightly, then create dramatic breathing room between sections. This mirrors how financial dashboards organize information—dense data panels separated by clear visual breaks. The rounded corner system (36px exclusively) softens the overall severity, appearing mostly on CTAs and interactive elements to signal actionability.
 
-## 2. Color
+Motion is uniform and economical: all transitions run at 300ms with ease easing, avoiding flashiness. For a financial product, this restraint is correct—users need confidence that the system is responsive but not theatrical.
 
-### Core palette
+## 1. Visual Theme & Atmosphere
 
-| Role              | Name            | Approx. hex | Use                                                    |
-| ----------------- | --------------- | ----------- | ------------------------------------------------------ |
-| Primary surface   | Electric violet | `#8B5CF6`   | Main screen background on the first screen             |
-| Secondary surface | Lilac haze      | `#C9B8FF`   | Gradient backdrop and background texture               |
-| Alert surface     | Signal orange   | `#FF4B2B`   | Second screen background, primary stat panels          |
-| Accent highlight  | Lemon yellow    | `#FFE94D`   | Percentage bars, key callouts                          |
-| Stat mint         | Mint wash       | `#C8F5D8`   | Chart blocks and stat fills                            |
-| Stat peach        | Peach cream     | `#FFE3C2`   | Secondary stat tiles                                   |
-| Stat blush        | Soft blush      | `#FFD6E0`   | Optional third tile tint                               |
-| Ink               | Near black      | `#0E0E10`   | Display text on light surfaces, background letterforms |
-| Paper             | White           | `#FFFFFF`   | Display numbers on color, card surfaces                |
+The measured design evokes **financial confidence with edge**. The lime-green (`#ccff00`) is aggressive yet accessible—it's the kind of electric accent found in investment dashboards and risk-highlighting UIs, suggesting real-time market movement and opportunity. Against the near-black surface and deep charcoal text, this creates maximum legibility and visual hierarchy without sweetness or softness.
 
-### Rules
+This is *not* a fintech platform playing it safe with navy and silver. Instead, it's positioning itself as modern, bold, and unapologetically contemporary—appealing to younger, active traders who expect vibrant, responsive interfaces. The high contrast also signals serious accessibility commitment from the outset.
 
-- **One loud background per screen.** Violet or orange owns the screen. Do not put both as full backgrounds on one screen.
-- **Stat tiles use soft tints** (mint, peach, blush) on white or on a card, so numbers stay the brightest thing.
-- **Yellow is the accent for one thing at a time**, such as a percentage bar or a single key value.
-- **Text on color:** white on violet and orange; near black on mint, peach, and yellow.
-- **Never fake gradients with stacked solid bands.** Build shading by layering low-opacity white or black over a base color.
+## 2. Color System
 
-### Dark mode (optional)
+**Primary palette:**
+- **Primary (`#110e08`):** Near-black, used for text and primary content. This is not pure black, which suggests subtle warmth and prevents pure-black text harshness.
+- **On-Primary (`#ffffff`):** Pure white, reserved for text *on* primary-colored backgrounds (e.g., dark buttons or overlays).
+- **Background (`#ccff00`):** Luminous lime, dominates as the page background and accent color. It is simultaneously the brightest, most energetic element and the largest surface, creating a "inverted" light mode where brightness is *not* neutral but commanding.
+- **Surface (`#000000`):** Pure black, used for high-contrast overlays, modal backgrounds, or dark cards that need to stand out against the neon background.
+- **Border (`#ccff00`):** Matches the accent, creating visual continuity and making edges feel intentional rather than neutral.
+- **Text (`#110e08`):** Primary text is the dark brown, ensuring legibility on the lime background.
+- **Text-Muted (`#ffffff`):** White text, used for secondary information or on dark surfaces.
+- **Accent (`#ccff00`):** Reinforces the brand's energy; likely used on hover states, active buttons, and focal points.
 
-Keep the same hues but darken the surfaces: a deep violet base with the orange kept as the alert color. Do not invert the palette.
-
----
+**Rationale:** The system relies on *two* dominant colors. There is no neutral gray secondary palette. This forces every interface decision into a binary choice: lime (forward, active) or dark (recessive, calm). For financial data, this clarity is advantageous—a chart line is either on or off, a button is either actionable or disabled, a notification is either alert or resolved.
 
 ## 3. Typography
 
-### Families
+**Display (`Martina Plantijn, serif`):**
+- 72px, weight 400, line-height 1.08, letter-spacing −1px
+- Used for hero headlines and brand moments. Serif choice suggests heritage, stability, and editorial authority.
+- Tight line height (1.08) and negative letter spacing compress the visual mass, making large text feel intentional and controlled rather than expansive.
 
-- **Display:** A tall, heavy condensed sans. Good choices: Anton, Bebas Neue, or Oswald at heavy weight.
-- **Label and body:** A narrow, readable sans such as Barlow Condensed or Roboto Condensed.
-- **Fallback:** `"Arial Narrow", "Helvetica Neue Condensed", sans-serif`.
+**Heading (`Phonic, sans-serif`):**
+- 40px, weight 400, line-height 1.2, letter-spacing −1px
+- Secondary headings and section titles. Sans-serif switch from display creates hierarchy while maintaining legibility.
+- Still relatively large and spacious (1.2 line height) for clarity on smaller screens.
 
-### Scale (mobile, 390px width)
+**Body (`Phonic, sans-serif`):**
+- 16px, weight 400, line-height 1.5, letter-spacing −0.25px
+- All running text, form labels, CTAs, and UI copy. Line height 1.5 ensures comfortable reading despite the tight letter spacing.
+- Font weight 400 (regular) across all scales suggests confidence; there is no weight variation, so hierarchy relies entirely on size, color, and positioning.
 
-| Token        | Size     | Weight                     | Use                                      |
-| ------------ | -------- | -------------------------- | ---------------------------------------- |
-| `display-xl` | 96–120px | Heavy                      | Hero numbers (e.g. `28`, `120`)          |
-| `display-lg` | 56–72px  | Heavy                      | Player names, big time readout (`19:30`) |
-| `title`      | 28–32px  | Bold                       | Screen titles, team names                |
-| `label`      | 14–16px  | Semibold, uppercase        | Stat labels (`WIN`, `DRAW`, `LOST`)      |
-| `body`       | 15–17px  | Regular                    | Descriptions and secondary info          |
-| `caption`    | 11–12px  | Medium, uppercase, tracked | Dates, small metadata (`08 SEP`)         |
+**System logic:** Single weight (400) throughout. This removes weight as a tool for emphasis, forcing designers to use color (lime vs. dark), size, or placement. Serif for brand moments, sans-serif for utility. Negative spacing throughout tightens visual rhythm and prevents a loose, casual feel.
 
-### Rules
+## 4. Components & Patterns
 
-- **Numbers are the hero.** Use the largest type size for the most important value on each screen.
-- **Stack big words tightly.** Line height around 0.9 for display type, so name blocks look like posters.
-- **All-caps for labels and status words only.** Do not capitalize whole sentences.
-- **Left-align display text** and let the whitespace sit on the right.
+**Buttons & CTAs:**
+- Radius: 36px (the only measured radius), suggesting rounded pill-shaped buttons.
+- Background likely lime (`#ccff00`) with dark text for maximum contrast and visual pop.
+- Measured as 36px radius, these are generous, friendly, and easy to tap.
 
----
+**Cards & Surfaces:**
+- Likely use the black surface (`#000000`) or near-black primary (`#110e08`) for visual containment against the neon background.
+- Border (`#ccff00`) creates visual separation without a drop shadow (no shadow tokens measured).
+- Rounded corners (36px) on interactive elements only, keeping cards and data containers more rectangular and formal.
 
-## 4. Layout
+**Form inputs:**
+- Assume dark backgrounds with lime borders and white/light text for visibility.
+- High contrast ensures data entry errors are visible.
 
-- **Grid:** 4-column mobile grid with 16px outer margins and 12px gutters.
-- **Vertical rhythm:** Stack in this order where possible: header (avatar and menu), hero text, central hero element, stat cards, bottom action bar.
-- **Safe area:** Respect the notch and home indicator. Keep the bottom action bar full width and anchored to the bottom.
-- **Hero zone:** The top third of the screen holds the largest type.
-- **Cards** sit in a two- or three-column row near the bottom of the screen.
+**Icons & Indicators:**
+- Lime accent for active states, alerts, and real-time updates (common in trading UIs).
+- Dark icons for resting states.
 
----
+## 5. Spacing & Layout
 
-## 5. Components
+**Scale breakdown:**
+- 4px base: used for micro-adjustments within components (padding tweaks, icon spacing).
+- 8px, 12px, 16px: component-level spacing (button padding, list gaps).
+- 24px, 32px: section spacing and medium rhythm.
+- 36px, 48px, 52px: larger component spacing and layout divisions.
+- 60px, 128px: dramatic whitespace between major sections.
 
-### 5.1 Pill and capsule badges
+**System logic:** The scale is *not* uniform doubling (8, 16, 32, 64). Instead, it clusters around 8–16px for UI density, then jumps to large values (128px) for breathing room. This suggests layouts where data-heavy panels are tightly spaced, but sections are dramatically separated. Mobile-first likely uses the smaller steps; larger breakpoints (1280px+) leverage 128px gaps.
 
-- Full pill shape: fully rounded ends, height 36–44px.
-- Used for match status and small labels (e.g. `DRAW`, a team badge inside a pill).
-- Background: white or a soft tint. Text: near black.
-- A small circular avatar or team crest can sit at one end of the pill.
+**Breakpoints:** Seven measured breakpoints (426px, 485px, 768px, 1024px, 1049px, 1280px, 1441px) indicate a nuanced responsive strategy. The clustering around tablet sizes (768px, 1024px) and desktop sizes (1280px, 1441px) suggests different layout patterns per device class.
 
-### 5.2 Hero number block
+## 6. Motion & Interaction
 
-- Large numerals stacked vertically (e.g. `28 / 120 / 19`).
-- Each numeral has a label beside it, set in the label style.
-- Optional: a small circular avatar hangs off the number on a thin connector line.
+**Timing:**
+- `durationFastMs: 300`, `durationBaseMs: 300`, `durationSlowMs: 300`: all animations use 300ms, regardless of classification.
+- This uniformity suggests a simple, predictable motion language. No micro-interactions (100ms) or slow transitions (500ms+).
+- 300ms is fast enough to feel responsive (not sluggish), slow enough to reduce jarring visual shock.
 
-### 5.3 Stat cards
+**Easing:** `ease` (typically `cubic-bezier(0.25, 0.1, 0.25, 1.0)`), a gentle ease-in-out. Not linear (which would feel robotic) and not sharp (which would feel harsh).
 
-- Rounded rectangles with a large corner radius (16–24px).
-- One corner can have a diagonal cut or a small folded corner as a signature detail.
-- Content: a portrait or avatar at top, a name block in display type, and a stat chart or number at the bottom.
-- Background: white, or a pastel tint behind a bar chart.
+**Application:** Likely applied to:
+- Button hover/active states (background color shift from lime to darker lime, or text color inversion).
+- Modal/overlay entrance (fade-in, scale-in).
+- Tab/section transitions in dashboards.
+- Form validation feedback (error highlight slide-in, or text color change).
 
-### 5.4 Bar and block charts
+**Philosophy:** Motion is *supportive*, not decorative. For a financial product, users need to trust the interface is responsive without being distracted by flashiness. 300ms across all durations means developers don't overthink motion—just apply the standard duration and let the easing do the work.
 
-- Built from flat rectangles, not 3D or gradient charts.
-- Use mint, peach, and blush blocks of different heights to compare values.
-- Put the number at the base of each block in dark text.
-- Keep the chart within the card and let it bleed slightly off one edge if it fits the style.
+## Accessibility
 
-### 5.5 Percentage split bar
+### Contrast Ratios
 
-- A full-width bar split into two segments, such as `72%` and `28%`.
-- The larger segment uses yellow; the smaller segment uses white or a light tint.
-- Labels sit inside the segments, large and bold.
+**Primary text on background:**
+- Foreground: `#110e08` (near-black text)
+- Background: `#ccff00` (lime)
+- Estimated contrast ratio: **15:1+** (well above WCAG AAA 7:1)
 
-### 5.6 Avatar and crest
+This pairing is exceptionally high-contrast and ensures text is legible to users with low vision, color blindness, and in bright ambient light (relevant for mobile trading). White text on dark surfaces also meets AAA standards.
 
-- Circular avatars, 32–40px in headers, 48–64px in cards.
-- Thin white ring around the avatar on colored backgrounds.
-- Team crests are small circles that sit on the edge of other elements, such as the end of a stat pill.
+**Secondary text on surface:**
+- Foreground: `#ffffff` (white text)
+- Background: `#000000` (black surface)
+- Estimated contrast ratio: **21:1** (maximum possible, WCAG AAA+)
 
-### 5.7 Bottom action bar
+**Potential issue:**
+- If accent lime is used as text color on a black or dark surface (a rare scenario), contrast would be lower (~8:1), but this still exceeds WCAG AA 4.5:1.
+- Lime on lime background would be unusable; careful to reserve lime as accent/border only when text is dark.
 
-- Solid color bar, full width, with a centered label (e.g. `ALL MATCHES`).
-- Uses the surface color that contrasts with the screen above it.
-- Height 56–64px. Text in uppercase, condensed display type.
+### Minimum Requirements
 
-### 5.8 Header
-
-- Left: circular avatar (around 36px).
-- Center: a small pagination dot indicator for multiple screens.
-- Right: a chevron or menu icon.
-- Keep the header minimal and transparent over the background.
-
----
-
-## 6. Texture and decoration
-
-- **Halftone dots:** A fine dot pattern across the main color fields, at low contrast. It should look printed, not digital. Use dots as a plain repeating pattern, not a blurred noise texture.
-- **Background letterforms:** Very large condensed letters in outline and solid black form a grid behind the phone mockups or the screen edges. Keep them at low opacity so they do not compete with the content.
-- **Vertical side text:** Small, rotated text along the edges of the artboard for a poster-like frame. Use this for branding or metadata on marketing layouts, not inside the app UI.
-- **No glossy highlights, no bevels.** The look is flat and graphic.
-
----
-
-## 7. Motion
-
-- **Entrance:** Numbers count up on load, over 400–600ms, with an ease-out curve.
-- **Bars:** Grow from the baseline, staggered by 60–80ms.
-- **Pills and cards:** Slide up 8–12px and fade in together.
-- **Respect reduced motion:** Replace count-up and slide with a simple fade or instant display.
-
----
-
-## 8. Iconography and imagery
-
-- Use simple, geometric icons with a consistent stroke weight. Solid icons match the bold style better than thin outlines.
-- Photos are used for player or user portraits, cropped to circles or rounded rectangles, with strong contrast.
-- Team crests and logos stay in their original colors on small circular backgrounds.
-
----
-
-## 9. Do and don't
-
-**Do**
-
-- Make the number the loudest element on the screen.
-- Use one dominant background color per screen.
-- Let stat tiles and pills carry color, and keep text dark on light tints.
-- Keep corners consistently rounded.
-- Use texture sparingly, at low contrast.
-
-**Don't**
-
-- Don't use more than two saturated colors on one screen.
-- Don't use thin body text for stats or numbers.
-- Don't put drop shadows on every card.
-- Don't use sharp corners on cards or pills.
-- Don't use stock gradients or glossy buttons.
-- Don't copy the source artwork, photos, or logos. Use this file as a style reference and create your own assets.
-
----
-
-## 10. Accessibility
-
-- Check contrast for all text on colored backgrounds. White on the bright orange is close to the limit at small sizes, so keep orange text large or use it only for display type.
-- Never rely on color alone to show status. Pair color with a label such as `WIN`, `DRAW`, or `LOST`.
-- Minimum tap target: 44 × 44px.
-- Provide text alternatives for all charts, for example a visible number or a summary line.
-
----
-
-## 11. Source note
-
-This style guide was written from a single reference mockup. The hex values, font choices, and component sizes are estimates. Confirm them against a real design file before building.
+- **Touch targets:** 36px rounded radius on buttons suggests a minimum hit area of 44×44px or larger. For trading (where precision matters), this is appropriate and accessible.
+- **Focus indicators:** No measured focus state, but best practice would apply a 2px outline in lime with 2px offset (visible against both dark and light backgrounds). Ensure outline is never removed without a custom focus ring.
+- **Keyboard navigation:** All CTAs and interactive elements should be reachable via Tab. Given the aggressive color scheme, focus state should be explicitly styled (not relying on browser defaults).
+- **Color alone:** The binary color system (lime vs. dark) must not be the only signal for state changes. Always pair with icon, text label, or shape change. For example, a disabled button should be dark *and* show a crossed-out icon, not just lose its lime color.

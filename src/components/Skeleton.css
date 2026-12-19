@@ -11,7 +11,7 @@
   padding: 16px 18px;
   border-radius: var(--radius-lg);
   border: 2px solid var(--color-border);
-  background: var(--color-background);
+  background: var(--color-surface);
 }
 
 .skeleton-card__top {
@@ -37,12 +37,12 @@
   border-radius: var(--radius-full);
   background: linear-gradient(
     90deg,
-    var(--color-border) 0%,
-    var(--color-surface) 50%,
-    var(--color-border) 100%
+    var(--color-surface) 0%,
+    var(--lemon) 50%,
+    var(--color-surface) 100%
   );
   background-size: 200% 100%;
-  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  animation: skeleton-shimmer var(--motion-base) var(--motion-easing) infinite;
 }
 
 .skeleton--pill {

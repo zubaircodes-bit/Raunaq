@@ -21,8 +21,8 @@
 .browse-header__brand-text {
   font-family: var(--font-display);
   font-size: 30px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  letter-spacing: -1px;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -36,8 +36,8 @@
 .browse-header__brand-sub {
   font-family: var(--font-family);
   font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -45,8 +45,8 @@
 .browse-header__title {
   font-family: var(--font-family);
   font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -65,8 +65,8 @@
 .browse-toolbar__results {
   font-family: var(--font-family);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   color: var(--color-text-secondary);
   white-space: nowrap;
@@ -85,17 +85,18 @@
   padding: 6px 16px;
   border-radius: var(--radius-full);
   border: 2px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--color-surface);
+  color: var(--paper);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .browse-toolbar__filter-btn:hover {
-  background: var(--lemon);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .browse-toolbar__filter-btn:focus-visible {
@@ -113,8 +114,8 @@
   padding: 12px 18px;
   border-radius: var(--radius-lg);
   border: 2px solid var(--color-border);
-  background: var(--paper);
-  color: var(--color-text);
+  background: var(--color-surface);
+  color: var(--paper);
   font-family: var(--font-family);
   font-size: 15px;
 }

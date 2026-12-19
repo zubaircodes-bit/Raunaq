@@ -15,21 +15,20 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(17, 14, 8, 0.6);
   backdrop-filter: blur(2px);
 }
 
 .filter-panel__container {
   position: relative;
   z-index: 101;
-  background: var(--paper);
+  background: var(--color-surface);
   width: 100%;
   max-width: 440px;
   margin-left: auto;
   height: 100%;
   display: flex;
   flex-direction: column;
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
   border-left: 2px solid var(--color-border);
 }
 
@@ -45,10 +44,10 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  letter-spacing: -1px;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--paper);
 }
 
 .filter-panel__close {
@@ -57,10 +56,10 @@
   padding: 0;
   border-radius: var(--radius-full);
   border: 2px solid var(--color-border);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--color-surface);
+  color: var(--paper);
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 400;
   line-height: 1;
   cursor: pointer;
   display: flex;
@@ -70,6 +69,7 @@
 
 .filter-panel__close:hover {
   background: var(--lemon);
+  color: var(--ink);
 }
 
 .filter-panel__close:focus-visible {
@@ -85,8 +85,8 @@
 .filter-panel__chips-label {
   display: block;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   color: var(--color-text-secondary);
   margin-bottom: 8px;
@@ -110,8 +110,8 @@
   background: transparent;
   color: var(--ink);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -143,8 +143,8 @@
 .filter-panel__section-title {
   margin: 0 0 12px;
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   color: var(--color-text-secondary);
 }
@@ -162,12 +162,12 @@
   min-height: 36px;
   padding: 4px 14px;
   border-radius: var(--radius-full);
-  border: 2px solid transparent;
+  border: 2px solid var(--color-border);
   background: var(--color-background);
   color: var(--color-text);
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: -0.25px;
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
@@ -197,19 +197,19 @@
 
 .filter-panel__date-label {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--color-text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.25px;
 }
 
 .filter-panel__date-input {
   min-height: 38px;
   padding: 8px 14px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 2px solid var(--color-border);
-  background: var(--paper);
-  color: var(--color-text);
+  background: var(--color-surface);
+  color: var(--paper);
   font-size: 14px;
   font-family: var(--font-family);
 }
@@ -225,7 +225,7 @@
   align-items: center;
   gap: 10px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--color-text);
   cursor: pointer;
 }
@@ -245,7 +245,6 @@
   .filter-panel__container {
     max-width: 100%;
     width: 100%;
-    box-shadow: none;
     border-left: none;
     border-top: 2px solid var(--color-border);
   }
