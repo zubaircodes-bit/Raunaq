@@ -47,7 +47,7 @@ export function SubmitPage() {
       <div className="submit-page">
         <header className="submit-header">
           <div className="submit-header__brand">
-          <Logo width={40} height={30} />
+          <Logo width={140} height={105} />
           </div>
           <Link to="/" className="submit-header__back">
             <ArrowLeftIcon size={14} fill="currentColor" />
@@ -168,7 +168,7 @@ export function SubmitPage() {
       <div className="submit-page">
         <header className="submit-header">
           <div className="submit-header__brand">
-          <Logo width={40} height={30} />
+          <Logo width={140} height={105} />
           </div>
           <Link to="/" className="submit-header__back">
             <ArrowLeftIcon size={14} fill="currentColor" />

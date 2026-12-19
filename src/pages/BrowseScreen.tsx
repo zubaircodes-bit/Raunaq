@@ -161,7 +161,7 @@ export function BrowseScreen() {
     <div className="browse-screen">
       <header className="browse-header">
         <div className="browse-header__brand">
-          <Logo width={40} height={30} />
+          <Logo width={140} height={105} />
         </div>
         <div className="browse-header__title">Upcoming Events</div>
       </header>
