@@ -1,4 +1,6 @@
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { supabase } from './lib/supabase';
 import { BrowseScreen } from './pages/BrowseScreen';
 import { SavedPage } from './pages/SavedPage';
 import { EventDetailPage } from './pages/EventDetailPage';
@@ -26,6 +28,33 @@ function Header() {
     signOut().then(() => navigate('/'));
   };
 
+  const [demoOpen, setDemoOpen] = useState(false);
+  const [demoError, setDemoError] = useState('');
+
+  const handleDemoSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setDemoError('');
+    const form = e.currentTarget as HTMLFormElement;
+    const username = (form.elements.namedItem('username') as HTMLInputElement).value;
+    const password = (form.elements.namedItem('password') as HTMLInputElement).value;
+    const expectedPassword = import.meta.env.VITE_DEMO_PASSWORD ?? '';
+    if (username === 'admin' && password === expectedPassword) {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: 'admin@demo.raunaq.test',
+        password: expectedPassword,
+      });
+      if (error) {
+        setDemoError(error.message.includes('blocked') ? 'Account is blocked' : 'Sign in failed');
+      } else {
+        setDemoOpen(false);
+      }
+    } else {
+      setDemoError('Wrong username or password');
+    }
+  };
+
+  const demoEnabled = import.meta.env.VITE_ENABLE_DEMO_LOGIN === 'true';
+
   return (
     <header className="app-header">
       <div className="app-header__inner">
@@ -52,9 +81,16 @@ function Header() {
             </button>
           </div>
         ) : (
-          <button type="button" className="app-header__signin" onClick={() => navigate('/signin')}>
-            Sign in
-          </button>
+          <>
+            <button type="button" className="app-header__signin" onClick={() => navigate('/signin')}>
+              Sign in
+            </button>
+            {demoEnabled && (
+              <button type="button" className="app-header__demo" onClick={() => { setDemoError(''); setDemoOpen(true); }}>
+                Test organizer
+              </button>
+            )}
+          </>
         )}
 
         {!isHome && !isSaved && !isSubmit && !isReview && !isSignIn && (
@@ -69,6 +105,28 @@ function Header() {
           </button>
         )}
       </div>
+      {demoOpen && !isAuthenticated && demoEnabled && (
+        <div className="app-header__demo-panel">
+          <form onSubmit={handleDemoSubmit} className="demo-form">
+            <h3 className="demo-title">Test organizer login</h3>
+            <div className="demo-field">
+              <label className="demo-label">Username</label>
+              <input name="username" type="text" defaultValue="admin" className="demo-input" />
+            </div>
+            <div className="demo-field">
+              <label className="demo-label">Password</label>
+              <input name="password" type="password" className="demo-input" />
+            </div>
+            {demoError && <div className="demo-error">{demoError}</div>}
+            <div className="demo-actions">
+              <button type="submit" className="demo-submit">Sign in</button>
+              <button type="button" className="demo-cancel" onClick={() => setDemoOpen(false)}>
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </header>
   );
 }
