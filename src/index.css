@@ -218,6 +218,32 @@ ol {
   letter-spacing: var(--tracking-tagline);
 }
 
+.config-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: var(--font-family);
+}
+
+.config-error h1 {
+  font-size: var(--text-lead);
+  font-weight: var(--font-weight-strong);
+  margin-bottom: var(--space-md);
+}
+
+.config-error p {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  max-width: 420px;
+  color: var(--color-text-muted);
+}
+
 @media (max-width: 1068px) {
   :root {
     --text-hero: 40px;
