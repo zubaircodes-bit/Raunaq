@@ -181,12 +181,33 @@ export async function submitEvent(data: EventInput & { bannerUrl?: string | null
   const userId = session?.userId;
   if (!userId) throw new ApiError('Not authenticated');
 
-  const { data: orgRow, error: orgError } = await supabase
+  const organizerName = data.organizerName?.trim() || 'Anonymous';
+
+  // Reuse an existing organizer owned by the current user, or create one.
+  let organizerId: string;
+  const { data: existing } = await supabase
     .from('organizers')
-    .upsert({ name: data.organizerName || 'Anonymous' })
-    .select('id, name')
-    .single();
-  if (orgError) throw new ApiError(orgError.message);
+    .select('id')
+    .eq('created_by', userId)
+    .maybeSingle();
+
+  if (existing?.id) {
+    organizerId = existing.id;
+    // Keep the organizer name current for future submissions.
+    const { error: orgError } = await supabase
+      .from('organizers')
+      .update({ name: organizerName })
+      .eq('id', organizerId);
+    if (orgError) throw new ApiError(orgError.message);
+  } else {
+    const { data: inserted, error: orgError } = await supabase
+      .from('organizers')
+      .insert({ name: organizerName, created_by: userId })
+      .select('id')
+      .single();
+    if (orgError) throw new ApiError(orgError.message);
+    organizerId = inserted.id;
+  }
 
   const { data: eventRow, error: eventError } = await supabase
     .from('events')
@@ -203,7 +224,7 @@ export async function submitEvent(data: EventInput & { bannerUrl?: string | null
       registration_url: data.registrationUrl ?? null,
       banner_url: data.bannerUrl ?? null,
       is_paid: false,
-      organizer_id: orgRow.id,
+      organizer_id: organizerId,
       status: 'approved',
       source: 'submission',
       featured: false,
@@ -219,7 +240,7 @@ export async function submitEvent(data: EventInput & { bannerUrl?: string | null
     .insert({ event_id: eventRow.id, submitter_contact: (data as any).contact ?? '', consent_given: !!data.consent });
   if (privError) throw new ApiError(privError.message);
 
-  return { event: rowToEvent({ ...eventRow, organizers: [{ name: orgRow.name, bio: null }] }) };
+  return { event: rowToEvent({ ...eventRow, organizers: [{ name: organizerName, bio: null }] }) };
 }
 
 export async function updateEventStatus(
