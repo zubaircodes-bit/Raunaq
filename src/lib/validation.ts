@@ -110,6 +110,12 @@ export function validateRegistrationUrl(value: string): string | null {
   return null;
 }
 
+export function validateBannerUrl(value: string | null | undefined): string | null {
+  if (!value || value.trim().length === 0) return null;
+  if (!isValidUrl(value)) return 'Banner URL must be a valid URL.';
+  return null;
+}
+
 export function validateOrganizerName(value: string): string | null {
   if (!value || value.trim().length === 0) return 'Organizer name is required.';
   return null;
@@ -141,6 +147,7 @@ export const emptyFormValues: EventFormValues = {
   timeZone: 'Asia/Karachi',
   description: '',
   registrationUrl: '',
+  bannerUrl: '',
   organizerName: '',
   contact: '',
   consent: false,
@@ -178,6 +185,9 @@ export function validateForm(values: EventFormValues): ValidationErrors {
 
   const regErr = validateRegistrationUrl(values.registrationUrl ?? '');
   if (regErr) errors.registrationUrl = regErr;
+
+  const bannerErr = validateBannerUrl(values.bannerUrl);
+  if (bannerErr) errors.bannerUrl = bannerErr;
 
   const orgErr = validateOrganizerName(values.organizerName);
   if (orgErr) errors.organizerName = orgErr;
@@ -217,12 +227,16 @@ export function validateStep2(values: Pick<EventFormValues, 'city' | 'venueOrUrl
   return errors;
 }
 
-export function validateStep3(values: Pick<EventFormValues, 'description' | 'registrationUrl' | 'organizerName'>): ValidationErrors {
+export function validateStep3(
+  values: Pick<EventFormValues, 'description' | 'registrationUrl' | 'bannerUrl' | 'organizerName'>
+): ValidationErrors {
   const errors: ValidationErrors = {};
   const descErr = validateDescription(values.description);
   if (descErr) errors.description = descErr;
   const regErr = validateRegistrationUrl(values.registrationUrl ?? '');
   if (regErr) errors.registrationUrl = regErr;
+  const bannerErr = validateBannerUrl(values.bannerUrl);
+  if (bannerErr) errors.bannerUrl = bannerErr;
   const orgErr = validateOrganizerName(values.organizerName);
   if (orgErr) errors.organizerName = orgErr;
   return errors;

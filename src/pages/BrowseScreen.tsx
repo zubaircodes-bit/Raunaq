@@ -4,14 +4,11 @@ import { EventCard } from '../components/EventCard';
 import { EmptyState } from '../components/EmptyState';
 import { CardSkeletonList } from '../components/Skeleton';
 import { FilterPanel } from '../components/FilterPanel';
-import { createStore } from '../data/store';
-import { getApprovedEvents } from '../data/seed';
+import { fetchEvents, fetchSavedEvents, toggleSavedEvent, unsaveEvent } from '../lib/api';
 import { filterEvents, sortEventsByStartDate, isEventEnded } from '../lib/dates';
 import { useAuth } from '../contexts/AuthContext';
-import type { EventCategory, EventFormat } from '../types';
+import type { Event, EventCategory, EventFormat } from '../types';
 import './Browse.css';
-
-const store = createStore(getApprovedEvents());
 
 const DEFAULT_FILTERS = {
   search: '',
@@ -44,24 +41,31 @@ export function BrowseScreen() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [savedIds, setSavedIds] = useState<string[]>(store.state.user.savedEventIds);
+  const [events, setEvents] = useState<Event[]>([]);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
 
-  const allEvents = getApprovedEvents();
-
-  useEffect(() => {
-    const unsubscribe = store.subscribe(() => {
-      setSavedIds(store.state.user.savedEventIds);
-    });
-    return unsubscribe;
-  }, [store]);
-
-  useEffect(() => {
+  const loadEvents = useCallback(() => {
+    let cancelled = false;
     setIsLoading(true);
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, []);
+    Promise.all([fetchEvents(null), isAuthenticated ? fetchSavedEvents(null) : Promise.resolve([])])
+      .then(([fetched, saved]) => {
+        if (cancelled) return;
+        setEvents(fetched);
+        setSavedIds(saved);
+        setError(null);
+      })
+      .catch(() => {
+        if (!cancelled) setError('Failed to load events');
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated]);
+
+  useEffect(() => loadEvents(), [loadEvents]);
 
   // Debounce search input by 250ms
   useEffect(() => {
@@ -123,20 +127,23 @@ export function BrowseScreen() {
   }, []);
 
   const isSaved = (eventId: string) => savedIds.includes(eventId);
-  const toggleSave = (eventId: string) => {
+  const toggleSave = async (eventId: string) => {
     if (!isAuthenticated) {
       navigate('/signin');
       return;
     }
     if (isSaved(eventId)) {
-      store.dispatch({ type: 'UNSAVE_EVENT', payload: eventId });
+      await unsaveEvent(eventId);
     } else {
-      store.dispatch({ type: 'SAVE_EVENT', payload: eventId });
+      await toggleSavedEvent(eventId);
     }
+    setSavedIds((prev) =>
+      isSaved(eventId) ? prev.filter((id) => id !== eventId) : [...prev, eventId]
+    );
   };
 
   const includePast = filters.showEnded || showEnded;
-  const filtered = filterEvents(allEvents, {
+  const filtered = filterEvents(events, {
     ...filters,
     search: debouncedSearch,
     showEnded: includePast,
@@ -215,8 +222,7 @@ export function BrowseScreen() {
             actionLabel="Try again"
             onAction={() => {
               setError(null);
-              setIsLoading(true);
-              setTimeout(() => setIsLoading(false), 500);
+              loadEvents();
             }}
           />
         </div>

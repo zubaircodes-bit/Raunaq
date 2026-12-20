@@ -1,7 +1,12 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { createStore } from '../data/store';
-import { getApprovedEvents } from '../data/seed';
+import {
+  fetchReviewQueue,
+  fetchReviewContacts,
+  fetchReviewLog,
+  updateEventStatus,
+  addReviewLog,
+} from '../lib/api';
 import {
   getReviewQueueItems,
   getReviewerActions,
@@ -11,8 +16,6 @@ import { useAuth } from '../contexts/AuthContext';
 import type { Event, ReviewAction, ReviewLogEntry } from '../types';
 import { ArrowLeftIcon } from '../components/Icons';
 import './Review.css';
-
-const store = createStore(getApprovedEvents());
 
 const STATUS_LABELS: Record<string, string> = {
   pending: 'Pending',
@@ -28,10 +31,47 @@ export function ReviewPage() {
   const [editNote, setEditNote] = useState('');
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [contactVisible, setContactVisible] = useState<Record<string, boolean>>({});
+  const [queueEvents, setQueueEvents] = useState<Event[]>([]);
+  const [contacts, setContacts] = useState<Record<string, string>>({});
+  const [reviewLog, setReviewLog] = useState<ReviewLogEntry[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   const isReviewer = isAuthenticated && (user?.role === 'reviewer' || user?.role === 'admin');
   const reviewerDisplayName = user?.displayName || 'Reviewer';
   const reviewerId = user?.id || '';
+
+  const loadData = useCallback(async () => {
+    if (!isReviewer) return;
+    setIsLoading(true);
+    try {
+      const [events, contactMap, logs] = await Promise.all([
+        fetchReviewQueue(undefined, true),
+        fetchReviewContacts(),
+        fetchReviewLog(user?.id ?? ''),
+      ]);
+      setQueueEvents(events);
+      setContacts(contactMap);
+      setReviewLog(
+        logs.map((l) => ({
+          id: l.id,
+          eventId: l.eventId ?? '',
+          action: (l.action as ReviewLogEntry['action']) ?? 'edited',
+          reviewer: l.reviewerId ?? '',
+          at: l.createdAt ?? '',
+          note: l.note ?? null,
+        }))
+      );
+      setMessage(null);
+    } catch {
+      setMessage({ type: 'error', text: 'Failed to load review queue' });
+    } finally {
+      setIsLoading(false);
+    }
+  }, [isReviewer, user?.id]);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
 
   if (!isReviewer) {
     return (
@@ -58,10 +98,10 @@ export function ReviewPage() {
   }
 
   const getEventById = (id: string): Event | undefined =>
-    store.state.events.find((e) => e.id === id);
+    queueEvents.find((e) => e.id === id);
 
   const handleAction = useCallback(
-    (eventId: string, action: ReviewAction) => {
+    async (eventId: string, action: ReviewAction) => {
       const event = getEventById(eventId);
       if (!event) return;
 
@@ -74,40 +114,30 @@ export function ReviewPage() {
       }
 
       const nextStatus = action === 'approve' ? 'approved' : action === 'reject' ? 'rejected' : 'pending';
+      const logAction = action === 'approve' ? 'approved' : action === 'reject' ? 'rejected' : action === 'edit' ? 'edited' : 'restored';
+      const note = action === 'reject' ? rejectionReason : action === 'edit' ? editNote : null;
 
-      const updatedEvent: Event = {
-        ...event,
-        status: nextStatus,
-        rejectionReason: action === 'reject' ? rejectionReason : null,
-        updatedAt: new Date().toISOString(),
-      };
-
-      store.dispatch({ type: 'UPDATE_EVENT', payload: updatedEvent });
-
-      const logEntry: ReviewLogEntry = {
-        id: `log-${Date.now()}`,
-        eventId,
-        action: action === 'approve' ? 'approved' : action === 'reject' ? 'rejected' : 'edited',
-        reviewer: reviewerId,
-        at: new Date().toISOString(),
-        note: action === 'reject' ? rejectionReason : action === 'edit' ? editNote : null,
-      };
-      store.dispatch({ type: 'ADD_REVIEW_LOG', payload: logEntry });
-
-      setMessage({
-        type: 'success',
-        text: `Event "${event.title}" ${action === 'approve' ? 'approved' : action === 'reject' ? 'rejected' : 'restored'}`,
-      });
+      try {
+        await updateEventStatus(eventId, nextStatus, action === 'reject' ? rejectionReason : undefined);
+        await addReviewLog(eventId, logAction, note);
+        await loadData();
+        setMessage({
+          type: 'success',
+          text: `Event "${event.title}" ${action === 'approve' ? 'approved' : action === 'reject' ? 'rejected' : 'restored'}`,
+        });
+      } catch {
+        setMessage({ type: 'error', text: 'Failed to update event. Please try again.' });
+      }
 
       setSelectedEventId(null);
       setReviewAction(null);
       setRejectionReason('');
       setEditNote('');
     },
-    [rejectionReason, editNote, reviewerId]  );
+    [rejectionReason, editNote, reviewerId, loadData]  );
 
-  const queueItems = getReviewQueueItems(store.state.events, true);
-  const reviewLog = store.state.reviewLog ?? [];
+  const queueItems = getReviewQueueItems(queueEvents, true, contacts);
+  const log = reviewLog;
 
   const toggleContactVisibility = (eventId: string) => {
     setContactVisible((prev) => ({ ...prev, [eventId]: !prev[eventId] }));
@@ -146,7 +176,7 @@ export function ReviewPage() {
                 const actions = event
                   ? getReviewerActions(event, 'reviewer' as const)
                   : [];
-                const privateContact = store.getPrivateContact(item.id);
+                const privateContact = contacts[item.id];
                 const contactShown = contactVisible[item.id];
                 return (
                   <article key={item.id} className="review-card">
@@ -215,10 +245,10 @@ export function ReviewPage() {
         <section className="review-section">
           <h2 className="review-section__title">Review Log</h2>
           <div className="review-log">
-            {reviewLog.length === 0 ? (
+            {!isLoading && log.length === 0 ? (
               <div className="review-log__empty">No review actions yet.</div>
             ) : (
-              reviewLog.map((entry: ReviewLogEntry) => (
+              log.map((entry: ReviewLogEntry) => (
                 <div key={entry.id} className="review-log-entry">
                   <span className="review-log-entry__at">{new Date(entry.at).toLocaleString()}</span>
                   <span className="review-log-entry__reviewer">{entry.reviewer}</span>

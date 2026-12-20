@@ -1,10 +1,9 @@
 import { useState, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '../components/Button';
-import { createStore } from '../data/store';
-import { getApprovedEvents } from '../data/seed';
+import { submitEvent } from '../lib/api';
 import { useAuth } from '../contexts/AuthContext';
-import type { Event, EventFormValues } from '../types';
+import type { EventFormValues } from '../types';
 import {
   validateStep1,
   validateStep2,
@@ -14,8 +13,6 @@ import {
 import { ArrowLeftIcon } from '../components/Icons';
 import { Logo } from '../components/Logo';
 import './Submit.css';
-
-const store = createStore(getApprovedEvents());
 
 const CATEGORIES: Array<{ value: string; label: string }> = [
   { value: 'hackathon', label: 'Hackathon' },
@@ -40,7 +37,6 @@ export function SubmitPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const accountId = user?.id || 'user-1';
 
   if (!isAuthenticated) {
     return (
@@ -112,12 +108,7 @@ export function SubmitPage() {
       setSubmitError(null);
 
       try {
-        // Simulate API delay
-        await new Promise((resolve) => setTimeout(resolve, 800));
-
-        // Add as pending event to store
-        const newEvent: Event = {
-          id: `evt-${Date.now()}`,
+        await submitEvent({
           title: values.title,
           category: values.category as import('../types').EventCategory,
           format: values.format as import('../types').EventFormat,
@@ -128,34 +119,18 @@ export function SubmitPage() {
           timeZone: values.timeZone,
           description: values.description,
           registrationUrl: values.registrationUrl || null,
-          isPaid: false,
-          organizerId: accountId,
+          bannerUrl: values.bannerUrl ?? null,
           organizerName: values.organizerName || user?.displayName || 'Anonymous',
-          status: 'pending',
-          source: 'submission',
-          featured: false,
-          rejectionReason: null,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          createdBy: accountId,
-        };
-
-        store.dispatch({ type: 'ADD_EVENT', payload: newEvent });
-
-        // Store private contact separately
-        if (values.contact) {
-          store.dispatch({
-            type: 'SET_PRIVATE_CONTACT',
-            payload: { eventId: newEvent.id, contact: values.contact },
-          });
-        }
+          contact: values.contact,
+          consent: values.consent,
+        });
 
         setSubmitStatus('success');
         setValues(emptyFormValues);
         setErrors({});
-      } catch {
+      } catch (err) {
         setSubmitStatus('error');
-        setSubmitError('Failed to submit event. Please try again.');
+        setSubmitError(err instanceof Error ? err.message : 'Failed to submit event. Please try again.');
       } finally {
         setIsSubmitting(false);
       }
@@ -356,6 +331,21 @@ export function SubmitPage() {
                 placeholder="https://example.com/register"
               />
               {errors.registrationUrl && <span className="submit-form__error">{errors.registrationUrl}</span>}
+            </div>
+
+            <div className="submit-form__field">
+              <label className="submit-form__label">Banner image URL (optional)</label>
+              <input
+                type="url"
+                className={`submit-form__input${errors.bannerUrl ? ' submit-form__input--error' : ''}`}
+                value={values.bannerUrl ?? ''}
+                onChange={(e) => setField('bannerUrl', e.target.value)}
+                placeholder="https://example.com/banner.jpg"
+              />
+              {errors.bannerUrl && <span className="submit-form__error">{errors.bannerUrl}</span>}
+              <span className="submit-form__hint">
+                Paste an image URL for a banner shown on the event card and detail page.
+              </span>
             </div>
 
             <div className="submit-form__field">

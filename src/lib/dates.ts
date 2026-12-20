@@ -134,7 +134,6 @@ export function filterEvents(
   }
 
   if (filters.dateRange && filters.dateRange !== 'all') {
-    const now = new Date();
     let start: Date;
     let end: Date;
 

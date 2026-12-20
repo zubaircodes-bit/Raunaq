@@ -36,6 +36,7 @@ export interface EventFormValues {
   timeZone: string;
   description: string;
   registrationUrl: string | null;
+  bannerUrl?: string | null;
   organizerName: string;
   contact: string;
   consent: boolean;
@@ -66,6 +67,7 @@ export interface Event {
   descriptionDir?: TextDir;
   registrationUrl: string | null;
   websiteUrl?: string | null;
+  bannerUrl?: string | null;
   isPaid: boolean;
   organizerId: string;
   organizerName?: string;
@@ -183,6 +185,7 @@ export interface EventInput {
   timeZone: string;
   description: string;
   registrationUrl: string | null;
+  bannerUrl?: string | null;
   organizerName: string;
   contact?: string;
   consent?: boolean;

@@ -20,7 +20,8 @@ export interface ReviewActionResult {
 
 export function getReviewQueueItems(
   events: Event[],
-  includeRejected: boolean = false
+  includeRejected: boolean = false,
+  contacts?: Record<string, string>
 ): ReviewQueueItem[] {
   const statuses: EventStatus[] = includeRejected ? ['pending', 'rejected'] : ['pending'];
   
@@ -35,7 +36,7 @@ export function getReviewQueueItems(
       city: e.city,
       organizerId: e.organizerId,
       submittedAt: e.createdAt,
-      submitterContact: '', // Would be fetched from submissions_private
+      submitterContact: contacts?.[e.id] ?? '',
       status: e.status,
     }));
 }

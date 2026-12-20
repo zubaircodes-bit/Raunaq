@@ -3,22 +3,45 @@ import { Link, useNavigate } from 'react-router-dom';
 import { EventCard } from '../components/EventCard';
 import { EmptyState } from '../components/EmptyState';
 import { CardSkeletonList } from '../components/Skeleton';
-import { createStore } from '../data/store';
-import { getApprovedEvents } from '../data/seed';
+import { fetchEvents, fetchSavedEvents, toggleSavedEvent } from '../lib/api';
 import { useAuth } from '../contexts/AuthContext';
-import { sortEventsByStartDate, isEventEnded } from '../lib/dates';
+import { isEventEnded } from '../lib/dates';
 import { Button } from '../components/Button';
 import { ArrowLeftIcon } from '../components/Icons';
 import { Logo } from '../components/Logo';
+import type { Event } from '../types';
 import './Saved.css';
-
-const store = createStore(getApprovedEvents());
 
 export function SavedPage() {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [savedEvents, setSavedEvents] = useState<Event[]>([]);
+
+  const loadSaved = () => {
+    setIsLoading(true);
+    Promise.all([fetchEvents(null), fetchSavedEvents(null)])
+      .then(([all, savedIds]) => {
+        setSavedEvents(all.filter((e) => savedIds.includes(e.id)));
+        setError(null);
+      })
+      .catch(() => setError('Failed to load saved events'))
+      .finally(() => setIsLoading(false));
+  };
+
+  useEffect(() => {
+    if (isAuthenticated) loadSaved();
+  }, [isAuthenticated, loadSaved]);
+
+  const toggleSave = async (eventId: string) => {
+    try {
+      await toggleSavedEvent(eventId);
+      setSavedEvents((prev) => prev.filter((e) => e.id !== eventId));
+    } catch {
+      setError('Failed to update saved events');
+    }
+  };
 
   if (!isAuthenticated) {
     return (
@@ -44,19 +67,6 @@ export function SavedPage() {
       </div>
     );
   }
-
-  useEffect(() => {
-    setIsLoading(true);
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const savedIds = store.state.user.savedEventIds;
-  const allEvents = getApprovedEvents();
-  const savedEvents = allEvents.filter((e) => savedIds.includes(e.id));
-  const sorted = sortEventsByStartDate(savedEvents);
 
   return (
     <div className="saved-page">
@@ -90,37 +100,33 @@ export function SavedPage() {
               actionLabel="Try again"
               onAction={() => {
                 setError(null);
-                setIsLoading(true);
-                setTimeout(() => setIsLoading(false), 500);
+                loadSaved();
               }}
             />
           </div>
         )}
 
-        {!isLoading && !error && sorted.length === 0 && (
+        {!isLoading && !error && savedEvents.length === 0 && (
           <div className="saved-empty">
             <EmptyState
               title="No saved events yet"
               description="Save events you're interested in by tapping the save button on any event card."
               actionLabel="Browse events"
-              onAction={() => {}}
+              onAction={() => { navigate('/'); }}
             />
           </div>
         )}
 
-        {!isLoading && !error && sorted.length > 0 && (
+        {!isLoading && !error && savedEvents.length > 0 && (
           <div className="saved-grid">
-            {sorted.map((event) => {
-              const saved = savedIds.includes(event.id);
+            {savedEvents.map((event) => {
               const ended = isEventEnded(event);
               return (
                 <EventCard
                   key={event.id}
                   event={event}
-                  saved={saved}
-                  onToggleSave={() => {
-                    store.dispatch({ type: 'UNSAVE_EVENT', payload: event.id });
-                  }}
+                  saved
+                  onToggleSave={() => toggleSave(event.id)}
                   ended={ended}
                 />
               );

@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { getSessionId, setSessionId, fetchCurrentUser, signOut as apiSignOut, ApiError } from '../lib/api';
+import { supabase } from '../lib/supabase';
+import { fetchCurrentUser, signOut as apiSignOut, sendSignInCode, verifySignInCode } from '../lib/api';
+import type { Profile } from '../types';
 
 export interface User {
   id: string;
@@ -22,53 +24,77 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function toUser(profile: Profile | null, email: string): User {
+  return {
+    id: profile?.id ?? '',
+    email,
+    displayName: profile?.displayName ?? '',
+    role: (profile?.role ?? 'user') as User['role'],
+    blocked: false,
+    blockReason: null,
+  };
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Check for existing session on mount
   useEffect(() => {
+    let mounted = true;
+
     const init = async () => {
       try {
-        const sessionId = getSessionId();
-        if (sessionId) {
-          const { user } = await fetchCurrentUser();
-          setUser(user);
+        const { data } = await supabase.auth.getSession();
+        if (data.session && mounted) {
+          const { user: fetched } = await fetchCurrentUser().catch(() => ({ user: null }));
+          if (mounted) setUser(fetched ? toUser(null, data.session.user.email ?? '') : null);
         }
       } catch {
-        // No session
+        // no session
       } finally {
-        setIsLoading(false);
+        if (mounted) setIsLoading(false);
       }
     };
     init();
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!mounted) return;
+      if (session) {
+        fetchCurrentUser()
+          .then(({ user }) => {
+            if (mounted) setUser(user ? toUser(null, session.user.email ?? '') : null);
+          })
+          .catch(() => {
+            if (mounted) setUser(null);
+          });
+      } else if (mounted) {
+        setUser(null);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   const signInWithEmailCode = useCallback(async (email: string) => {
-    const { sendSignInCode } = await import('../lib/api');
     return sendSignInCode(email);
   }, []);
 
   const signIn = useCallback(async (email: string, code: string) => {
-    try {
-      const { verifySignInCode } = await import('../lib/api');
-      const result = await verifySignInCode(email, code);
-      if (result.success && result.sessionId) {
-        setSessionId(result.sessionId);
-        if (result.user) {
-          setUser(result.user);
+    const result = await verifySignInCode(email, code);
+    if (result.success) {
+      const { data } = await supabase.auth.getSession();
+      if (data.session) {
+        try {
+          const { user: fetched } = await fetchCurrentUser();
+          if (fetched) setUser(toUser(null, data.session.user.email ?? email));
+          else setUser({ id: data.session.user.id, email, displayName: '', role: 'user', blocked: false, blockReason: null });
+        } catch {
+          setUser({ id: data.session.user.id, email, displayName: '', role: 'user', blocked: false, blockReason: null });
         }
       }
-    } catch (err) {
-      if (err instanceof ApiError) {
-        if (err.message.includes('blocked')) {
-          throw new Error('Account blocked');
-        }
-        if (err.message.includes('Invalid code')) {
-          throw new Error('Invalid code');
-        }
-      }
-      throw err;
     }
   }, []);
 
@@ -76,7 +102,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await apiSignOut();
     } finally {
-      setSessionId(null);
+      await supabase.auth.signOut().catch(() => {});
       setUser(null);
     }
   }, []);
@@ -94,8 +120,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within AuthProvider');
   return context;
 }

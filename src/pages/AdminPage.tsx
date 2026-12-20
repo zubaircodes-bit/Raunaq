@@ -23,8 +23,8 @@ export function AdminPage() {
     if (!sessionId) return;
     setIsLoading(true);
     try {
-      const data = await fetchProfiles(sessionId);
-      setProfiles(data.profiles);
+      const profiles = await fetchProfiles(sessionId);
+      setProfiles(profiles);
       setError(null);
     } catch {
       setError('Failed to load profiles');

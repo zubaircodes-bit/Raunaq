@@ -47,6 +47,8 @@ async function main() {
     // Run migrations in order
     await runMigration('001_initial_schema.sql');
     await runMigration('002_seed_data.sql');
+    await runMigration('003_account_rls.sql');
+    await runMigration('004_banner_url.sql');
     
     console.log('\n✅ Seed completed successfully!');
     console.log('📊 Inserted:');

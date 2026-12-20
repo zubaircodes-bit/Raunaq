@@ -5,40 +5,67 @@ import { Chip } from '../components/Chip';
 import { DateBlock } from '../components/DateBlock';
 import { BookmarkIcon, ArrowLeftIcon, ArrowRightIcon } from '../components/Icons';
 import { EmptyState } from '../components/EmptyState';
-import { getApprovedEvents, getEventById } from '../data/seed';
-import { createStore } from '../data/store';
+import { fetchEventById, toggleSavedEvent, unsaveEvent } from '../lib/api';
 import { isEventEnded, formatTimeZoneAbbreviation } from '../lib/dates';
 import { useAuth } from '../contexts/AuthContext';
 import type { Event } from '../types';
 import './EventDetail.css';
-
-const store = createStore(getApprovedEvents());
 
 export function EventDetailPage() {
   const { isAuthenticated } = useAuth();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [event, setEvent] = useState<Event | null>(null);
+  const [saved, setSaved] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     setIsLoading(true);
     if (!id) {
       setError('Event not found');
       setIsLoading(false);
       return;
     }
-    const ev = getEventById(id);
-    if (!ev) {
-      setError('Event not found');
-    } else {
-      setEvent(ev);
-    }
-    setIsLoading(false);
+    fetchEventById(id)
+      .then((ev) => {
+        if (cancelled) return;
+        if (!ev) {
+          setError('Event not found');
+        } else {
+          setEvent(ev);
+          setSaved(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setError('Failed to load event');
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
-  const saved = event ? store.state.user.savedEventIds.includes(event.id) : false;
+  const toggleSave = async () => {
+    if (!event) return;
+    if (!isAuthenticated) {
+      navigate('/signin');
+      return;
+    }
+    try {
+      if (saved) {
+        await unsaveEvent(event.id);
+      } else {
+        await toggleSavedEvent(event.id);
+      }
+      setSaved(!saved);
+    } catch {
+      setError('Failed to update saved event');
+    }
+  };
   const ended = event ? isEventEnded(event) : false;
   const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const tzDiffers = event ? event.timeZone !== userTz : false;
@@ -65,7 +92,7 @@ export function EventDetailPage() {
             title="Event not found"
             description={error ?? ''}
             actionLabel="Back to events"
-            onAction={() => {}}
+            onAction={() => navigate('/')}
           />
         </div>
       )}
@@ -151,17 +178,7 @@ export function EventDetailPage() {
                 <button
                   type="button"
                   className={`save-button${saved ? ' is-saved' : ''}`}
-                  onClick={() => {
-                    if (!isAuthenticated) {
-                      navigate('/signin');
-                      return;
-                    }
-                    if (saved) {
-                      store.dispatch({ type: 'UNSAVE_EVENT', payload: event.id });
-                    } else {
-                      store.dispatch({ type: 'SAVE_EVENT', payload: event.id });
-                    }
-                  }}
+                  onClick={toggleSave}
                   disabled={ended}
                   aria-pressed={saved}
                 >
