@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { supabase } from '../lib/supabase';
-import { fetchCurrentUser, signOut as apiSignOut, sendSignInCode, verifySignInCode } from '../lib/api';
+import { fetchCurrentUser, signOut as apiSignOut, sendSignInCode } from '../lib/api';
 import type { Profile } from '../types';
 
 export interface User {
@@ -16,6 +16,7 @@ interface AuthContextValue {
   user: User | null;
   isAuthenticated: boolean;
   isBlocked: boolean;
+  isLoading: boolean;
   signIn: (email: string, code: string) => Promise<void>;
   signOut: () => Promise<void>;
   signInWithEmailCode: (email: string) => Promise<{ success: boolean; message: string }>;
@@ -30,8 +31,8 @@ function toUser(profile: Profile | null, email: string): User {
     email,
     displayName: profile?.displayName ?? '',
     role: (profile?.role ?? 'user') as User['role'],
-    blocked: false,
-    blockReason: null,
+    blocked: profile?.blocked ?? false,
+    blockReason: profile?.blockReason ?? null,
   };
 }
 
@@ -57,18 +58,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
     init();
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted) return;
-      if (session) {
-        fetchCurrentUser()
-          .then(({ user }) => {
-            if (mounted) setUser(user ? toUser(null, session.user.email ?? '') : null);
-          })
-          .catch(() => {
-            if (mounted) setUser(null);
-          });
-      } else if (mounted) {
-        setUser(null);
+      switch (event) {
+        case 'SIGNED_IN':
+        case 'INITIAL_SESSION':
+        case 'TOKEN_REFRESHED': {
+          if (session) {
+            fetchCurrentUser()
+              .then(({ user: fetched }) => {
+                if (mounted) setUser(fetched ? toUser(null, session.user.email ?? '') : null);
+              })
+              .catch(() => {
+                if (mounted) setUser(null);
+              });
+          }
+          break;
+        }
+        case 'SIGNED_OUT': {
+          if (mounted) setUser(null);
+          break;
+        }
+        default:
+          break;
       }
     });
 
@@ -83,18 +95,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signIn = useCallback(async (email: string, code: string) => {
-    const result = await verifySignInCode(email, code);
-    if (result.success) {
-      const { data } = await supabase.auth.getSession();
-      if (data.session) {
-        try {
-          const { user: fetched } = await fetchCurrentUser();
-          if (fetched) setUser(toUser(null, data.session.user.email ?? email));
-          else setUser({ id: data.session.user.id, email, displayName: '', role: 'user', blocked: false, blockReason: null });
-        } catch {
-          setUser({ id: data.session.user.id, email, displayName: '', role: 'user', blocked: false, blockReason: null });
-        }
-      }
+    const { data, error } = await supabase.auth.verifyOtp({ email, token: code, type: 'email' });
+    if (error) throw new Error(error.message.includes('blocked') ? 'Account blocked' : 'Invalid code');
+    if (data.session) {
+      const { user: fetched } = await fetchCurrentUser().catch(() => ({ user: null }));
+      setUser(fetched ? toUser(null, data.session.user.email ?? email) : null);
     }
   }, []);
 
@@ -112,7 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: !!user, isBlocked: !!user?.blocked, signIn, signOut, signInWithEmailCode, setUser: setUserContext }}>
+    <AuthContext.Provider value={{ user, isAuthenticated: !!user, isBlocked: !!user?.blocked, isLoading, signIn, signOut, signInWithEmailCode, setUser: setUserContext }}>
       {!isLoading && children}
     </AuthContext.Provider>
   );

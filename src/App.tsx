@@ -14,13 +14,17 @@ import './App.css';
 function Header() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, signOut, isAuthenticated } = useAuth();
+  const { user, signOut, isAuthenticated, isLoading } = useAuth();
 
   const isHome = location.pathname === '/';
   const isSaved = location.pathname === '/saved';
   const isSubmit = location.pathname === '/submit';
   const isReview = location.pathname === '/review';
   const isSignIn = location.pathname === '/signin';
+
+  const handleSignOut = () => {
+    signOut().then(() => navigate('/'));
+  };
 
   return (
     <header className="app-header">
@@ -40,10 +44,10 @@ function Header() {
           Submit event
         </a>
 
-        {isAuthenticated ? (
+        {isLoading ? null : isAuthenticated ? (
           <div className="app-header__user">
-            <span className="app-header__user-name">{user?.displayName}</span>
-            <button type="button" className="app-header__signout" onClick={() => signOut()}>
+            <span className="app-header__user-name">{user?.email}</span>
+            <button type="button" className="app-header__signout" onClick={handleSignOut}>
               Sign out
             </button>
           </div>
