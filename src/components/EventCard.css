@@ -146,6 +146,36 @@
   margin: 0 2px;
 }
 
+.event-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.event-card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 4px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(204, 255, 0, 0.55);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-family);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.event-card__tag--filled {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
 .event-card__link-row {
   display: flex;
   align-items: center;

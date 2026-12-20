@@ -156,6 +156,75 @@ export async function fetchCurrentUser(): Promise<{ user: any }> {
 
 // ---- Events ----
 
+export async function uploadBanner(file: File, userId: string): Promise<string> {
+  const fileName = `${userId}/${Date.now()}_${file.name.replace(/\s+/g, '_')}`;
+  const { error } = await supabase.storage.from('event-banners').upload(fileName, file, {
+    cacheControl: '3600',
+    upsert: false,
+  });
+  if (error) throw new ApiError(error.message);
+  const { data } = supabase.storage.from('event-banners').getPublicUrl(fileName);
+  return data.publicUrl;
+}
+
+export async function updateEvent(
+  eventId: string,
+  organizerId: string,
+  data: {
+    title: string;
+    category: Event['category'];
+    format: Event['format'];
+    city: string | null;
+    venueOrUrl: string;
+    startsAt: string;
+    endsAt: string | null;
+    timeZone: string;
+    description: string;
+    registrationUrl: string | null;
+    bannerUrl: string | null;
+    organizerName: string;
+  }
+): Promise<Event> {
+  const session = await getSessionData();
+  const userId = session?.userId;
+  if (!userId) throw new ApiError('Not authenticated');
+
+  if (data.organizerName) {
+    const { error: orgError } = await supabase
+      .from('organizers')
+      .update({ name: data.organizerName })
+      .eq('id', organizerId);
+    if (orgError) throw new ApiError(orgError.message);
+  }
+
+  const { data: eventRow, error: eventError } = await supabase
+    .from('events')
+    .update({
+      title: data.title,
+      category: data.category,
+      format: data.format,
+      city: data.city,
+      venue_or_url: data.venueOrUrl,
+      starts_at: data.startsAt,
+      ends_at: data.endsAt ?? null,
+      time_zone: data.timeZone ?? 'Asia/Karachi',
+      description: data.description,
+      registration_url: data.registrationUrl ?? null,
+      banner_url: data.bannerUrl ?? null,
+    })
+    .eq('id', eventId)
+    .select('*, organizers(name, bio)')
+    .single();
+  if (eventError) throw new ApiError(eventError.message);
+
+  return rowToEvent(eventRow);
+}
+
+export async function deleteEvent(eventId: string): Promise<void> {
+  const { error } = await supabase.from('events').delete().eq('id', eventId);
+  if (error) throw new ApiError(error.message);
+}
+
 export async function fetchEvents(_sessionId: string | null): Promise<Event[]> {
   const { data, error } = await supabase
     .from('events')

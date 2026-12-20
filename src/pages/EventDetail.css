@@ -94,13 +94,9 @@
 }
 
 .event-detail__pills {
-  position: absolute;
-  top: 20px;
-  left: 20px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  z-index: 2;
 }
 
 .event-detail__pills .pill {
@@ -264,6 +260,15 @@
 .event-detail__actions .save-button.is-saved {
   background: #CCFF00;
   color: #000000;
+}
+
+.event-detail__actions .save-button.is-danger {
+  border-color: #ff4d4f;
+  background: transparent;
+  color: #ff6b6b;
+}
+.event-detail__actions .save-button.is-danger:hover:not(:disabled) {
+  background: rgba(255, 77, 79, 0.12);
 }
 
 .event-detail__actions .save-button:disabled {

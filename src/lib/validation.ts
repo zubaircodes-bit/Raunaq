@@ -147,7 +147,7 @@ export const emptyFormValues: EventFormValues = {
   timeZone: 'Asia/Karachi',
   description: '',
   registrationUrl: '',
-  bannerUrl: '',
+  bannerUrl: null,
   organizerName: '',
   contact: '',
   consent: false,

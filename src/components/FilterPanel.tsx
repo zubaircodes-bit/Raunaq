@@ -46,7 +46,7 @@ export function FilterPanel({
 }: FilterPanelProps) {
   const allEvents = getApprovedEvents();
   const { cities, categories, formats } = getFilterOptions(allEvents);
-const [customStart, setCustomStart] = useState(filters.customStartDate ?? '');
+  const [customStart, setCustomStart] = useState(filters.customStartDate ?? '');
   const [customEnd, setCustomEnd] = useState(filters.customEndDate ?? '');
 
   const activeCount =
@@ -135,139 +135,141 @@ const [customStart, setCustomStart] = useState(filters.customStartDate ?? '');
           </div>
         )}
 
-        <div className="filter-panel__section">
-          <h3 className="filter-panel__section-title">City</h3>
-          <div className="filter-panel__options">
-            {cities.map((city) => {
-              const selected = filters.cities.includes(city);
-              return (
-                <button
-                  key={`city-${city}`}
-                  type="button"
-                  className={`filter-panel__option ${selected ? 'filter-panel__option--selected' : ''}`}
-                  onClick={() => onChange('city', city)}
-                  aria-pressed={selected}
-                >
-                  {city}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="filter-panel__section">
-          <h3 className="filter-panel__section-title">Category</h3>
-          <div className="filter-panel__options">
-            {categories.map((cat) => {
-              const selected = filters.categories.includes(cat);
-              return (
-                <button
-                  key={`cat-${cat}`}
-                  type="button"
-                  className={`filter-panel__option ${selected ? 'filter-panel__option--selected' : ''}`}
-                  onClick={() => onChange('category', cat)}
-                  aria-pressed={selected}
-                >
-                  {cat.replace(/_/g, ' ')}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="filter-panel__section">
-          <h3 className="filter-panel__section-title">Format</h3>
-          <div className="filter-panel__options">
-            {formats.map((fmt) => {
-              const selected = filters.formats.includes(fmt);
-              return (
-                <button
-                  key={`fmt-${fmt}`}
-                  type="button"
-                  className={`filter-panel__option ${selected ? 'filter-panel__option--selected' : ''}`}
-                  onClick={() => onChange('format', fmt)}
-                  aria-pressed={selected}
-                >
-                  {fmt.replace(/_/g, ' ')}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="filter-panel__section">
-          <h3 className="filter-panel__section-title">Date range</h3>
-          <div className="filter-panel__options">
-            {DATE_RANGES.map((dr) => {
-              const selected = filters.dateRange === dr.value;
-              return (
-                <button
-                  key={`date-${dr.value}`}
-                  type="button"
-                  className={`filter-panel__option ${selected ? 'filter-panel__option--selected' : ''}`}
-                  onClick={() => {
-                    if (dr.value === 'custom') {
-                      onSetDateRange('custom', customStart || undefined, customEnd || undefined);
-                    } else {
-                      onSetDateRange(dr.value);
-                    }
-                  }}
-                  aria-pressed={selected}
-                >
-                  {dr.label}
-                </button>
-              );
-            })}
-          </div>
-          {filters.dateRange === 'custom' && (
-            <div className="filter-panel__custom-dates">
-              <label className="filter-panel__date-label">From</label>
-              <input
-                type="date"
-                className="filter-panel__date-input"
-                value={customStart}
-                onChange={(e) => setCustomStart(e.target.value)}
-              />
-              <label className="filter-panel__date-label">To</label>
-              <input
-                type="date"
-                className="filter-panel__date-input"
-                value={customEnd}
-                onChange={(e) => setCustomEnd(e.target.value)}
-              />
+        <div className="filter-panel__body">
+          <div className="filter-panel__section">
+            <h3 className="filter-panel__section-title">City</h3>
+            <div className="filter-panel__options">
+              {cities.map((city) => {
+                const selected = filters.cities.includes(city);
+                return (
+                  <button
+                    key={`city-${city}`}
+                    type="button"
+                    className={`filter-panel__option ${selected ? 'filter-panel__option--selected' : ''}`}
+                    onClick={() => onChange('city', city)}
+                    aria-pressed={selected}
+                  >
+                    {city}
+                  </button>
+                );
+              })}
             </div>
-          )}
-        </div>
-
-        <div className="filter-panel__section">
-          <h3 className="filter-panel__section-title">Price</h3>
-          <div className="filter-panel__options">
-            {PRICE_OPTIONS.map((po) => {
-              const selected = filters.price === po.value;
-              return (
-                <button
-                  key={`price-${po.value}`}
-                  type="button"
-                  className={`filter-panel__option ${selected ? 'filter-panel__option--selected' : ''}`}
-                  onClick={() => onChange('price', po.value)}
-                  aria-pressed={selected}
-                >
-                  {po.label}
-                </button>
-              );
-            })}
           </div>
-        </div>
 
-        <div className="filter-panel__section">
-          <label className="filter-panel__toggle">
-            <input
-              type="checkbox"
-              checked={filters.showEnded}
-              onChange={() => onChange('showEnded', !filters.showEnded)}
-            />
-            Show past events
-          </label>
+          <div className="filter-panel__section">
+            <h3 className="filter-panel__section-title">Category</h3>
+            <div className="filter-panel__options">
+              {categories.map((cat) => {
+                const selected = filters.categories.includes(cat);
+                return (
+                  <button
+                    key={`cat-${cat}`}
+                    type="button"
+                    className={`filter-panel__option ${selected ? 'filter-panel__option--selected' : ''}`}
+                    onClick={() => onChange('category', cat)}
+                    aria-pressed={selected}
+                  >
+                    {cat.replace(/_/g, ' ')}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="filter-panel__section">
+            <h3 className="filter-panel__section-title">Format</h3>
+            <div className="filter-panel__options">
+              {formats.map((fmt) => {
+                const selected = filters.formats.includes(fmt);
+                return (
+                  <button
+                    key={`fmt-${fmt}`}
+                    type="button"
+                    className={`filter-panel__option ${selected ? 'filter-panel__option--selected' : ''}`}
+                    onClick={() => onChange('format', fmt)}
+                    aria-pressed={selected}
+                  >
+                    {fmt.replace(/_/g, ' ')}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="filter-panel__section">
+            <h3 className="filter-panel__section-title">Date range</h3>
+            <div className="filter-panel__options">
+              {DATE_RANGES.map((dr) => {
+                const selected = filters.dateRange === dr.value;
+                return (
+                  <button
+                    key={`date-${dr.value}`}
+                    type="button"
+                    className={`filter-panel__option ${selected ? 'filter-panel__option--selected' : ''}`}
+                    onClick={() => {
+                      if (dr.value === 'custom') {
+                        onSetDateRange('custom', customStart || undefined, customEnd || undefined);
+                      } else {
+                        onSetDateRange(dr.value);
+                      }
+                    }}
+                    aria-pressed={selected}
+                  >
+                    {dr.label}
+                  </button>
+                );
+              })}
+            </div>
+            {filters.dateRange === 'custom' && (
+              <div className="filter-panel__custom-dates">
+                <label className="filter-panel__date-label">From</label>
+                <input
+                  type="date"
+                  className="filter-panel__date-input"
+                  value={customStart}
+                  onChange={(e) => setCustomStart(e.target.value)}
+                />
+                <label className="filter-panel__date-label">To</label>
+                <input
+                  type="date"
+                  className="filter-panel__date-input"
+                  value={customEnd}
+                  onChange={(e) => setCustomEnd(e.target.value)}
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="filter-panel__section">
+            <h3 className="filter-panel__section-title">Price</h3>
+            <div className="filter-panel__options">
+              {PRICE_OPTIONS.map((po) => {
+                const selected = filters.price === po.value;
+                return (
+                  <button
+                    key={`price-${po.value}`}
+                    type="button"
+                    className={`filter-panel__option ${selected ? 'filter-panel__option--selected' : ''}`}
+                    onClick={() => onChange('price', po.value)}
+                    aria-pressed={selected}
+                  >
+                    {po.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="filter-panel__section">
+            <label className="filter-panel__toggle">
+              <input
+                type="checkbox"
+                checked={filters.showEnded}
+                onChange={() => onChange('showEnded', !filters.showEnded)}
+              />
+              Show past events
+            </label>
+          </div>
         </div>
       </div>
     </div>

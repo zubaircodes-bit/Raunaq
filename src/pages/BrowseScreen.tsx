@@ -169,7 +169,7 @@ export function BrowseScreen() {
         <p className="browse-header__eyebrow">Pakistan / Tech & Design</p>
         <h1 className="browse-header__title">Discover what's happening next.</h1>
         <p className="browse-header__lead">
-          Find hackathons, meetups, workshops, and design gatherings across Pakistan - in one calm place.
+          Find hackathons, meetups, workshops, design gatherings, competitions, events, and festivals across Pakistan - in one calm place.
         </p>
       </header>
 

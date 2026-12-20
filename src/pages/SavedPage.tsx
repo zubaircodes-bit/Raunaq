@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { EventCard } from '../components/EventCard';
 import { EmptyState } from '../components/EmptyState';
@@ -19,19 +19,21 @@ export function SavedPage() {
   const [error, setError] = useState<string | null>(null);
   const [savedEvents, setSavedEvents] = useState<Event[]>([]);
 
-  const loadSaved = () => {
+  const loadSaved = useCallback(async () => {
     setIsLoading(true);
-    Promise.all([fetchEvents(null), fetchSavedEvents(null)])
-      .then(([all, savedIds]) => {
-        setSavedEvents(all.filter((e) => savedIds.includes(e.id)));
-        setError(null);
-      })
-      .catch(() => setError('Failed to load saved events'))
-      .finally(() => setIsLoading(false));
-  };
+    try {
+      const [all, savedIds] = await Promise.all([fetchEvents(null), fetchSavedEvents(null)]);
+      setSavedEvents(all.filter((e) => savedIds.includes(e.id)));
+      setError(null);
+    } catch {
+      setError('Failed to load saved events');
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    if (isAuthenticated) loadSaved();
+    if (isAuthenticated) void loadSaved();
   }, [isAuthenticated, loadSaved]);
 
   const toggleSave = async (eventId: string) => {

@@ -3,7 +3,7 @@ export type AppLanguage = 'en' | 'ur';
 export const translations = {
   en: {
     discoverTitle: "Discover what's happening next.",
-    discoverLead: "Find hackathons, meetups, workshops, and design gatherings across Pakistan - in one calm place.",
+    discoverLead: "Find hackathons, meetups, workshops, design gatherings, competitions, events, and festivals across Pakistan - in one calm place.",
     searchPlaceholder: 'Search events, cities, or organizers',
     searchAria: 'Search events',
     filters: 'Filters',

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import type { Event } from '../types/index';
 import { isEventPast, formatTimeZoneAbbreviation } from '../lib/dates';
 import { getTextDirection, getLangAttr } from '../lib/i18n';
+import { buildTags } from '../lib/tags';
 import { ArrowRightIcon } from './Icons';
 import './EventCard.css';
 
@@ -63,6 +64,7 @@ export function EventCard({
   const showBannerImage = hasBanner && !bannerFailed;
   const showPlaceholder = !showBannerImage && !placeholderFailed;
   const imageAlt = showBannerImage ? `${event.title} banner` : '';
+  const tags = buildTags(event, ended);
 
   return (
     <article
@@ -117,6 +119,16 @@ export function EventCard({
           ) : null}
           <span className="event-card__stats-sep" aria-hidden="true">·</span>
           <span className="event-card__stats-city">{cityOrFormat}</span>
+        </div>
+        <div className="event-card__tags" aria-label="Event tags">
+          {tags.map((tag) => (
+            <span
+              key={tag.label}
+              className={`event-card__tag${tag.filled ? ' event-card__tag--filled' : ''}`}
+            >
+              {tag.label}
+            </span>
+          ))}
         </div>
         <div className="event-card__link-row">
           <button

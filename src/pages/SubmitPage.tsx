@@ -1,7 +1,7 @@
-import { useState, useCallback } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useState, useCallback, useEffect } from 'react';
+import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { Button } from '../components/Button';
-import { submitEvent } from '../lib/api';
+import { submitEvent, uploadBanner, updateEvent, fetchEventById } from '../lib/api';
 import { useAuth } from '../contexts/AuthContext';
 import type { EventFormValues } from '../types';
 import {
@@ -29,7 +29,28 @@ const FORMATS: Array<{ value: string; label: string }> = [
   { value: 'hybrid', label: 'Hybrid' },
 ];
 
+function toDateTimeLocal(iso: string, timeZone: string): string {
+  try {
+    const date = new Date(iso);
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(date);
+    const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+    return `${get('year')}-${get('month')}-${get('day')}T${get('hour')}:${get('minute')}`;
+  } catch {
+    return '';
+  }
+}
+
 export function SubmitPage() {
+  const [searchParams] = useSearchParams();
+  const editId = searchParams.get('edit');
   const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   const [values, setValues] = useState<EventFormValues>(emptyFormValues);
@@ -37,13 +58,58 @@ export function SubmitPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submittedTitle, setSubmittedTitle] = useState('');
+  const [lastAction, setLastAction] = useState<'submit' | 'update'>('submit');
+  const [bannerFile, setBannerFile] = useState<File | null>(null);
+  const [bannerUploading, setBannerUploading] = useState(false);
+  const [bannerPreview, setBannerPreview] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingOrganizerId, setEditingOrganizerId] = useState('');
+  const [loadingEdit, setLoadingEdit] = useState(false);
+
+  useEffect(() => {
+    if (!editId) return;
+    let cancelled = false;
+    setLoadingEdit(true);
+    fetchEventById(editId)
+      .then((ev) => {
+        if (cancelled || !ev) return;
+        setEditingId(ev.id);
+        setEditingOrganizerId(ev.organizerId ?? '');
+        setValues({
+          title: ev.title,
+          category: ev.category,
+          format: ev.format,
+          city: ev.city ?? null,
+          venueOrUrl: ev.venueOrUrl,
+          startsAt: toDateTimeLocal(ev.startsAt, ev.timeZone),
+          endsAt: ev.endsAt ? toDateTimeLocal(ev.endsAt, ev.timeZone) : null,
+          timeZone: ev.timeZone,
+          description: ev.description,
+          registrationUrl: ev.registrationUrl ?? null,
+          bannerUrl: ev.bannerUrl ?? null,
+          organizerName: ev.organizerName ?? '',
+          contact: '',
+          consent: true,
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setSubmitError('Failed to load event for editing');
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingEdit(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [editId]);
 
   if (!isAuthenticated) {
     return (
       <div className="submit-page">
         <header className="submit-header">
           <div className="submit-header__brand">
-          <Logo width={140} height={105} />
+            <Logo width={140} height={105} />
           </div>
           <Link to="/" className="submit-header__back">
             <ArrowLeftIcon size={14} fill="currentColor" />
@@ -68,7 +134,7 @@ export function SubmitPage() {
       <div className="submit-page">
         <header className="submit-header">
           <div className="submit-header__brand">
-          <Logo width={140} height={105} />
+            <Logo width={140} height={105} />
           </div>
           <Link to="/" className="submit-header__back">
             <ArrowLeftIcon size={14} fill="currentColor" />
@@ -126,11 +192,24 @@ export function SubmitPage() {
         return;
       }
 
+      setSubmittedTitle(values.title);
       setIsSubmitting(true);
       setSubmitError(null);
+      const isEditing = !!editingId;
+      setLastAction(isEditing ? 'update' : 'submit');
 
       try {
-        await submitEvent({
+        let bannerUrl: string | null = values.bannerUrl ?? null;
+        if (bannerFile && user?.id) {
+          setBannerUploading(true);
+          try {
+            bannerUrl = await uploadBanner(bannerFile, user.id);
+          } finally {
+            setBannerUploading(false);
+          }
+        }
+
+        const payload = {
           title: values.title,
           category: values.category as import('../types').EventCategory,
           format: values.format as import('../types').EventFormat,
@@ -141,15 +220,26 @@ export function SubmitPage() {
           timeZone: values.timeZone,
           description: values.description,
           registrationUrl: values.registrationUrl || null,
-          bannerUrl: values.bannerUrl ?? null,
+          bannerUrl: bannerUrl,
           organizerName: values.organizerName || user?.displayName || 'Anonymous',
           contact: values.contact,
           consent: values.consent,
-        });
+        };
+
+        if (isEditing) {
+          await updateEvent(editingId as string, editingOrganizerId, payload);
+        } else {
+          await submitEvent(payload);
+        }
 
         setSubmitStatus('success');
         setValues(emptyFormValues);
         setErrors({});
+        setBannerFile(null);
+        if (bannerPreview) URL.revokeObjectURL(bannerPreview);
+        setBannerPreview(null);
+        setEditingId(null);
+        setEditingOrganizerId('');
       } catch (err) {
         setSubmitStatus('error');
         setSubmitError(err instanceof Error ? err.message : 'Failed to submit event. Please try again.');
@@ -157,7 +247,7 @@ export function SubmitPage() {
         setIsSubmitting(false);
       }
     },
-    [values, validateAll]
+    [bannerPreview, values, validateAll]
   );
 
   if (submitStatus === 'success') {
@@ -165,7 +255,7 @@ export function SubmitPage() {
       <div className="submit-page">
         <header className="submit-header">
           <div className="submit-header__brand">
-          <Logo width={140} height={105} />
+            <Logo width={140} height={105} />
           </div>
           <Link to="/" className="submit-header__back">
             <ArrowLeftIcon size={14} fill="currentColor" />
@@ -175,9 +265,13 @@ export function SubmitPage() {
 
         <main className="submit-main">
           <div className="submit-success">
-            <h1 className="submit-success__title">Event submitted!</h1>
+            <h1 className="submit-success__title">{lastAction === 'update' ? 'Event updated!' : 'Event submitted!'}</h1>
             <p className="submit-success__description">
-              Your event <strong>"{values.title}"</strong> has been published and is now live on Raunaq.
+              {lastAction === 'update' ? (
+                <>Your event <strong>"{submittedTitle}"</strong> has been updated.</>
+              ) : (
+                <>Your event <strong>"{submittedTitle}"</strong> has been published and is now live on Raunaq.</>
+              )}
             </p>
             <div className="submit-success__actions">
               <Button variant="primary" onClick={() => navigate('/')}>
@@ -197,9 +291,7 @@ export function SubmitPage() {
     <div className="submit-page">
       <header className="submit-header">
         <div className="submit-header__brand">
-          <span className="submit-header__brand-text">Raunaq</span>
-          <span className="submit-header__brand-dot">·</span>
-          <span className="submit-header__brand-sub">Pakistan</span>
+          <Logo width={140} height={105} />
         </div>
         <Link to="/" className="submit-header__back">
           <ArrowLeftIcon size={14} fill="currentColor" />
@@ -208,10 +300,16 @@ export function SubmitPage() {
       </header>
 
       <main className="submit-main">
-        <h1 className="submit-title">Submit an Event</h1>
-          <p className="submit-subtitle">
-            Share your event with Pakistan's tech and design community. Your event goes live immediately.
-          </p>
+        <h1 className="submit-title">{editingId ? 'Edit Event' : 'Submit an Event'}</h1>
+        <p className="submit-subtitle">
+          {editingId
+            ? 'Update your event details. Changes go live immediately.'
+            : "Share your event with Pakistan's tech and design community. Your event goes live immediately."}
+        </p>
+
+        {loadingEdit && (
+          <div className="submit-form__error-banner">Loading event for editing...</div>
+        )}
 
         <form onSubmit={handleSubmit} className="submit-form">
           <div className="submit-form__section">
@@ -358,18 +456,47 @@ export function SubmitPage() {
             </div>
 
             <div className="submit-form__field">
-              <label className="submit-form__label">Banner image URL (optional)</label>
-              <input
-                type="url"
-                className={`submit-form__input${errors.bannerUrl ? ' submit-form__input--error' : ''}`}
-                value={values.bannerUrl ?? ''}
-                onChange={(e) => setField('bannerUrl', e.target.value)}
-                placeholder="https://example.com/banner.jpg"
-              />
+              <label className="submit-form__label">Banner image</label>
+              <div className="submit-form__banner-upload">
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  className="submit-form__banner-input"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] ?? null;
+                    setBannerFile(file);
+                    if (file) {
+                      setBannerPreview(URL.createObjectURL(file));
+                    } else {
+                      setBannerPreview(null);
+                    }
+                  }}
+                />
+                {bannerFile && (
+                  <div className="submit-form__banner-preview">
+                    {bannerPreview ? (
+                      <img src={bannerPreview} alt="Banner preview" />
+                    ) : (
+                      <span>{bannerFile.name}</span>
+                    )}
+                    <button
+                      type="button"
+                      className="submit-form__banner-remove"
+                      onClick={() => {
+                        setBannerFile(null);
+                        setBannerPreview(null);
+                        if (bannerPreview) URL.revokeObjectURL(bannerPreview);
+                      }}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                )}
+                <span className="submit-form__hint">
+                  Upload a banner image (max 5 MB). JPEG, PNG, WebP or GIF.
+                </span>
+              </div>
               {errors.bannerUrl && <span className="submit-form__error">{errors.bannerUrl}</span>}
-              <span className="submit-form__hint">
-                Paste an image URL for a banner shown on the event card and detail page.
-              </span>
             </div>
 
             <div className="submit-form__field">
@@ -424,8 +551,12 @@ export function SubmitPage() {
           )}
 
           <div className="submit-form__actions">
-            <Button type="submit" variant="primary" disabled={isSubmitting} className="submit-form__submit-btn">
-              {isSubmitting ? 'Submitting...' : 'Submit Event'}
+            <Button type="submit" variant="danger" block isLoading={isSubmitting || loadingEdit} className="submit-form__submit-btn">
+              {isSubmitting
+                ? (bannerUploading ? 'Uploading image...' : 'Submitting...')
+                : editingId
+                  ? 'Update Event'
+                  : 'Submit Event'}
             </Button>
           </div>
         </form>
