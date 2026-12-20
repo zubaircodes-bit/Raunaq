@@ -69,6 +69,11 @@ function Header() {
           <Logo width={140} height={105} />
         </Link>
 
+        {demoEnabled && !isAuthenticated && (
+          <button type="button" className="app-header__demo" onClick={() => { setDemoError(''); setDemoOpen(true); }}>
+            Test organizer
+          </button>
+        )}
         <a href="/submit" className="app-header__submit">
           Submit event
         </a>
@@ -81,16 +86,9 @@ function Header() {
             </button>
           </div>
         ) : (
-          <>
-            <button type="button" className="app-header__signin" onClick={() => navigate('/signin')}>
-              Sign in
-            </button>
-            {demoEnabled && (
-              <button type="button" className="app-header__demo" onClick={() => { setDemoError(''); setDemoOpen(true); }}>
-                Test organizer
-              </button>
-            )}
-          </>
+          <button type="button" className="app-header__signin" onClick={() => navigate('/signin')}>
+            Sign in
+          </button>
         )}
 
         {!isHome && !isSaved && !isSubmit && !isReview && !isSignIn && (
@@ -107,8 +105,13 @@ function Header() {
       </div>
       {demoOpen && !isAuthenticated && demoEnabled && (
         <div className="app-header__demo-panel">
-          <form onSubmit={handleDemoSubmit} className="demo-form">
+          <div className="demo-header-row">
             <h3 className="demo-title">Test organizer login</h3>
+            <button type="button" className="demo-close" onClick={() => setDemoOpen(false)} aria-label="Close">
+              ×
+            </button>
+          </div>
+          <form onSubmit={handleDemoSubmit} className="demo-form">
             <div className="demo-field">
               <label className="demo-label">Username</label>
               <input name="username" type="text" defaultValue="admin" className="demo-input" />
