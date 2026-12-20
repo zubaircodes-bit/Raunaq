@@ -63,6 +63,28 @@ export function SubmitPage() {
     );
   }
 
+  if (user?.blocked) {
+    return (
+      <div className="submit-page">
+        <header className="submit-header">
+          <div className="submit-header__brand">
+          <Logo width={140} height={105} />
+          </div>
+          <Link to="/" className="submit-header__back">
+            <ArrowLeftIcon size={14} fill="currentColor" />
+            <span className="tracking-wide">Back to events</span>
+          </Link>
+        </header>
+        <main className="submit-main">
+          <div className="submit-auth-prompt">
+            <h1>Account blocked</h1>
+            <p>Your account has been blocked and cannot submit events. {user.blockReason ? `Reason: ${user.blockReason}` : ''}</p>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   const setField = useCallback((name: string, value: string) => {
     setValues((prev: EventFormValues) => ({ ...prev, [name]: value }));
     // Clear error for this field when user starts typing
@@ -155,8 +177,7 @@ export function SubmitPage() {
           <div className="submit-success">
             <h1 className="submit-success__title">Event submitted!</h1>
             <p className="submit-success__description">
-              Your event <strong>"{values.title}"</strong> has been submitted and is pending review.
-              It will appear on Raunaq once approved by a reviewer.
+              Your event <strong>"{values.title}"</strong> has been published and is now live on Raunaq.
             </p>
             <div className="submit-success__actions">
               <Button variant="primary" onClick={() => navigate('/')}>
@@ -188,10 +209,9 @@ export function SubmitPage() {
 
       <main className="submit-main">
         <h1 className="submit-title">Submit an Event</h1>
-        <p className="submit-subtitle">
-          Share your event with Pakistan's tech and design community. All submissions are reviewed
-          before publication.
-        </p>
+          <p className="submit-subtitle">
+            Share your event with Pakistan's tech and design community. Your event goes live immediately.
+          </p>
 
         <form onSubmit={handleSubmit} className="submit-form">
           <div className="submit-form__section">

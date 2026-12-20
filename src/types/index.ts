@@ -124,6 +124,8 @@ export interface Profile {
   maskedEmail: string;
   displayName: string | null;
   role: ProfileRole;
+  blocked: boolean;
+  blockReason: string | null;
   defaultCity: string | null;
   theme: ThemePref;
   notificationMode: NotificationMode;

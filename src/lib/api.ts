@@ -42,6 +42,8 @@ function rowToProfile(row: any): Profile {
     maskedEmail: row.masked_email ?? '',
     displayName: row.display_name ?? null,
     role: row.role ?? 'user',
+    blocked: row.blocked ?? false,
+    blockReason: row.block_reason ?? null,
     defaultCity: row.default_city ?? null,
     theme: (row.theme as Profile['theme']) ?? 'system',
     notificationMode: (row.notification_mode as Profile['notificationMode']) ?? 'in_app',
@@ -138,8 +140,8 @@ export async function fetchCurrentUser(): Promise<{ user: any }> {
           email: session.user.email ?? '',
           displayName: profile.displayName ?? '',
           role: profile.role,
-          blocked: false,
-          blockReason: null,
+          blocked: profile.blocked,
+          blockReason: profile.blockReason,
         }
       : {
           id: session.user.id,
@@ -202,7 +204,7 @@ export async function submitEvent(data: EventInput & { bannerUrl?: string | null
       banner_url: data.bannerUrl ?? null,
       is_paid: false,
       organizer_id: orgRow.id,
-      status: 'pending',
+      status: 'approved',
       source: 'submission',
       featured: false,
       rejection_reason: null,

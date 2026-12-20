@@ -18,6 +18,8 @@ describe('profile logic', () => {
     maskedEmail: 'j***@example.com',
     displayName: 'John Doe',
     role: 'user',
+    blocked: false,
+    blockReason: null,
     defaultCity: 'Lahore',
     theme: 'system',
     notificationMode: 'in_app',
