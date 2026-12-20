@@ -11,9 +11,6 @@
   --accent-40: rgba(204, 255, 0, 0.40);
   --accent-60: rgba(204, 255, 0, 0.60);
   --media-h: clamp(210px, 52vw, 260px);
-  --notch-r: 24px;
-  --notch-x: 42px;
-  --bookmark-size: clamp(36px, 10vw, 44px);
 
   position: relative;
   width: 100%;
@@ -25,83 +22,82 @@
   padding: 0;
 }
 
-/* 2. Media area (photo placeholder) */
+/* 2. Media area (image / placeholder) */
 .event-card__media {
   position: relative;
   height: var(--media-h);
   background: var(--card-bg);
   overflow: hidden;
-  -webkit-mask: radial-gradient(circle var(--notch-r) at calc(100% - var(--notch-x)) 100%, transparent 99.5%, var(--card-bg) 100%);
-  mask: radial-gradient(circle var(--notch-r) at calc(100% - var(--notch-x)) 100%, transparent 99.5%, var(--card-bg) 100%);
 }
 
-.event-card__media-placeholder {
+.event-card__image {
   position: absolute;
   inset: 0;
-  background-color: var(--card-bg);
-  background-image:
-    radial-gradient(circle at 18% 22%, var(--accent-10) 0%, transparent 42%),
-    repeating-linear-gradient(45deg, transparent 0px, transparent 14px, var(--accent-08) 14px, var(--accent-08) 28px);
-}
-
-.event-card__media-icon {
-  position: absolute;
-  left: 50%;
-  top: 42%;
-  width: 24px;
-  height: 24px;
-  transform: translate(-50%, -50%);
-  color: var(--accent-60);
-}
-
-.event-card__media-icon svg {
-  width: 24px;
-  height: 24px;
+  width: 100%;
+  height: 100%;
   display: block;
+  object-fit: cover;
+  object-position: center;
+  background: #000;
 }
 
-/* 3. Date block */
+/* 3. Date sticker (bottom-left, inside image; keeps top row clean for tags + bookmark) */
 .event-card__date-wrap {
   position: absolute;
-  left: 20px;
-  bottom: 20px;
+  inset-block-end: 12px;
+  inset-inline-start: 12px;
   z-index: 2;
+  pointer-events: none;
 }
 
 .event-card__date-wrap .date-block {
-  width: auto;
+  width: 64px;
   min-height: 0;
-  padding: 10px 14px;
-  border-radius: 14px;
+  padding-block: 10px;
+  padding-inline: 8px;
+  border-radius: 12px;
   gap: 2px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.52);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .event-card__date-wrap .date-block__day {
-  font-size: 40px;
-  font-weight: 500;
+  font-size: 28px;
+  font-weight: 700;
   line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .event-card__date-wrap .date-block__month {
-  margin-top: 0;
-  font-size: 12px;
-  font-weight: 600;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .event-card__date-wrap .date-block__year {
-  margin-top: 0;
-  font-size: 12px;
-  font-weight: 400;
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 500;
   line-height: 1.2;
+  letter-spacing: 0.02em;
+  opacity: 0.9;
 }
 
 /* 4. Pills */
 .event-card__pills {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  inset-inline-end: 60px; /* leave room for bookmark */
   display: flex;
   flex-direction: row;
   gap: 8px;
@@ -135,24 +131,26 @@
   border: 1px solid var(--accent);
 }
 
-/* 5. Bookmark button */
+/* 5. Bookmark button (top-right of image, aligned with tag row) */
 .event-card__bookmark {
   position: absolute;
-  width: var(--bookmark-size);
-  height: var(--bookmark-size);
-  right: calc(var(--notch-x) - (var(--bookmark-size) / 2));
-  top: calc(var(--media-h) - (var(--bookmark-size) / 2));
+  inset-block-start: 12px;
+  inset-inline-end: 12px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
-  background: var(--card-bg);
+  background: rgba(0, 0, 0, 0.52);
   color: var(--accent);
-  border: 1px solid var(--accent-40);
+  border: 1px solid rgba(204, 255, 0, 0.7);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   cursor: pointer;
   z-index: 3;
-  transition: background-color 150ms ease-out, color 150ms ease-out;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
 }
 
 .event-card__bookmark svg {
@@ -161,9 +159,15 @@
   display: block;
 }
 
-.event-card__bookmark:hover {
+.event-card__bookmark:hover:not(:disabled) {
+  background: rgba(204, 255, 0, 0.14);
+  color: var(--accent);
+}
+
+.event-card__bookmark.is-saved {
   background: var(--accent);
-  color: var(--ink);
+  color: #000000;
+  border-color: var(--accent);
 }
 
 .event-card__bookmark.is-saved svg path {
@@ -171,13 +175,14 @@
 }
 
 .event-card__bookmark:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .event-card__bookmark:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.45);
 }
 
 /* 6. Content body */

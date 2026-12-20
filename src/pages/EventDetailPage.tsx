@@ -5,9 +5,12 @@ import { ArrowLeftIcon, ArrowRightIcon, BookmarkIcon } from '../components/Icons
 import { EmptyState } from '../components/EmptyState';
 import { fetchEventById, toggleSavedEvent, unsaveEvent } from '../lib/api';
 import { isEventEnded, formatTimeZoneAbbreviation } from '../lib/dates';
+import { getTextDirection, getLangAttr } from '../lib/i18n';
 import { useAuth } from '../contexts/AuthContext';
 import type { Event } from '../types';
 import './EventDetail.css';
+
+const FALLBACK_IMAGE = '/placeholders/event-placeholder.jpg';
 
 export function EventDetailPage() {
   const { isAuthenticated } = useAuth();
@@ -77,6 +80,12 @@ export function EventDetailPage() {
       })
     : '';
 
+  const titleDir = event ? getTextDirection(event.title, event.titleDir) : 'ltr';
+  const titleLang = event ? getLangAttr(event.title, event.titleDir) : undefined;
+  const descDir = event ? getTextDirection(event.description, event.descriptionDir) : 'ltr';
+  const descLang = event ? getLangAttr(event.description, event.descriptionDir) : undefined;
+  const imageSrc = event?.bannerUrl && event.bannerUrl.trim() ? event.bannerUrl.trim() : FALLBACK_IMAGE;
+
   return (
     <div className="event-detail-page">
       {isLoading && (
@@ -107,15 +116,19 @@ export function EventDetailPage() {
 
           <article className="event-detail-card">
             <div className="event-detail__media">
-              <div className="event-detail__media-placeholder" aria-hidden="true">
-                <div className="event-detail__media-icon">
-                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                    <path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5v-9Z" stroke="currentColor" strokeWidth="1.5"/>
-                    <path d="M8.25 10.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z" fill="currentColor"/>
-                    <path d="M6 16l3.2-3.2a1 1 0 0 1 1.42 0L12 14.17l1.38-1.38a1 1 0 0 1 1.42 0L18 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-              </div>
+              <img
+                className="event-detail__image"
+                src={imageSrc}
+                alt={imageSrc === FALLBACK_IMAGE ? '' : `${event.title} banner`}
+                loading="eager"
+                decoding="async"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (img.src.endsWith(FALLBACK_IMAGE)) return;
+                  img.src = FALLBACK_IMAGE;
+                  img.alt = '';
+                }}
+              />
 
               <div className="event-detail__pills">
                 <span className="pill pill--filled">{event.category.replace(/_/g, ' ')}</span>
@@ -131,7 +144,7 @@ export function EventDetailPage() {
 
             <div className="event-detail__content">
               <p className="event-detail__eyebrow">Event details</p>
-              <h1 className="event-detail__title" dir={event.titleDir === 'rtl' ? 'rtl' : undefined}>{event.title}</h1>
+              <h1 className="event-detail__title" dir={titleDir} lang={titleLang}>{event.title}</h1>
 
               <div className="event-detail__meta">
                 <span>{timeStr}</span>
@@ -146,7 +159,7 @@ export function EventDetailPage() {
 
               <div className="event-detail__section">
                 <h2 className="event-detail__section-title">Description</h2>
-                <p className="event-detail__description-text" dir={event.descriptionDir === 'rtl' ? 'rtl' : undefined}>
+                <p className="event-detail__description-text" dir={descDir} lang={descLang}>
                   {event.description}
                 </p>
               </div>

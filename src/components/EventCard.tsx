@@ -1,9 +1,13 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Event } from '../types/index';
 import { isEventPast, formatTimeZoneAbbreviation } from '../lib/dates';
+import { getTextDirection, getLangAttr } from '../lib/i18n';
 import { DateBlock } from './DateBlock';
 import { ArrowRightIcon } from './Icons';
 import './EventCard.css';
+
+const FALLBACK_IMAGE = '/placeholders/event-placeholder.jpg';
 
 type Tint = 'mint' | 'peach' | 'blush' | 'lemon';
 
@@ -15,6 +19,26 @@ const CATEGORY_TONE: Record<string, Tint> = {
   meetup: 'mint',
   workshop: 'peach',
 };
+
+type TagVariant = 'filled' | 'outlined';
+type Tag = { label: string; variant: TagVariant };
+
+function normalizeTag(value: string): string {
+  return value.trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function buildTags(items: Array<{ label: string; variant: TagVariant }>): Tag[] {
+  const seen = new Set<string>();
+  const out: Tag[] = [];
+  for (const item of items) {
+    const label = item.label.trim().replace(/\s+/g, ' ');
+    const key = normalizeTag(label);
+    if (!label || !key || seen.has(key)) continue;
+    seen.add(key);
+    out.push({ label, variant: item.variant });
+  }
+  return out;
+}
 
 export interface EventCardProps {
   event: Event;
@@ -42,9 +66,25 @@ export function EventCard({
     timeZone: userTz,
   });
   const tone: Tint = ended ? 'blush' : (CATEGORY_TONE[event.category] ?? 'mint');
-  const cityLabel = event.city ?? 'Online';
   const categoryLabel = event.category.replace(/_/g, ' ');
   const formatLabel = event.format.replace(/_/g, ' ');
+
+  // Single source for tags (deduped, normalized). Top image pills: category/type first, then mode/format.
+  const topTags = buildTags([
+    { label: categoryLabel, variant: 'filled' },
+    { label: formatLabel, variant: 'outlined' },
+  ]);
+  // Bottom row: city only when present + Ended status only (no category/format duplication).
+  const detailTags = buildTags([
+    ...(event.city ? [{ label: event.city, variant: 'outlined' as const }] : []),
+    ...(ended ? [{ label: 'Ended', variant: 'outlined' as const }] : []),
+  ]);
+
+  const bannerSrc = event.bannerUrl && event.bannerUrl.trim() ? event.bannerUrl.trim() : FALLBACK_IMAGE;
+  const [imgSrc, setImgSrc] = useState(bannerSrc);
+  const titleDir = getTextDirection(event.title, event.titleDir);
+  const titleLang = getLangAttr(event.title, event.titleDir);
+  const imageAlt = imgSrc === FALLBACK_IMAGE ? '' : `${event.title} banner`;
 
   return (
     <article
@@ -52,42 +92,51 @@ export function EventCard({
       data-testid="event-card"
       data-status={event.status}
     >
-      <header className="event-card__media" role="img" aria-label="Event photo placeholder">
-        <div className="event-card__media-placeholder" aria-hidden="true">
-          <div className="event-card__media-icon">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="M4 7.5A1.5 1.5 0 0 1 5.5 6h13A1.5 1.5 0 0 1 20 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16.5v-9Z" stroke="currentColor" strokeWidth="1.5"/>
-              <path d="M8.25 10.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z" fill="currentColor"/>
-              <path d="M6 16l3.2-3.2a1 1 0 0 1 1.42 0L12 14.17l1.38-1.38a1 1 0 0 1 1.42 0L18 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
+      <header className="event-card__media">
+        <img
+          className="event-card__image"
+          src={imgSrc}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+          onError={() => {
+            if (imgSrc !== FALLBACK_IMAGE) setImgSrc(FALLBACK_IMAGE);
+          }}
+        />
+
+        <div className="event-card__pills" aria-label="Event type">
+          {topTags.map((tag) => (
+            <span key={`top-${tag.label.toLowerCase()}`} className={`pill pill--${tag.variant}`}>
+              {tag.label}
+            </span>
+          ))}
         </div>
 
-        <div className="event-card__pills">
-          <span className="pill pill--filled">{categoryLabel}</span>
-          <span className="pill pill--outlined">{formatLabel}</span>
-        </div>
+        <button
+          type="button"
+          className={`event-card__bookmark${saved ? ' is-saved' : ''}`}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onToggleSave();
+          }}
+          disabled={ended}
+          aria-pressed={saved}
+          aria-label={saved ? 'Remove bookmark' : 'Bookmark event'}
+          title={saved ? 'Remove bookmark' : 'Bookmark event'}
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M7 4.75H17C17.69 4.75 18.25 5.31 18.25 6V19.25L12 15.25L5.75 19.25V6C5.75 5.31 6.31 4.75 7 4.75Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
 
         <div className="event-card__date-wrap">
           <DateBlock startsAt={event.startsAt} tone={tone} />
         </div>
       </header>
 
-      <button
-        type="button"
-        className={`event-card__bookmark${saved ? ' is-saved' : ''}`}
-        onClick={onToggleSave}
-        disabled={ended}
-        aria-pressed={saved}
-        aria-label={saved ? `Remove ${event.title} from saved` : `Save ${event.title}`}
-      >
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-          <path d="M7 4.75H17C17.69 4.75 18.25 5.31 18.25 6V19.25L12 15.25L5.75 19.25V6C5.75 5.31 6.31 4.75 7 4.75Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
-      </button>
-
       <div className="event-card__body">
-        <h3 className="event-card__title" dir={event.titleDir === 'rtl' ? 'rtl' : undefined}>
+        <h3 className="event-card__title" dir={titleDir} lang={titleLang}>
           <Link to={`/events/${event.id}`} className="event-card__title-link">
             {event.title}
           </Link>
@@ -104,14 +153,18 @@ export function EventCard({
           <span>{event.organizerName ?? 'Organizer'}</span>
         </p>
 
-        <hr className="event-card__divider" />
-
-        <div className="event-card__tags" aria-label="Tags">
-          <span className="pill pill--filled">{categoryLabel}</span>
-          <span className="pill pill--outlined">{formatLabel}</span>
-          <span className="pill pill--outlined">{cityLabel}</span>
-          {ended ? <span className="pill pill--outlined">Ended</span> : null}
-        </div>
+        {detailTags.length > 0 && (
+          <>
+            <hr className="event-card__divider" />
+            <div className="event-card__tags" aria-label="Tags">
+              {detailTags.map((tag) => (
+                <span key={`detail-${tag.label.toLowerCase()}`} className={`pill pill--${tag.variant}`}>
+                  {tag.label}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
 
         <div className="event-card__footer">
           <button

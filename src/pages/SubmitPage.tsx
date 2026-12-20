@@ -201,6 +201,7 @@ export function SubmitPage() {
               <label className="submit-form__label">Event title <span className="submit-form__required">*</span></label>
               <input
                 type="text"
+                dir="auto"
                 className={`submit-form__input${errors.title ? ' submit-form__input--error' : ''}`}
                 value={values.title}
                 onChange={(e) => setField('title', e.target.value)}
@@ -259,6 +260,7 @@ export function SubmitPage() {
               <label className="submit-form__label">City <span className="submit-form__required">*</span></label>
               <input
                 type="text"
+                dir="auto"
                 className={`submit-form__input${errors.city ? ' submit-form__input--error' : ''}`}
                 value={values.city ?? ''}
                 onChange={(e) => setField('city', e.target.value)}
@@ -274,6 +276,7 @@ export function SubmitPage() {
               <label className="submit-form__label">Venue or link</label>
               <input
                 type="text"
+                dir="auto"
                 className={`submit-form__input${errors.venueOrUrl ? ' submit-form__input--error' : ''}`}
                 value={values.venueOrUrl}
                 onChange={(e) => setField('venueOrUrl', e.target.value)}
@@ -311,6 +314,7 @@ export function SubmitPage() {
             <div className="submit-form__field">
               <label className="submit-form__label">Description <span className="submit-form__required">*</span></label>
               <textarea
+                dir="auto"
                 className={`submit-form__textarea${errors.description ? ' submit-form__input--error' : ''}`}
                 value={values.description}
                 onChange={(e) => setField('description', e.target.value)}
@@ -352,6 +356,7 @@ export function SubmitPage() {
               <label className="submit-form__label">Organizer name <span className="submit-form__required">*</span></label>
               <input
                 type="text"
+                dir="auto"
                 className={`submit-form__input${errors.organizerName ? ' submit-form__input--error' : ''}`}
                 value={values.organizerName}
                 onChange={(e) => setField('organizerName', e.target.value)}

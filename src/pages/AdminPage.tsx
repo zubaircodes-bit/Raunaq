@@ -189,6 +189,7 @@ export function AdminPage() {
             <p>Blocking prevents sign-in, saving, and submitting. The account keeps its history.</p>
             <label className="admin-modal__label">Reason (required)</label>
             <textarea
+              dir="auto"
               className="admin-modal__textarea"
               value={blockReason}
               onChange={(e) => setBlockReason(e.target.value)}

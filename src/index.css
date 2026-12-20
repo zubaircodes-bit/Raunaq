@@ -105,8 +105,9 @@
   --type-scale-1: var(--text-button-utility);
   --type-scale-2: var(--text-body-strong);
 
-  --font-family: 'SF Pro Text', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'SF Pro Display', 'SF Pro Text', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family: 'SF Pro Text', Inter, 'Noto Naskh Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'SF Pro Display', 'SF Pro Text', Inter, 'Noto Naskh Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-urdu: 'Noto Naskh Arabic', 'SF Pro Text', Inter, system-ui, -apple-system, sans-serif;
 
   --motion-base: 200ms;
   --motion-easing: ease;
@@ -171,6 +172,25 @@ p {
   font-weight: var(--font-weight-body);
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-body);
+}
+
+/* Urdu / RTL text support (per-element; do not flip whole app unless lang is switched) */
+:lang(ur),
+[dir="rtl"] {
+  font-family: var(--font-urdu);
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+input[dir="auto"],
+textarea[dir="auto"] {
+  unicode-bidi: plaintext;
+}
+
+.event-card__title[dir="rtl"],
+.event-detail__title[dir="rtl"],
+.event-detail__description-text[dir="rtl"] {
+  text-align: start;
 }
 
 ul,

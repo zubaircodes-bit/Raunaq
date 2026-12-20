@@ -185,6 +185,7 @@ export function BrowseScreen() {
             </span>
             <input
               type="text"
+              dir="auto"
               className="browse-search__input search-input"
               placeholder="Search events, cities, or organizers"
               value={filters.search}

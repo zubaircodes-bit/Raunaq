@@ -279,6 +279,7 @@ export function ReviewPage() {
               <div className="review-modal__field">
                 <label className="review-modal__label">Rejection reason <span className="review-modal__required">*</span></label>
                 <textarea
+                  dir="auto"
                   className="review-modal__textarea"
                   value={rejectionReason}
                   onChange={(e) => setRejectionReason(e.target.value)}
@@ -291,6 +292,7 @@ export function ReviewPage() {
               <div className="review-modal__field">
                 <label className="review-modal__label">Edit note</label>
                 <textarea
+                  dir="auto"
                   className="review-modal__textarea"
                   value={editNote}
                   onChange={(e) => setEditNote(e.target.value)}
