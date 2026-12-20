@@ -29,7 +29,8 @@ export function BottomNav() {
             aria-label={item.label}
             aria-current={isActive ? 'page' : undefined}
           >
-            <Icon size={24} fill={isActive ? 'var(--ink)' : 'var(--color-text-secondary)'} />
+            <Icon size={24} />
+            <span className="bottom-nav__label">{item.label}</span>
           </Link>
         );
       })}
