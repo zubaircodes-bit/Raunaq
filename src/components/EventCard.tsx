@@ -3,22 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import type { Event } from '../types/index';
 import { isEventPast, formatTimeZoneAbbreviation } from '../lib/dates';
 import { getTextDirection, getLangAttr } from '../lib/i18n';
-import { DateBlock } from './DateBlock';
 import { ArrowRightIcon } from './Icons';
 import './EventCard.css';
 
 const FALLBACK_IMAGE = '/placeholders/event-placeholder.jpg';
-
-type Tint = 'mint' | 'peach' | 'blush' | 'lemon';
-
-const CATEGORY_TONE: Record<string, Tint> = {
-  hackathon: 'lemon',
-  competition: 'blush',
-  design: 'peach',
-  tech_talk: 'mint',
-  meetup: 'mint',
-  workshop: 'peach',
-};
 
 type TagVariant = 'filled' | 'outlined';
 type Tag = { label: string; variant: TagVariant };
@@ -65,20 +53,30 @@ export function EventCard({
     minute: '2-digit',
     timeZone: userTz,
   });
-  const tone: Tint = ended ? 'blush' : (CATEGORY_TONE[event.category] ?? 'mint');
   const categoryLabel = event.category.replace(/_/g, ' ');
   const formatLabel = event.format.replace(/_/g, ' ');
 
-  // Single source for tags (deduped, normalized). Top image pills: category/type first, then mode/format.
-  const topTags = buildTags([
+  // Single source for tags (deduped, normalized): category first, format/mode second, city when present, then Ended.
+  // (ONLINE comes from event.format only.)
+  const tags = buildTags([
     { label: categoryLabel, variant: 'filled' },
     { label: formatLabel, variant: 'outlined' },
-  ]);
-  // Bottom row: city only when present + Ended status only (no category/format duplication).
-  const detailTags = buildTags([
     ...(event.city ? [{ label: event.city, variant: 'outlined' as const }] : []),
     ...(ended ? [{ label: 'Ended', variant: 'outlined' as const }] : []),
   ]);
+
+  const startDate = new Date(event.startsAt);
+  const dateStr = new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: userTz,
+  })
+    .format(startDate)
+    .toUpperCase();
+  // Display label shown in the meta line: organizer when present, otherwise city.
+  // (Format/mode is shown in tags, so ONLINE is not duplicated.)
+  const locationLabel = event.organizerName?.trim() || event.city?.trim() || '';
 
   const bannerSrc = event.bannerUrl && event.bannerUrl.trim() ? event.bannerUrl.trim() : FALLBACK_IMAGE;
   const [imgSrc, setImgSrc] = useState(bannerSrc);
@@ -104,14 +102,6 @@ export function EventCard({
           }}
         />
 
-        <div className="event-card__pills" aria-label="Event type">
-          {topTags.map((tag) => (
-            <span key={`top-${tag.label.toLowerCase()}`} className={`pill pill--${tag.variant}`}>
-              {tag.label}
-            </span>
-          ))}
-        </div>
-
         <button
           type="button"
           className={`event-card__bookmark${saved ? ' is-saved' : ''}`}
@@ -129,10 +119,6 @@ export function EventCard({
             <path d="M7 4.75H17C17.69 4.75 18.25 5.31 18.25 6V19.25L12 15.25L5.75 19.25V6C5.75 5.31 6.31 4.75 7 4.75Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </button>
-
-        <div className="event-card__date-wrap">
-          <DateBlock startsAt={event.startsAt} tone={tone} />
-        </div>
       </header>
 
       <div className="event-card__body">
@@ -142,28 +128,29 @@ export function EventCard({
           </Link>
         </h3>
 
-        <p className="event-card__meta">
-          <span>{timeStr}</span>
-          {tzDiffers && (
-            <span className="event-card__meta-tz">
-              {' · '}{formatTimeZoneAbbreviation(event.timeZone)}
-            </span>
-          )}
-          <span aria-hidden="true"> · </span>
-          <span>{event.organizerName ?? 'Organizer'}</span>
+        <p className="event-card__meta" aria-label="Event date, time, and location">
+          <span className="event-card__meta-date">{dateStr}</span>
+          <span className="event-card__meta-sep" aria-hidden="true"> · </span>
+          <span className="event-card__meta-time">
+            {timeStr}
+            {tzDiffers ? ` · ${formatTimeZoneAbbreviation(event.timeZone)}` : ''}
+          </span>
+          {locationLabel ? (
+            <>
+              <span className="event-card__meta-sep" aria-hidden="true"> · </span>
+              <span className="event-card__meta-location">{locationLabel}</span>
+            </>
+          ) : null}
         </p>
 
-        {detailTags.length > 0 && (
-          <>
-            <hr className="event-card__divider" />
-            <div className="event-card__tags" aria-label="Tags">
-              {detailTags.map((tag) => (
-                <span key={`detail-${tag.label.toLowerCase()}`} className={`pill pill--${tag.variant}`}>
-                  {tag.label}
-                </span>
-              ))}
-            </div>
-          </>
+        {tags.length > 0 && (
+          <div className="event-card__tags" aria-label="Tags">
+            {tags.map((tag) => (
+              <span key={tag.label.toLowerCase()} className={`pill pill--${tag.variant}`}>
+                {tag.label}
+              </span>
+            ))}
+          </div>
         )}
 
         <div className="event-card__footer">
