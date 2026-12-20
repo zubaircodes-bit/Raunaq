@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { DateBlock } from '../components/DateBlock';
 import { ArrowLeftIcon, ArrowRightIcon, BookmarkIcon } from '../components/Icons';
 import { EmptyState } from '../components/EmptyState';
 import { fetchEventById, toggleSavedEvent, unsaveEvent, deleteEvent } from '../lib/api';
@@ -96,6 +95,15 @@ export function EventDetailPage() {
   const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const tzDiffers = event ? event.timeZone !== userTz : false;
 
+  const dateStr = event
+    ? new Date(event.startsAt).toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        timeZone: userTz,
+      })
+    : '';
+
   const timeStr = event
     ? new Date(event.startsAt).toLocaleTimeString(undefined, {
         hour: '2-digit',
@@ -157,10 +165,6 @@ export function EventDetailPage() {
                   img.alt = '';
                 }}
               />
-
-              <div className="event-detail__date-wrap">
-                <DateBlock startsAt={event.startsAt} tone={ended ? 'blush' : 'mint'} />
-              </div>
             </div>
 
             <div className="event-detail__content">
@@ -168,6 +172,8 @@ export function EventDetailPage() {
               <h1 className="event-detail__title" dir={titleDir} lang={titleLang}>{event.title}</h1>
 
               <div className="event-detail__meta">
+                <span>{dateStr}</span>
+                <span aria-hidden="true">·</span>
                 <span>{timeStr}</span>
                 {tzDiffers && (
                   <span className="event-detail__meta-tz">

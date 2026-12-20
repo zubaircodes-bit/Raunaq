@@ -114,23 +114,6 @@
 .event-detail__pills .pill--filled { background: #CCFF00; color: #000; border: 1px solid #CCFF00; }
 .event-detail__pills .pill--outlined { background: transparent; color: #CCFF00; border: 1px solid #CCFF00; }
 
-.event-detail__date-wrap {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  z-index: 2;
-}
-.event-detail__date-wrap .date-block {
-  width: auto;
-  min-height: 0;
-  padding: 12px 16px;
-  border-radius: 14px;
-  gap: 2px;
-}
-.event-detail__date-wrap .date-block__day { font-size: 44px; font-weight: 500; line-height: 1; }
-.event-detail__date-wrap .date-block__month { margin-top: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; }
-.event-detail__date-wrap .date-block__year { margin-top: 0; font-size: 12px; }
-
 .event-detail__content {
   display: flex;
   flex-direction: column;
