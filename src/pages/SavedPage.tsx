@@ -81,6 +81,7 @@ export function SavedPage() {
       </header>
 
       <main className="saved-main">
+        <p className="saved-eyebrow">Your collection</p>
         <h1 className="saved-title">Saved Events</h1>
         <p className="saved-subtitle">
           Events you've saved will appear here. Tap the save button on any event card to save it.
