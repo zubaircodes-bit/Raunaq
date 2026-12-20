@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Button System — Primary / Search / Clear</title>
+  <style>
+    /* ============================================================
+       Type 1: primary (data-variant="primary")
+       ============================================================ */
+    [data-variant="primary"] {
+      /* Custom properties (declared once per type) */
+      --btn-from: #6D28D9;
+      --btn-to: #C4B5FD;
+      --btn-ink: #14101F;
+      --btn-shadow: rgba(109, 40, 217, 0.55);
+      --btn-shadow-hover: rgba(109, 40, 217, 0.6);
+      --btn-shadow-active: rgba(109, 40, 217, 0.5);
+      --btn-glow: rgba(167, 139, 250, 0.7);
+      --btn-focus: #A78BFA;
+      --btn-disabled-bg: #E4E0EE;
+      --btn-disabled-ink: #8A8496;
+      --btn-radius: 14px;
+      --btn-height: 44px;
+      --btn-pad-x: 20px;
+
+      appearance: none;
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 148px; /* fixed at resting width for loading */
+      height: var(--btn-height);
+      padding: 0 var(--btn-pad-x);
+      border: 0;
+      border-radius: var(--btn-radius);
+      background-image: linear-gradient(135deg, var(--btn-from) 0%, var(--btn-to) 100%);
+      background-size: 200% 200%;
+      background-position: 0% 0%;
+      color: var(--btn-ink);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow:
+        0 12px 24px -8px var(--btn-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transform: translateY(0) scale(1);
+      transform-origin: center;
+      transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [data-variant="primary"] > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    [data-variant="primary"]::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: inherit;
+      background: radial-gradient(ellipse at center, var(--btn-glow) 0%, rgba(167, 139, 250, 0) 72%);
+      opacity: 0.25;
+      transform: scale(0.96);
+      z-index: -1;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes primary-glow-pulse {
+        from { opacity: 0.25; transform: scale(0.96); }
+        to   { opacity: 0.7;  transform: scale(1.04); }
+      }
+      [data-variant="primary"]::before {
+        animation: primary-glow-pulse 2.8s ease-in-out infinite alternate;
+      }
+    }
+
+    [data-variant="primary"] .btn-icon-arrow {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    [data-variant="primary"] .btn-spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(20, 16, 31, 0.2);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    [data-variant="primary"]:hover {
+      transform: translateY(-2px);
+      background-position: 20% 80%; /* #C4B5FD shifts toward pointer */
+      box-shadow:
+        0 16px 30px -10px var(--btn-shadow-hover),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    [data-variant="primary"]:hover::before {
+      opacity: 0.9;
+    }
+
+    [data-variant="primary"]:active {
+      transform: scale(0.97);
+      transition-duration: 90ms;
+      transition-timing-function: ease-out;
+      box-shadow:
+        0 4px 10px -6px var(--btn-shadow-active),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      background-position: 20% 80%;
+    }
+
+    [data-variant="primary"]:active::before {
+      opacity: 0;
+      transition-duration: 90ms;
+    }
+
+    [data-variant="primary"]:focus-visible {
+      outline: 2px solid var(--btn-focus);
+      outline-offset: 3px;
+    }
+
+    [data-variant="primary"][disabled],
+    [data-variant="primary"][aria-disabled="true"] {
+      background-image: none;
+      background-color: var(--btn-disabled-bg);
+      color: var(--btn-disabled-ink);
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+      animation: none;
+    }
+
+    [data-variant="primary"][disabled]::before,
+    [data-variant="primary"][aria-disabled="true"]::before {
+      display: none;
+      animation: none;
+    }
+
+    [data-variant="primary"][disabled]:hover,
+    [data-variant="primary"][disabled]:active,
+    [data-variant="primary"][aria-disabled="true"]:hover,
+    [data-variant="primary"][aria-disabled="true"]:active {
+      transform: none;
+      box-shadow: none;
+      background-position: 0% 0%;
+    }
+
+    [data-variant="primary"].is-loading {
+      pointer-events: none;
+    }
+
+    [data-variant="primary"].is-loading .btn-label {
+      opacity: 0.7;
+    }
+
+    [data-variant="primary"].is-loading .btn-icon-arrow {
+      display: none;
+    }
+
+    [data-variant="primary"].is-loading .btn-spinner {
+      display: inline-block;
+      animation: primary-spin 700ms linear infinite;
+    }
+
+    @keyframes primary-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       Type 2: search (data-variant="search")
+       ============================================================ */
+    [data-variant="search"] {
+      /* Custom properties (declared once per type) */
+      --search-bg: #1F2937;
+      --search-bg-hover: #111827;
+      --search-bg-active: #030712;
+      --search-bg-disabled: #E5E7EB;
+      --search-border: #374151;
+      --search-icon: #F9FAFB;
+      --search-icon-disabled: #9CA3AF;
+      --search-focus: #60A5FA;
+      --search-width: 48px;
+      --search-height: 44px;
+      --search-radius: 0 10px 10px 0;
+
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--search-width);
+      min-width: var(--search-width);
+      height: var(--search-height);
+      padding: 0;
+      border: 0;
+      border-left: 1px solid var(--search-border);
+      border-radius: var(--search-radius);
+      background: var(--search-bg);
+      color: var(--search-icon);
+      cursor: pointer;
+      flex: 0 0 auto;
+      transition: background-color 150ms ease-out, transform 80ms ease-out, box-shadow 150ms ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [data-variant="search"] .search-icon {
+      width: 18px;
+      height: 18px;
+      display: block;
+      transition: transform 150ms ease-out;
+    }
+
+    [data-variant="search"] .search-spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid transparent;
+      border-top-color: currentColor;
+      border-right-color: currentColor;
+      border-bottom-color: currentColor; /* 270-degree arc in currentColor */
+      border-left-color: transparent;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    [data-variant="search"]:hover {
+      background: var(--search-bg-hover);
+    }
+
+    [data-variant="search"]:hover .search-icon {
+      transform: translate(1px, -1px);
+    }
+
+    [data-variant="search"]:active {
+      transform: scale(0.96);
+      background: var(--search-bg-active);
+      transition-duration: 80ms;
+    }
+
+    [data-variant="search"]:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--search-focus);
+      outline: none;
+    }
+
+    [data-variant="search"][disabled],
+    [data-variant="search"][aria-disabled="true"] {
+      background: var(--search-bg-disabled);
+      color: var(--search-icon-disabled);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    [data-variant="search"][disabled]:hover,
+    [data-variant="search"][disabled]:active,
+    [data-variant="search"][aria-disabled="true"]:hover,
+    [data-variant="search"][aria-disabled="true"]:active {
+      background: var(--search-bg-disabled);
+      transform: none;
+    }
+
+    [data-variant="search"][disabled]:hover .search-icon,
+    [data-variant="search"][aria-disabled="true"]:hover .search-icon {
+      transform: none;
+    }
+
+    [data-variant="search"].is-loading {
+      pointer-events: none;
+      width: 48px;
+      min-width: 48px;
+    }
+
+    [data-variant="search"].is-loading .search-icon {
+      display: none;
+    }
+
+    [data-variant="search"].is-loading .search-spinner {
+      display: inline-block;
+      animation: search-spin 800ms linear infinite;
+    }
+
+    @keyframes search-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       Type 3: clear (data-variant="clear")
+       ============================================================ */
+    [data-variant="clear"] {
+      /* Custom properties (declared once per type) */
+      --clear-color: #6B7280;
+      --clear-color-hover: #111827;
+      --clear-bg-hover: #F3F4F6;
+      --clear-focus: #6366F1;
+      --clear-size: 28px;
+      --clear-icon-size: 16px;
+
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--clear-size);
+      height: var(--clear-size);
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--clear-color);
+      cursor: pointer;
+      flex: 0 0 auto;
+      transition: background-color 150ms ease-out, color 150ms ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [data-variant="clear"] .clear-icon {
+      width: var(--clear-icon-size);
+      height: var(--clear-icon-size);
+      display: block;
+    }
+
+    [data-variant="clear"]:hover {
+      background: var(--clear-bg-hover);
+      color: var(--clear-color-hover);
+    }
+
+    [data-variant="clear"]:focus-visible {
+      outline: 2px solid var(--clear-focus);
+      outline-offset: 2px;
+    }
+
+    /* Shown only when input has a value (toggle via :placeholder-shown). No JS. */
+    .search-input:placeholder-shown ~ .clear-wrap {
+      display: none;
+    }
+
+    /* ============================================================
+       Reduced motion (one block for all three types)
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      [data-variant="primary"],
+      [data-variant="search"],
+      [data-variant="clear"] {
+        transition-duration: 0ms; /* transform and background */
+      }
+
+      [data-variant="primary"] .btn-spinner {
+        animation-duration: 2s;
+      }
+
+      [data-variant="search"] .search-spinner {
+        animation-duration: 2s;
+        border-bottom-color: transparent; /* 180-degree arc */
+      }
+    }
+
+    /* ============================================================
+       Demo layout (not a button type; no data-variant overrides)
+       ============================================================ */
+    :root {
+      --page-bg: #F3F4F6;
+      --page-ink: #111827;
+      --page-muted: #6B7280;
+      --card-bg: #FFFFFF;
+      --card-border: #E5E7EB;
+      --input-border: #D1D5DB;
+      --input-bg: #FFFFFF;
+      --input-ink: #111827;
+      --input-muted: #9CA3AF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 40px 24px;
+      background: var(--page-bg);
+      color: var(--page-ink);
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    .page {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 28px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .page-lead {
+      margin: 8px 0 0;
+      color: var(--page-muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--page-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 20px;
+    }
+
+    .label {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--page-muted);
+    }
+
+    .stack {
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Search bar container (context for search + clear types) */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      width: min(420px, 100%);
+      height: 44px;
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      background: var(--input-bg);
+      overflow: hidden;
+    }
+
+    .search-bar .search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      padding: 0 12px;
+      font: 16px system-ui, sans-serif;
+      color: var(--input-ink);
+    }
+
+    .search-bar .search-input::placeholder {
+      color: var(--input-muted);
+      opacity: 1;
+    }
+
+    .search-bar .clear-wrap {
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .report {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--page-muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .report code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1 class="page-title">Button system</h1>
+      <p class="page-lead">Three button types only: <code>primary</code>, <code>search</code>, and <code>clear</code>.</p>
+    </header>
+
+    <section class="section" aria-labelledby="primary-title">
+      <h2 class="section-title" id="primary-title">Type 1 — Primary</h2>
+      <div class="row">
+        <div class="stack">
+          <p class="label">Default</p>
+          <button data-variant="primary" type="button">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-icon-arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="stack">
+          <p class="label">Loading</p>
+          <button data-variant="primary" type="button" class="is-loading" aria-busy="true">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-icon-arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="stack">
+          <p class="label">Disabled</p>
+          <button data-variant="primary" type="button" disabled aria-disabled="true">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-icon-arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="search-title">
+      <h2 class="section-title" id="search-title">Type 2 — Search</h2>
+      <div class="row">
+        <div class="stack">
+          <p class="label">Default</p>
+          <div class="search-bar">
+            <input class="search-input" type="text" placeholder="Search" aria-label="Search query" />
+            <button data-variant="search" type="button" aria-label="Search">
+              <svg class="search-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none">
+                <circle cx="8" cy="8" r="4.75" stroke="currentColor" stroke-width="2"/>
+                <path d="M11.8 11.8L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="search-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <p class="label">Loading</p>
+          <div class="search-bar">
+            <input class="search-input" type="text" placeholder="Search" aria-label="Search query" />
+            <button data-variant="search" type="button" class="is-loading" aria-label="Search" aria-busy="true">
+              <svg class="search-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none">
+                <circle cx="8" cy="8" r="4.75" stroke="currentColor" stroke-width="2"/>
+                <path d="M11.8 11.8L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="search-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <p class="label">Disabled</p>
+          <div class="search-bar">
+            <input class="search-input" type="text" placeholder="Search" aria-label="Search query" />
+            <button data-variant="search" type="button" disabled aria-disabled="true" aria-label="Search">
+              <svg class="search-icon" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none">
+                <circle cx="8" cy="8" r="4.75" stroke="currentColor" stroke-width="2"/>
+                <path d="M11.8 11.8L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="search-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="clear-title">
+      <h2 class="section-title" id="clear-title">Type 3 — Clear</h2>
+      <div class="row">
+        <div class="stack">
+          <p class="label">Empty (clear hidden via :placeholder-shown)</p>
+          <div class="search-bar">
+            <input class="search-input" type="text" placeholder="Search" aria-label="Search query" value="" />
+            <span class="clear-wrap">
+              <button data-variant="clear" type="button" aria-label="Clear search">
+                <svg class="clear-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none">
+                  <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </span>
+          </div>
+        </div>
+
+        <div class="stack">
+          <p class="label">Filled (clear visible)</p>
+          <div class="search-bar">
+            <input class="search-input" type="text" placeholder="Search" aria-label="Search query" value="Design events" />
+            <span class="clear-wrap">
+              <button data-variant="clear" type="button" aria-label="Clear search">
+                <svg class="clear-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none">
+                  <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="report-title">
+      <h2 class="section-title" id="report-title">Report</h2>
+      <ul class="report">
+        <li>Variants used in markup: <code>data-variant="primary"</code>, <code>data-variant="search"</code>, <code>data-variant="clear"</code>.</li>
+        <li>Every <code>&lt;button&gt;</code> uses exactly one of these three variants.</li>
+        <li>No element has a <code>style</code> attribute.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

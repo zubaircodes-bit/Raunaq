@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Glow Button — All States</title>
+<style>
+  :root {
+    --btn-from: #6D28D9;
+    --btn-to: #C4B5FD;
+    --btn-ink: #14101F;
+    --btn-shadow: rgba(109, 40, 217, 0.55);
+    --glow-rgb: 167, 139, 250;
+    --radius: 14px;
+    --min-w: 160px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg-pos-hover: 20% 80%;
+    --dur-fast: 220ms;
+    --dur-slow: 280ms;
+    --dur-press: 90ms;
+    --dur-instant: 0ms;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 48px 24px 64px;
+    background: #14002e;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #F3E8FF;
+  }
+
+  .demo {
+    width: min(920px, 100%);
+    margin: 0 auto;
+  }
+
+  .demo-intro {
+    margin: 0 0 32px;
+    max-width: 640px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(243, 232, 255, 0.72);
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px 24px;
+    align-items: start;
+  }
+
+  .demo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .demo-label {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: rgba(243, 232, 255, 0.72);
+  }
+
+  .demo-label span {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: rgba(243, 232, 255, 0.45);
+  }
+
+  .glow {
+    position: relative;
+    display: inline-flex;
+    isolation: isolate;
+  }
+
+  .glow::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: var(--radius);
+    background: radial-gradient(ellipse at center, rgba(var(--glow-rgb), 0.7) 0%, rgba(var(--glow-rgb), 0.28) 35%, rgba(var(--glow-rgb), 0) 72%);
+    opacity: 0.25;
+    transform: scale(0.96);
+    z-index: -1;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .glow::before {
+      animation: glow-pulse 2.8s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes glow-pulse {
+    from { opacity: 0.25; transform: scale(0.96); }
+    to { opacity: 0.7; transform: scale(1.04); }
+  }
+
+  .glow--off::before {
+    display: none;
+  }
+
+  .btn {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: var(--min-w);
+    min-height: 48px;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: var(--radius);
+    background-image: linear-gradient(135deg, var(--btn-from) 0%, var(--btn-to) 100%);
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+    color: var(--btn-ink);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 12px 24px -8px var(--btn-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background-position var(--dur-slow) var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-label {
+    line-height: 1;
+  }
+
+  .btn-icon {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    display: block;
+  }
+
+  .btn-spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(20, 16, 31, 0.2);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    background-position: var(--bg-pos-hover);
+    box-shadow: 0 16px 30px -10px rgba(109, 40, 217, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .glow:has(.btn:hover:not(.is-loading))::before {
+    animation: none;
+    opacity: 0.9;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+    transform-origin: center;
+    transition-duration: var(--dur-press);
+    transition-timing-function: ease-out;
+    background-position: var(--bg-pos-hover);
+    box-shadow: 0 4px 10px -6px rgba(109, 40, 217, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .glow:has(.btn:active)::before {
+    animation: none;
+    opacity: 0;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid #A78BFA;
+    outline-offset: 3px;
+  }
+
+  .btn[disabled],
+  .btn[aria-disabled="true"] {
+    background-image: none;
+    background-color: #E4E0EE;
+    color: #8A8496;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .glow:has(.btn[disabled], .btn[aria-disabled="true"])::before {
+    display: none;
+  }
+
+  .btn.is-loading {
+    pointer-events: none;
+  }
+
+  .btn.is-loading .btn-label {
+    opacity: 0.7;
+  }
+
+  .btn.is-loading .btn-icon--arrow {
+    display: none;
+  }
+
+  .btn.is-loading .btn-spinner {
+    display: inline-block;
+    animation: btn-spin 700ms linear infinite;
+  }
+
+  @keyframes btn-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow::before {
+      animation: none;
+      opacity: 0.25;
+      transform: scale(1);
+    }
+
+    .btn,
+    .btn:active {
+      transition-duration: var(--dur-instant);
+    }
+
+    .btn.is-loading .btn-spinner {
+      animation: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="demo">
+    <p class="demo-intro">
+      Eight states of the glow button, combined in order. States build incrementally: 1 is the base,
+      2 adds the idle glow, 3&ndash;5 are live (hover, press &amp; hold, tab to me), 6 removes the glow
+      when disabled, 7 keeps it pulsing while loading, and 8 is the reduced-motion fallback
+      (enable your OS&rsquo;s &ldquo;reduce motion&rdquo; to verify).
+    </p>
+
+    <section class="demo-grid" aria-label="Glow button states">
+      <div class="demo-item">
+        <p class="demo-label">1. Default (resting)<span>base style &mdash; no glow yet</span></p>
+        <button class="btn" type="button">
+          <span class="btn-label">Continue</span>
+          <svg class="btn-icon btn-icon--arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+            <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+          </svg>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="demo-item">
+        <p class="demo-label">2. Idle glow pulse<span>base + idle glow</span></p>
+        <span class="glow">
+          <button class="btn" type="button">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-icon btn-icon--arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </span>
+      </div>
+
+      <div class="demo-item">
+        <p class="demo-label">3. Hover<span>hover / tap to lift</span></p>
+        <span class="glow">
+          <button class="btn" type="button">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-icon btn-icon--arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </span>
+      </div>
+
+      <div class="demo-item">
+        <p class="demo-label">4. Pressed (active)<span>press &amp; hold to feel the push-in</span></p>
+        <span class="glow">
+          <button class="btn" type="button">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-icon btn-icon--arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </span>
+      </div>
+
+      <div class="demo-item">
+        <p class="demo-label">5. Focus-visible (keyboard)<span>tab until it rings</span></p>
+        <span class="glow">
+          <button class="btn" type="button">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-icon btn-icon--arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </span>
+      </div>
+
+      <div class="demo-item">
+        <p class="demo-label">6. Disabled<span>glow and shadow removed</span></p>
+        <span class="glow">
+          <button class="btn" type="button" disabled aria-disabled="true">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-icon btn-icon--arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </span>
+      </div>
+
+      <div class="demo-item">
+        <p class="demo-label">7. Loading<span>spinner replaces the arrow; glow keeps pulsing</span></p>
+        <span class="glow">
+          <button class="btn is-loading" type="button" aria-busy="true">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-icon btn-icon--arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </span>
+      </div>
+
+      <div class="demo-item">
+        <p class="demo-label">8. Reduced motion fallback<span>enable reduce motion to verify</span></p>
+        <span class="glow">
+          <button class="btn" type="button">
+            <span class="btn-label">Continue</span>
+            <svg class="btn-icon btn-icon--arrow" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="none">
+              <path d="M2 2L11 7L2 12V9.2L7.2 7L2 4.8V2Z" fill="currentColor"/>
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

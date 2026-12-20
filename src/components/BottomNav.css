@@ -31,7 +31,7 @@
     transform var(--motion-base) var(--motion-easing);
 }
 
-.bottom-nav__item:hover {
+.bottom-nav__item:not(.bottom-nav__item--active):hover {
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -40,6 +40,11 @@
 }
 
 .bottom-nav__item--active {
+  background: var(--lemon);
+  color: var(--ink);
+}
+
+.bottom-nav__item--active:hover {
   background: var(--lemon);
   color: var(--ink);
 }

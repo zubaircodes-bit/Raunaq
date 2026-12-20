@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Bar — All States</title>
+  <style>
+    /* 1. Default */
+    :root {
+      --bar-border: #D1D5DB;
+      --bar-bg: #FFFFFF;
+      --bar-ink: #111827;
+      --bar-muted: #9CA3AF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 40px 24px;
+      background: #F3F4F6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #111827;
+    }
+
+    .demo {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .demo-item {
+      display: grid;
+      gap: 10px;
+    }
+
+    .demo-label {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #6B7280;
+      letter-spacing: 0.01em;
+    }
+
+    .search-field {
+      width: 100%;
+    }
+
+    .search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--bar-border);
+      border-radius: 12px;
+      background: var(--bar-bg);
+      box-shadow: inset 0 1px 0 #F9FAFB; /* 1px inset highlight at top */
+      transition: border-color 160ms ease-out, box-shadow 160ms ease-out, background-color 150ms ease-out;
+      overflow: visible;
+    }
+
+    .search-icon-wrap {
+      width: 20px;
+      height: 20px;
+      margin-left: 14px; /* 14px from left edge */
+      margin-right: 12px;
+      flex: 0 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #6B7280; /* magnifying glass icon color */
+      position: relative;
+    }
+
+    .search-icon {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      outline: none; /* container carries focus indicator */
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      font: 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--bar-ink);
+    }
+
+    .search-input::placeholder {
+      color: var(--bar-muted); /* #9CA3AF */
+      opacity: 1;
+    }
+
+    /* 2. Focus-within */
+    .search-bar:focus-within {
+      border-color: #6366F1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2), inset 0 1px 0 #F9FAFB;
+    }
+
+    .search-bar:focus-within .search-icon-wrap {
+      color: #4F46E5;
+    }
+
+    /* 3. Filled with clear button */
+    .search-clear {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #6B7280;
+      width: 28px;
+      height: 28px;
+      margin-right: 12px; /* 12px from right edge */
+      margin-left: 8px;
+      padding: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: 0 0 auto;
+      transition: background-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    .search-clear:hover {
+      background: #F3F4F6;
+      color: #111827;
+    }
+
+    .search-clear:focus-visible {
+      outline: 2px solid #6366F1;
+      outline-offset: 2px;
+    }
+
+    .search-clear svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    /* Show clear button only when input has a value (no JS) */
+    .search-input:placeholder-shown + .search-clear {
+      display: none;
+    }
+
+    /* 4. Hover */
+    .search-bar:hover {
+      border-color: #9CA3AF;
+      background: #FAFAFA;
+    }
+
+    /* Keep focus-within stronger than hover */
+    .search-bar:focus-within:hover {
+      border-color: #6366F1;
+      background: var(--bar-bg);
+    }
+
+    /* 5. Loading */
+    .search-spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(99, 102, 241, 0.2);
+      border-top-color: #6366F1; /* 90-degree arc feel via single segment */
+      border-right-color: #6366F1;
+      border-radius: 50%;
+      animation: bar-spin 900ms linear infinite;
+    }
+
+    .search-bar.is-loading .search-icon {
+      display: none;
+    }
+
+    .search-bar.is-loading .search-spinner {
+      display: block;
+    }
+
+    @keyframes bar-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 6. Error */
+    .search-help {
+      display: none;
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #B91C1C;
+    }
+
+    .search-bar.has-error {
+      border-color: #DC2626;
+    }
+
+    .search-bar.has-error:focus-within {
+      border-color: #DC2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2), inset 0 1px 0 #F9FAFB;
+    }
+
+    .search-bar.has-error + .search-help {
+      display: block;
+    }
+
+    /* 7. Disabled */
+    .search-bar:has(.search-input:disabled) {
+      background: #F3F4F6;
+      border-color: #E5E7EB;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .search-bar:has(.search-input:disabled):hover {
+      background: #F3F4F6;
+      border-color: #E5E7EB;
+    }
+
+    .search-bar:has(.search-input:disabled):focus-within {
+      border-color: #E5E7EB;
+      box-shadow: none;
+    }
+
+    .search-bar:has(.search-input:disabled) .search-icon-wrap,
+    .search-bar:has(.search-input:disabled) .search-input,
+    .search-bar:has(.search-input:disabled) .search-input::placeholder {
+      color: #9CA3AF;
+    }
+
+    .search-bar:has(.search-input:disabled) .search-input {
+      cursor: not-allowed;
+    }
+
+    .search-bar:has(.search-input:disabled) .search-clear {
+      display: none;
+    }
+
+    /* 8. Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .search-bar,
+      .search-clear {
+        transition-duration: 0ms;
+      }
+
+      .search-spinner {
+        animation-duration: 2s;
+        border-right-color: transparent; /* 180-degree arc */
+        border-bottom-color: #6366F1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo" aria-label="Search bar states">
+    <!-- 1. Default -->
+    <div class="demo-item">
+      <p class="demo-label">1. Default</p>
+      <div class="search-field">
+        <div class="search-bar">
+          <span class="search-icon-wrap" aria-hidden="true">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.25 13.25L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="search-spinner"></span>
+          </span>
+          <input class="search-input" type="text" placeholder="Search" aria-label="Search" />
+          <button class="search-clear" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Focus-within (focus the input to see) -->
+    <div class="demo-item">
+      <p class="demo-label">2. Focus-within (click/tab into the input)</p>
+      <div class="search-field">
+        <div class="search-bar">
+          <span class="search-icon-wrap" aria-hidden="true">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.25 13.25L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="search-spinner"></span>
+          </span>
+          <input class="search-input" type="text" placeholder="Search" aria-label="Search" />
+          <button class="search-clear" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Filled with clear button -->
+    <div class="demo-item">
+      <p class="demo-label">3. Filled with clear button (shown when value is present)</p>
+      <div class="search-field">
+        <div class="search-bar">
+          <span class="search-icon-wrap" aria-hidden="true">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.25 13.25L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="search-spinner"></span>
+          </span>
+          <input class="search-input" type="text" placeholder="Search" value="Design events" aria-label="Search" />
+          <button class="search-clear" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Hover (hover the container to see) -->
+    <div class="demo-item">
+      <p class="demo-label">4. Hover (hover the container)</p>
+      <div class="search-field">
+        <div class="search-bar">
+          <span class="search-icon-wrap" aria-hidden="true">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.25 13.25L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="search-spinner"></span>
+          </span>
+          <input class="search-input" type="text" placeholder="Search" aria-label="Search" />
+          <button class="search-clear" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Loading -->
+    <div class="demo-item">
+      <p class="demo-label">5. Loading</p>
+      <div class="search-field">
+        <div class="search-bar is-loading">
+          <span class="search-icon-wrap" aria-hidden="true">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.25 13.25L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="search-spinner"></span>
+          </span>
+          <input class="search-input" type="text" placeholder="Search" value="Design events" aria-label="Search" aria-busy="true" />
+          <button class="search-clear" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Error -->
+    <div class="demo-item">
+      <p class="demo-label">6. Error</p>
+      <div class="search-field">
+        <div class="search-bar has-error">
+          <span class="search-icon-wrap" aria-hidden="true">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.25 13.25L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="search-spinner"></span>
+          </span>
+          <input class="search-input" id="search-error-input" type="text" placeholder="Search" value="@@@" aria-label="Search" aria-invalid="true" aria-describedby="search-error-help" />
+          <button class="search-clear" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="search-help" id="search-error-help">Please enter a valid search term.</p>
+      </div>
+    </div>
+
+    <!-- 7. Disabled -->
+    <div class="demo-item">
+      <p class="demo-label">7. Disabled</p>
+      <div class="search-field">
+        <div class="search-bar">
+          <span class="search-icon-wrap" aria-hidden="true">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.25 13.25L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="search-spinner"></span>
+          </span>
+          <input class="search-input" type="text" placeholder="Search" aria-label="Search" disabled />
+          <button class="search-clear" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Reduced motion (note) -->
+    <div class="demo-item">
+      <p class="demo-label">8. Reduced motion fallback (OS “Reduce motion” setting applies)</p>
+      <div class="search-field">
+        <div class="search-bar is-loading">
+          <span class="search-icon-wrap" aria-hidden="true">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+              <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.25 13.25L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="search-spinner"></span>
+          </span>
+          <input class="search-input" type="text" placeholder="Search" value="Loading example" aria-label="Search" aria-busy="true" />
+          <button class="search-clear" type="button" aria-label="Clear search">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

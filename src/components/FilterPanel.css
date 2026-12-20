@@ -29,7 +29,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  border-left: 2px solid var(--color-border);
+  border-left: 1px solid rgba(255,255,255,0.14);
 }
 
 .filter-panel__header {
@@ -37,13 +37,13 @@
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px;
-  border-bottom: 2px solid var(--color-border);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
 }
 
 .filter-panel__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 400;
   letter-spacing: -1px;
   text-transform: uppercase;
@@ -55,10 +55,10 @@
   width: 38px;
   padding: 0;
   border-radius: var(--radius-full);
-  border: 2px solid var(--color-border);
+  border: 1px solid rgba(255,255,255,0.2);
   background: var(--color-surface);
   color: var(--paper);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 400;
   line-height: 1;
   cursor: pointer;
@@ -79,7 +79,7 @@
 
 .filter-panel__chips {
   padding: 16px 24px;
-  border-bottom: 2px solid var(--color-border);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
 }
 
 .filter-panel__chips-label {
@@ -106,9 +106,9 @@
   min-height: 38px;
   padding: 6px 16px;
   border-radius: var(--radius-full);
-  border: 2px solid var(--ink);
+  border: 1px solid rgba(255,255,255,0.24);
   background: transparent;
-  color: var(--ink);
+  color: var(--paper);
   font-size: 13px;
   font-weight: 400;
   letter-spacing: -0.25px;
@@ -162,7 +162,7 @@
   min-height: 36px;
   padding: 4px 14px;
   border-radius: var(--radius-full);
-  border: 2px solid var(--color-border);
+  border: 1px solid rgba(255,255,255,0.2);
   background: var(--color-background);
   color: var(--color-text);
   font-size: 13px;
@@ -207,7 +207,7 @@
   min-height: 38px;
   padding: 8px 14px;
   border-radius: var(--radius-lg);
-  border: 2px solid var(--color-border);
+  border: 1px solid rgba(255,255,255,0.2);
   background: var(--color-surface);
   color: var(--paper);
   font-size: 14px;
@@ -246,6 +246,8 @@
     max-width: 100%;
     width: 100%;
     border-left: none;
-    border-top: 2px solid var(--color-border);
+    border-top: 1px solid rgba(255,255,255,0.14);
   }
 }
+
+

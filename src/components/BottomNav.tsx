@@ -17,7 +17,7 @@ export function BottomNav() {
   const location = useLocation();
 
   return (
-    <nav className="bottom-nav">
+    <nav className="bottom-nav" aria-label="Primary">
       {NAV_ITEMS.map((item) => {
         const Icon = item.icon;
         const isActive = location.pathname === item.to;
@@ -28,9 +28,9 @@ export function BottomNav() {
             className={`bottom-nav__item${isActive ? ' bottom-nav__item--active' : ''}`}
             aria-label={item.label}
             aria-current={isActive ? 'page' : undefined}
+            title={item.label}
           >
-            <Icon size={24} />
-            <span className="bottom-nav__label">{item.label}</span>
+            <Icon size={22} fill="currentColor" />
           </Link>
         );
       })}

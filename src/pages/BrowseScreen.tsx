@@ -166,24 +166,60 @@ export function BrowseScreen() {
   return (
     <div className="browse-screen">
       <header className="browse-header">
-        <div className="browse-header__title">Upcoming Events</div>
+        <p className="browse-header__eyebrow">Pakistan / Tech & Design</p>
+        <h1 className="browse-header__title">Discover what's happening next.</h1>
+        <p className="browse-header__lead">
+          Find hackathons, meetups, workshops, and design gatherings across Pakistan - in one calm place.
+        </p>
       </header>
 
-      <div className="browse-toolbar">
-        <div className="browse-toolbar__results">
-          {resultsCount} {resultsCount === 1 ? 'RESULT' : 'RESULTS'}
+      <div className="browse-controls">
+        <div className="browse-search">
+          <div className="search-bar">
+            <span className="search-icon-wrap" aria-hidden="true">
+              <svg className="search-icon" viewBox="0 0 20 20" fill="none">
+                <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.8" />
+                <path d="M13.25 13.25L16.5 16.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              <span className="search-spinner" />
+            </span>
+            <input
+              type="text"
+              className="browse-search__input search-input"
+              placeholder="Search events, cities, or organizers"
+              value={filters.search}
+              onChange={(e) => setSearch(e.target.value)}
+              aria-label="Search events"
+            />
+            <button
+              type="button"
+              className="search-clear"
+              aria-label="Clear search"
+              onClick={() => setSearch('')}
+            >
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <div className="browse-toolbar__controls">
-          <button
-            type="button"
-            className={`browse-toolbar__filter-btn${isFilterOpen ? ' browse-toolbar__filter-btn--active' : ''}`}
-            onClick={() => setIsFilterOpen(!isFilterOpen)}
-            aria-label="Open filters"
-            aria-expanded={isFilterOpen}
-          >
-            Filters
-          </button>
+        <div className="browse-toolbar">
+          <div className="browse-toolbar__results">
+            {resultsCount} {resultsCount === 1 ? 'result' : 'results'}
+          </div>
+
+          <div className="browse-toolbar__controls">
+            <button
+              type="button"
+              className={`browse-toolbar__filter-btn${isFilterOpen ? ' browse-toolbar__filter-btn--active' : ''}`}
+              onClick={() => setIsFilterOpen(!isFilterOpen)}
+              aria-label="Open filters"
+              aria-expanded={isFilterOpen}
+            >
+              Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -196,17 +232,6 @@ export function BrowseScreen() {
           onClose={() => setIsFilterOpen(false)}
         />
       )}
-
-      <div className="browse-search">
-        <input
-          type="text"
-          className="browse-search__input"
-          placeholder="Search events…"
-          value={filters.search}
-          onChange={(e) => setSearch(e.target.value)}
-          aria-label="Search events"
-        />
-      </div>
 
       {isLoading && (
         <div className="browse-loading">
@@ -265,3 +290,4 @@ export function BrowseScreen() {
 }
 
 export default BrowseScreen;
+

@@ -1,4 +1,9 @@
+/* Button states (glow/interaction system, Raunaq palette) */
 .button {
+  --btn-glow-rgb: 204, 255, 0;
+  appearance: none;
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -15,64 +20,177 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background-color var(--motion-base) var(--motion-easing),
-    border-color var(--motion-base) var(--motion-easing),
-    color var(--motion-base) var(--motion-easing),
-    transform var(--motion-base) var(--motion-easing),
-    opacity var(--motion-base) var(--motion-easing);
+  transform: translateY(0) scale(1);
+  transform-origin: center;
+  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.button:hover:not(:disabled) {
-  text-decoration: none;
+.button > * {
+  position: relative;
+  z-index: 1;
 }
 
-.button:active:not(:disabled) {
+.button__label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Idle glow pulse */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at center, rgba(var(--btn-glow-rgb), 0.55) 0%, rgba(var(--btn-glow-rgb), 0.18) 35%, rgba(var(--btn-glow-rgb), 0) 72%);
+  opacity: 0.25;
   transform: scale(0.96);
+  z-index: -1;
+  pointer-events: none;
+  will-change: opacity, transform;
 }
 
-.button:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes btn-glow-leak {
+    from { opacity: 0.25; transform: scale(0.96); }
+    to { opacity: 0.7; transform: scale(1.04); }
+  }
+  .button::before {
+    animation: btn-glow-leak 2.8s ease-in-out infinite alternate;
+  }
 }
 
-.button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
+/* Variants */
 .button--primary {
-  background: var(--button-primary-bg);
+  background-color: var(--button-primary-bg);
   color: var(--button-primary-text);
   border-color: var(--button-primary-bg);
-}
-
-.button--primary:hover:not(:disabled) {
-  background: var(--button-primary-hover);
-  border-color: var(--button-primary-hover);
+  box-shadow: 0 12px 24px -8px rgba(17, 14, 8, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .button--outline {
   background: transparent;
   color: var(--button-outline-text);
   border-color: var(--ink);
-}
-
-.button--outline:hover:not(:disabled) {
-  background: rgba(17, 14, 8, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .button--danger {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
+  box-shadow: 0 12px 24px -8px rgba(17, 14, 8, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-.button--danger:hover:not(:disabled) {
-  opacity: 0.88;
+/* Hover */
+.button:hover:not(:disabled):not(.is-loading) {
+  transform: translateY(-2px);
+  transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.button--primary:hover:not(:disabled):not(.is-loading) {
+  background-color: var(--button-primary-hover);
+  box-shadow: 0 16px 30px -10px rgba(17, 14, 8, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.button--outline:hover:not(:disabled):not(.is-loading) {
+  background: rgba(17, 14, 8, 0.06);
+}
+
+.button--danger:hover:not(:disabled):not(.is-loading) {
+  opacity: 0.92;
+  box-shadow: 0 16px 30px -10px rgba(17, 14, 8, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.button:hover:not(:disabled):not(.is-loading)::before {
+  opacity: 0.9;
+}
+
+/* Pressed (active) */
+.button:active:not(:disabled):not(.is-loading) {
+  transform: scale(0.97);
+  transform-origin: center;
+  transition-duration: 90ms;
+  transition-timing-function: ease-out;
+}
+
+.button--primary:active:not(:disabled):not(.is-loading) {
+  box-shadow: 0 4px 10px -6px rgba(17, 14, 8, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.button:active:not(:disabled):not(.is-loading)::before {
+  opacity: 0;
+  transition-duration: 90ms;
+}
+
+/* Focus-visible (keyboard only) */
+.button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Disabled */
+.button[disabled],
+.button[aria-disabled="true"] {
+  background-image: none;
+  background-color: #E4E0EE;
+  color: #8A8496;
+  border-color: #E4E0EE;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  animation: none;
+}
+
+.button[disabled]::before,
+.button[aria-disabled="true"]::before {
+  display: none;
+  animation: none;
+}
+
+.button[disabled]:hover,
+.button[disabled]:active,
+.button[aria-disabled="true"]:hover,
+.button[aria-disabled="true"]:active {
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* Loading */
+.button.is-loading {
+  pointer-events: none;
+  min-width: 120px;
+}
+
+.button.is-loading .button__label {
+  opacity: 0.7;
+}
+
+.button__spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(17, 14, 8, 0.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.button.is-loading .button__spinner {
+  display: inline-block;
+  animation: btn-spin 700ms linear infinite;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Sizes */
 .button--sm {
+  min-width: 96px;
   min-height: 36px;
   padding: 8px 16px;
   font-size: var(--text-button-utility);
@@ -80,6 +198,33 @@
   letter-spacing: var(--tracking-button-utility);
 }
 
+.button--md {
+  min-height: 44px;
+}
+
 .button--block {
   width: 100%;
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .button::before {
+    animation: none !important;
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  .button {
+    transition-property: transform, transform-origin, box-shadow, background-color, background-position, filter, opacity;
+    transition-duration: 0ms, 0ms, 220ms, 220ms, 220ms, 220ms, 220ms;
+  }
+  .button:hover:not(:disabled):not(.is-loading),
+  .button:active:not(:disabled):not(.is-loading) {
+    transition-property: transform, transform-origin, box-shadow, background-color, background-position, filter, opacity;
+  }
+  .button:active:not(:disabled):not(.is-loading) {
+    transition-duration: 0ms, 0ms, 90ms, 90ms, 0ms, 90ms, 90ms;
+  }
+  .button.is-loading .button__spinner {
+    animation-duration: 2s;
+  }
 }
