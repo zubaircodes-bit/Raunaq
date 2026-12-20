@@ -48,9 +48,9 @@ INSERT INTO events (id, title, category, format, city, venue_or_url, starts_at, 
 
 -- Insert submissions_private for pending events
 INSERT INTO submissions_private (event_id, submitter_contact, consent_given, submitted_ip_hash, created_at) VALUES
-('11111111-2222-3333-4444-555555555556', 'submitter1@example.com', TRUE, encode(digest('192.168.1.1', 'sha256'), 'hex'), NOW() - INTERVAL '2 days'),
-('22222222-3333-4444-5555-666666666667', 'submitter2@example.com', TRUE, encode(digest('192.168.1.2', 'sha256'), 'hex'), NOW() - INTERVAL '1 day'),
-('33333333-4444-5555-6666-777777777778', 'submitter3@example.com', TRUE, encode(digest('192.168.1.3', 'sha256'), 'hex'), NOW() - INTERVAL '3 hours');
+('11111111-2222-3333-4444-555555555556', 'submitter1@example.com', TRUE, 'seed-hash-1', NOW() - INTERVAL '2 days'),
+ ('22222222-3333-4444-5555-666666666667', 'submitter2@example.com', TRUE, 'seed-hash-2', NOW() - INTERVAL '1 day'),
+ ('33333333-4444-5555-6666-777777777778', 'submitter3@example.com', TRUE, 'seed-hash-3', NOW() - INTERVAL '3 hours');
 
 -- Insert organizer contacts
 INSERT INTO organizer_contacts (organizer_id, email) VALUES

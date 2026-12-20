@@ -1,5 +1,4 @@
 -- Enable required extensions
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- Custom types
@@ -15,15 +14,16 @@ CREATE TYPE review_action AS ENUM ('approved', 'edited', 'rejected', 'restored',
 
 -- Organizers table
 CREATE TABLE organizers (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name TEXT NOT NULL,
     bio TEXT,
+    created_by UUID REFERENCES auth.users(id),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 -- Events table (public data)
 CREATE TABLE events (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     title TEXT NOT NULL,
     category event_category NOT NULL,
     format event_format NOT NULL,
@@ -84,18 +84,18 @@ CREATE TABLE saved_events (
 
 -- Reminders
 CREATE TABLE reminders (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
     event_id UUID NOT NULL REFERENCES events(id) ON DELETE CASCADE,
-    offset reminder_offset NOT NULL,
+    "offset" reminder_offset NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     sent_at TIMESTAMPTZ,
-    UNIQUE (user_id, event_id, offset)
+    UNIQUE (user_id, event_id, "offset")
 );
 
 -- Reports
 CREATE TABLE reports (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID NOT NULL REFERENCES events(id) ON DELETE CASCADE,
     reporter_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
     reason report_reason NOT NULL,
@@ -106,7 +106,7 @@ CREATE TABLE reports (
 
 -- Review log (audit trail)
 CREATE TABLE review_log (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID NOT NULL REFERENCES events(id) ON DELETE CASCADE,
     reviewer_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
     action review_action NOT NULL,
