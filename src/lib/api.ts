@@ -90,7 +90,7 @@ export async function signOut(): Promise<void> {
 }
 
 export async function sendSignInCode(email: string): Promise<{ success: boolean; message: string }> {
-  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo: window.location.origin } });
   if (error) {
     if (error.message.toLowerCase().includes('blocked')) throw new ApiError('Account blocked');
     throw new ApiError(error.message);
