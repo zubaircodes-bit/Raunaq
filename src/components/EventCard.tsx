@@ -1,7 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import type { Event } from '../types/index';
 import { isEventPast, formatTimeZoneAbbreviation } from '../lib/dates';
-import { Chip } from './Chip';
 import { DateBlock } from './DateBlock';
 import { BookmarkIcon, ArrowRightIcon } from './Icons';
 import './EventCard.css';
@@ -50,54 +49,62 @@ export function EventCard({
       data-testid="event-card"
       data-status={event.status}
     >
-      <div className="event-card__top">
+      <div className="event-card__media">
         <div className="event-card__pills">
-          <Chip label={event.category.replace(/_/g, ' ')} tone="ink" />
-          <Chip label={event.format.replace(/_/g, ' ')} />
-          <Chip label={event.city ?? 'Online'} tone="lemon" />
-          {ended ? <Chip label="Ended" tone="blush" /> : null}
-          {event.status === 'pending' ? <Chip label="Pending" tone="peach" /> : null}
-          {event.status === 'rejected' ? <Chip label="Rejected" tone="blush" /> : null}
+          <span className="event-card__pill event-card__pill--filled">{event.category.replace(/_/g, ' ')}</span>
+          <span className="event-card__pill">{event.format.replace(/_/g, ' ')}</span>
         </div>
-        <button
-          type="button"
-          className={`save-button${saved ? ' is-saved' : ''}`}
-          onClick={onToggleSave}
-          disabled={ended}
-          aria-pressed={saved}
-          aria-label={saved ? `Remove ${event.title} from saved` : `Save ${event.title}`}
-        >
-          <span className="save-button__icon" aria-hidden="true">
-            <BookmarkIcon size={14} fill="currentColor" />
-          </span>
-        </button>
+
+        <DateBlock startsAt={event.startsAt} tone={tone} />
       </div>
 
-      <div className="event-card__main">
-        <DateBlock startsAt={event.startsAt} tone={tone} />
-        <div className="event-card__info">
-          <h3 className="event-card__title" dir={event.titleDir === 'rtl' ? 'rtl' : undefined}>
-            <Link to={`/events/${event.id}`} className="event-card__link">
-              {event.title}
-            </Link>
-          </h3>
-          <p className="event-card__meta">
-            <span>{timeStr}</span>
-            {tzDiffers && (
-              <span className="event-card__meta-tz">
-                &middot; {formatTimeZoneAbbreviation(event.timeZone)}
-              </span>
-            )}
-            <span aria-hidden="true">&middot;</span>
-            <span>{event.organizerName ?? 'Organizer'}</span>
-          </p>
+      <button
+        type="button"
+        className={`save-button${saved ? ' is-saved' : ''}`}
+        onClick={onToggleSave}
+        disabled={ended}
+        aria-pressed={saved}
+        aria-label={saved ? `Remove ${event.title} from saved` : `Save ${event.title}`}
+      >
+        <span className="save-button__icon" aria-hidden="true">
+          <BookmarkIcon size={18} fill="currentColor" />
+        </span>
+      </button>
+
+      <div className="event-card__content">
+        <h3 className="event-card__title" dir={event.titleDir === 'rtl' ? 'rtl' : undefined}>
+          <Link to={`/events/${event.id}`} className="event-card__link">
+            {event.title}
+          </Link>
+        </h3>
+
+        <p className="event-card__meta">
+          <span>{timeStr}</span>
+          {tzDiffers && (
+            <span className="event-card__meta-tz">
+              {' · '}{formatTimeZoneAbbreviation(event.timeZone)}
+            </span>
+          )}
+          <span aria-hidden="true"> · </span>
+          <span>{event.organizerName ?? 'Organizer'}</span>
+        </p>
+
+        <hr className="event-card__divider" />
+
+        <div className="event-card__tags" aria-label="Tags">
+          <span className="event-card__tag">{event.format.replace(/_/g, ' ')}</span>
+          {event.city ? <span className="event-card__tag">{event.city}</span> : null}
+          {ended ? <span className="event-card__tag event-card__tag--muted">Ended</span> : null}
+        </div>
+
+        <div className="event-card__footer">
           <button
             type="button"
             className="view-details-button"
             onClick={() => navigate(`/events/${event.id}`)}
           >
-            View details
-            <ArrowRightIcon size={14} fill="currentColor" />
+            <span>View details</span>
+            <ArrowRightIcon size={16} fill="currentColor" />
           </button>
         </div>
       </div>

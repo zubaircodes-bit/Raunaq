@@ -110,7 +110,7 @@ export function EventDetailPage() {
             <div className="event-detail__badges">
               <Chip label={event.category.replace(/_/g, ' ')} tone="ink" />
               <Chip label={event.format.replace(/_/g, ' ')} />
-              <Chip label={event.city ?? 'Online'} tone="lemon" />
+              {event.city ? <Chip label={event.city} tone="lemon" /> : null}
               {ended ? <Chip label="Ended" tone="blush" /> : null}
             </div>
 
